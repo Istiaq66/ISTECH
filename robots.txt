@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://istiaq66.github.io/ISTECH/sitemap.xml

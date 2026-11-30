@@ -3,74 +3,496 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IS-Tech Games</title>
-  <meta name="description" content="IS-Tech makes simple, colorful mobile puzzle games. Meet Hex Stack Sort.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>IS-TECH — App, Web, AI &amp; Custom Software Development</title>
+  <meta name="description" content="IS-TECH builds Android, iOS and Flutter apps, fast web platforms, AI-powered features and custom business software that help companies grow. Free consultation.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://istiaq66.github.io/ISTECH/">
   <meta name="theme-color" content="#0a1f44">
   <link rel="icon" href="assets/istech-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Social sharing previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IS-TECH">
+  <meta property="og:url" content="https://istiaq66.github.io/ISTECH/">
+  <meta property="og:title" content="IS-TECH — App, Web, AI &amp; Custom Software Development">
+  <meta property="og:description" content="Android, iOS and Flutter apps, web platforms, AI integration and custom business systems. Strategy, design and engineering under one roof.">
+  <meta property="og:image" content="https://istiaq66.github.io/ISTECH/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IS-TECH: We build digital products that grow your business.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IS-TECH — App, Web, AI &amp; Custom Software Development">
+  <meta name="twitter:description" content="Android, iOS and Flutter apps, web platforms, AI integration and custom business systems.">
+  <meta name="twitter:image" content="https://istiaq66.github.io/ISTECH/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "IS-TECH",
+    "url": "https://istiaq66.github.io/ISTECH/",
+    "logo": "https://istiaq66.github.io/ISTECH/assets/apple-touch-icon.png",
+    "image": "https://istiaq66.github.io/ISTECH/assets/og-image.png",
+    "description": "App, web, AI and custom software development studio.",
+    "email": "ahmedboby66@gmail.com",
+    "telephone": "+8801879237935",
+    "areaServed": "Worldwide",
+    "knowsAbout": ["Flutter", "Android", "iOS", "React", "Next.js", "Node.js", "NestJS", "Firebase", "Supabase", "PostgreSQL", "AI integration"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "ahmedboby66@gmail.com",
+      "telephone": "+8801879237935",
+      "availableLanguage": ["English", "Bengali"]
+    },
+    "sameAs": [
+      "https://play.google.com/store/apps/details?id=com.subhwarrior.app"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <!-- Applies saved theme before first paint (external so CSP can forbid inline scripts). -->
+  <script src="assets/theme-init.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">
-        <img src="assets/istech-mark.svg" alt="">
+      <a class="brand" href="./" aria-label="IS-TECH home">
+        <img src="assets/istech-mark.svg" alt="" width="38" height="35">
         <span class="wordmark"><span class="is">IS-</span><span class="tech">TECH</span></span>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#games">Games</a>
+
+      <nav class="nav nav-collapsible" id="primary-nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#products">Products</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a class="nav-cta" href="#contact">Free Consultation</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bar-top" d="M4 7h16"/><path class="bar-mid" d="M4 12h16"/><path class="bar-bot" d="M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <img class="logo-big" src="assets/istech-mark.svg" alt="IS-Tech logo">
-        <h1>Small games,<br><span class="accent">big smiles.</span></h1>
-        <p>IS-Tech makes simple, colorful puzzle games for Android, built for quick and relaxing breaks.</p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="biz-hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill"><span class="dot live"></span> App, Web &amp; Software Studio</span>
+          <h1>We build digital products that <span class="accent">grow your business.</span></h1>
+          <p class="lead">From Android, iOS, and Flutter apps to high-converting web platforms, AI-powered features, and custom business systems — IS-TECH delivers strategy, design, and engineering under one roof.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#contact">Start Your Project</a>
+            <a class="btn secondary" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Mobile &amp; Web</strong>
+              <span>End-to-end delivery</span>
+            </div>
+            <div class="metric">
+              <strong>UI / UX First</strong>
+              <span>Clean, intuitive flows</span>
+            </div>
+            <div class="metric">
+              <strong>Cloud &amp; APIs</strong>
+              <span>Built to scale reliably</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="IS-TECH Studio Capabilities Overview">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="r"></span><span class="y"></span><span class="g"></span>
+            </div>
+            <span class="window-label">IS-TECH Studio</span>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-top">
+              <img src="assets/istech-mark.svg" alt="" width="48" height="45">
+              <div>
+                <h2>Strategy. Design. Development.</h2>
+                <p>Full-cycle digital product engineering for startups and growing businesses.</p>
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="k">Platforms</div>
+                <div class="v">Android, iOS &amp; Web</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">AI &amp; Cloud</div>
+                <div class="v">LLM Apps &amp; Automation</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Commerce</div>
+                <div class="v">E-Commerce &amp; POS</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Systems</div>
+                <div class="v">CRM &amp; Dashboards</div>
+              </div>
+            </div>
+            <div class="capability-tags">
+              <span>Flutter</span>
+              <span>React &amp; Next.js</span>
+              <span>Node.js &amp; NestJS</span>
+              <span>Firebase</span>
+              <span>Supabase</span>
+              <span>OpenAI &amp; Gemini</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="games">
+    <!-- Services -->
+    <section id="services">
       <div class="wrap">
-        <h2 class="section-title">Our games</h2>
-        <p class="section-sub">Our latest release, coming soon to Google Play.</p>
+        <div class="section-head">
+          <span class="section-kicker">What We Do</span>
+          <h2 class="section-title">Services built for real business growth</h2>
+          <p class="section-sub">Whether you are launching a new product or modernizing internal operations, we tailor every build to your goals.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Android &amp; iOS Apps</h3>
+            <p>Native-quality mobile applications engineered for speed, reliability, and smooth Play Store &amp; App Store launches.</p>
+          </article>
+
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>Flutter Development</h3>
+            <p>Single-codebase cross-platform apps with expressive UI, native performance, and faster time to market.</p>
+          </article>
+
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Responsive Websites &amp; Web Apps</h3>
+            <p>Fast, SEO-friendly company websites, landing pages, and interactive React / Next.js web applications.</p>
+          </article>
+
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3>E-Commerce Solutions</h3>
+            <p>Complete online storefronts, product catalogs, payment gateways, and order tracking built to convert.</p>
+          </article>
+
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </div>
+            <h3>Business Management Systems</h3>
+            <p>Custom dashboards, inventory tools, billing portals, and workflow automation tailored to how your team works.</p>
+          </article>
+
+          <article class="card tile">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Custom Software &amp; APIs</h3>
+            <p>Scalable Node.js &amp; NestJS backends, REST API integrations, Firebase &amp; Supabase cloud architectures, and UI/UX design.</p>
+          </article>
+
+          <article class="card tile tile-wide">
+            <div class="ico ico-ai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </div>
+            <div>
+              <h3>AI Integration &amp; Automation <span class="new-tag">New</span></h3>
+              <p>Add AI to your product or operations: chatbots and assistants trained on your data, smart search, document and image processing, and workflows that automate repetitive tasks. Built on OpenAI, Gemini and Claude.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">How We Work</span>
+          <h2 class="section-title">From idea to production in four clear steps</h2>
+          <p class="section-sub">Transparent milestones, clean code, and direct communication at every stage.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="card process-step">
+            <div class="step-num">01</div>
+            <h3>Discovery &amp; Strategy</h3>
+            <p>We map your business goals, target users, and technical scope into a clear roadmap.</p>
+          </article>
+          <article class="card process-step">
+            <div class="step-num">02</div>
+            <h3>UI / UX Design</h3>
+            <p>Interactive wireframes and modern visual systems crafted for clarity and conversion.</p>
+          </article>
+          <article class="card process-step">
+            <div class="step-num">03</div>
+            <h3>Agile Engineering</h3>
+            <p>Iterative builds with clean architecture, API integration, and real-device testing.</p>
+          </article>
+          <article class="card process-step">
+            <div class="step-num">04</div>
+            <h3>Launch &amp; Support</h3>
+            <p>Store deployment, cloud hosting, performance monitoring, and ongoing improvements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Technology Stack</span>
+          <h2 class="section-title">Modern tools chosen for speed and longevity</h2>
+          <p class="section-sub">Proven frameworks and cloud platforms that keep your product fast, secure, and easy to maintain.</p>
+        </div>
+
+        <div class="stack-groups">
+          <article class="card stack-group">
+            <header class="sg-head">
+              <span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+              <div>
+                <h3>Mobile</h3>
+                <p>Android, iOS &amp; cross-platform</p>
+              </div>
+            </header>
+            <ul class="stack-list">
+              <li style="--c:#02569B"><span class="mono" aria-hidden="true">Fl</span><span class="nm">Flutter<small>Cross-platform UI</small></span></li>
+              <li style="--c:#0175C2"><span class="mono" aria-hidden="true">Dt</span><span class="nm">Dart<small>App language</small></span></li>
+              <li style="--c:#7F52FF"><span class="mono" aria-hidden="true">Kt</span><span class="nm">Kotlin<small>Native Android</small></span></li>
+              <li style="--c:#F05138"><span class="mono" aria-hidden="true">Sw</span><span class="nm">Swift<small>Native iOS</small></span></li>
+            </ul>
+          </article>
+
+          <article class="card stack-group">
+            <header class="sg-head">
+              <span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span>
+              <div>
+                <h3>Web</h3>
+                <p>Fast, SEO-friendly frontends</p>
+              </div>
+            </header>
+            <ul class="stack-list">
+              <li style="--c:#61DAFB; --fg:#0a1f44"><span class="mono" aria-hidden="true">Re</span><span class="nm">React<small>UI library</small></span></li>
+              <li style="--c:#111111"><span class="mono" aria-hidden="true">N</span><span class="nm">Next.js<small>Full-stack framework</small></span></li>
+              <li style="--c:#3178C6"><span class="mono" aria-hidden="true">TS</span><span class="nm">TypeScript<small>Typed JavaScript</small></span></li>
+            </ul>
+          </article>
+
+          <article class="card stack-group">
+            <header class="sg-head">
+              <span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+              <div>
+                <h3>Backend &amp; Cloud</h3>
+                <p>APIs, data &amp; auth that scale</p>
+              </div>
+            </header>
+            <ul class="stack-list">
+              <li style="--c:#5FA04E"><span class="mono" aria-hidden="true">No</span><span class="nm">Node.js<small>Server runtime</small></span></li>
+              <li style="--c:#E0234E"><span class="mono" aria-hidden="true">Ne</span><span class="nm">NestJS<small>API framework</small></span></li>
+              <li style="--c:#FFCA28; --fg:#3b2600"><span class="mono" aria-hidden="true">Fb</span><span class="nm">Firebase<small>Auth &amp; realtime</small></span></li>
+              <li style="--c:#3ECF8E; --fg:#06331f"><span class="mono" aria-hidden="true">Sb</span><span class="nm">Supabase<small>Postgres backend</small></span></li>
+              <li style="--c:#4169E1"><span class="mono" aria-hidden="true">Pg</span><span class="nm">PostgreSQL<small>Relational database</small></span></li>
+            </ul>
+          </article>
+
+          <article class="card stack-group stack-group-ai">
+            <header class="sg-head">
+              <span class="sg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+              <div>
+                <h3>AI &amp; Automation</h3>
+                <p>LLM features in real products</p>
+              </div>
+            </header>
+            <ul class="stack-list">
+              <li style="--c:#10A37F"><span class="mono" aria-hidden="true">AI</span><span class="nm">OpenAI<small>GPT models</small></span></li>
+              <li style="--c:linear-gradient(135deg,#4285F4,#9B72CB,#D96570)"><span class="mono" aria-hidden="true">Ge</span><span class="nm">Gemini<small>Google AI</small></span></li>
+              <li style="--c:#D97757"><span class="mono" aria-hidden="true">Cl</span><span class="nm">Claude<small>Anthropic AI</small></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Games -->
+    <section id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">In-House Products</span>
+          <h2 class="section-title">Built &amp; published by IS-TECH</h2>
+          <p class="section-sub">Alongside client software, we design and ship our own mobile experiences.</p>
+        </div>
 
         <article class="card game-feature">
-          <a href="hex-stack-sort/"><img class="banner" src="assets/hex-stack-sort-banner.webp" alt="Hex Stack Sort: Stack. Merge. Clear!" width="1024" height="500"></a>
+          <a href="hex-stack-sort/"><img class="banner" loading="lazy" decoding="async" src="assets/hex-stack-sort-banner.webp" alt="Hex Stack Sort: Stack. Merge. Clear!" width="1024" height="500"></a>
           <div class="body">
-            <img class="app-icon" src="assets/hex-stack-sort-icon.png" alt="Hex Stack Sort app icon" width="84" height="84">
+            <img class="app-icon" loading="lazy" src="assets/hex-stack-sort-icon.png" alt="Hex Stack Sort app icon" width="84" height="84">
             <div class="info">
               <h3>Hex Stack Sort</h3>
               <p>Stack, merge and sort hex tiles. Put 10 of one color on top of a stack to clear it, and don't let the board fill up.</p>
               <div class="store-row">
                 <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.istech.hexstacksort" rel="noopener">
-                  <img src="assets/google-play-badge.png" alt="Get it on Google Play" width="564" height="168">
+                  <img src="assets/google-play-badge.png" alt="Get Hex Stack Sort on Google Play" width="564" height="168" loading="lazy">
                 </a>
                 <span class="store-note">Launching soon. The store page opens once the game is public.</span>
               </div>
             </div>
           </div>
-          <div class="body" style="padding-top:0">
-            <div class="actions" style="margin-top:0">
+          <div class="body body-tight">
+            <div class="actions actions-flush">
               <a class="btn game" href="hex-stack-sort/">&#9654; Watch the trailer</a>
               <a class="btn secondary" href="hex-stack-sort/privacy.html">Privacy policy</a>
             </div>
           </div>
         </article>
+
+        <div class="grid-2 product-grid">
+          <article class="card product-card">
+            <div class="product-top">
+              <img class="app-icon" src="assets/subh-warrior-icon.png" alt="Subh Warrior app icon" width="72" height="72" loading="lazy">
+              <div>
+                <h3>Subh Warrior</h3>
+                <span class="status-tag live">Live on Google Play</span>
+              </div>
+            </div>
+            <p>A 28-day morning-routine challenge: pray Fajr on time and log 60+ minutes of deep work before 8 AM. Streaks, progress charts, a leaderboard and Fajr reminders.</p>
+            <ul class="feature-chips" aria-label="Highlights">
+              <li>Fajr prayer times</li>
+              <li>Streaks &amp; progress</li>
+              <li>Leaderboard</li>
+            </ul>
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.subhwarrior.app" target="_blank" rel="noopener">
+              <img src="assets/google-play-badge.png" alt="Get Subh Warrior on Google Play" width="564" height="168" loading="lazy">
+            </a>
+          </article>
+
+          <article class="card product-card">
+            <div class="product-top">
+              <img class="app-icon" src="assets/fitnesspal-icon.png" alt="FitnessPal app icon" width="72" height="72" loading="lazy">
+              <div>
+                <h3>FitnessPal</h3>
+                <span class="status-tag">Coming soon</span>
+              </div>
+            </div>
+            <p>An all-in-one fitness companion: step tracking, workout and calorie logging, gym session management, and AI-powered diet guidance.</p>
+            <ul class="feature-chips" aria-label="Highlights">
+              <li>Step tracking</li>
+              <li>Workouts &amp; calories</li>
+              <li>AI diet coach</li>
+            </ul>
+            <a class="btn secondary" href="#contact">Get notified at launch</a>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- Contact -->
     <section id="contact">
       <div class="wrap">
-        <div class="card tile">
-          <div class="ico">&#9993;</div>
-          <h4>Get in touch</h4>
-          <p>Questions, feedback or bug reports: <a href="mailto:ahmedboby66@gmail.com">ahmedboby66@gmail.com</a></p>
+        <div class="section-head">
+          <span class="section-kicker">Get In Touch</span>
+          <h2 class="section-title">Start your digital project today</h2>
+          <p class="section-sub">Book a free consultation. Tell us what you are building and we will reply with a practical plan.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-panel">
+            <div>
+              <h3 class="panel-title">Direct Channels</h3>
+              <p class="panel-sub">Reach out directly on WhatsApp or by email for project inquiries, quotes, or product support.</p>
+
+              <div class="contact-list">
+                <div class="contact-item">
+                  <div class="c-ico wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+                  <div>
+                    <small>WhatsApp</small>
+                    <a href="https://wa.me/8801879237935" target="_blank" rel="noopener">+880 1879237935</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+                  <div>
+                    <small>Email</small>
+                    <a href="mailto:ahmedboby66@gmail.com">ahmedboby66@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions actions-flush">
+              <a class="btn whatsapp" href="https://wa.me/8801879237935?text=Hi%20IS-TECH%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="btn secondary" href="mailto:ahmedboby66@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20IS-TECH">Send Email</a>
+            </div>
+          </div>
+
+          <form class="card inquiry-form" id="inquiry-form">
+            <div>
+              <h3>Quick Project Brief</h3>
+              <p class="sub">Fill this out to open a pre-filled WhatsApp message or email.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inq-name">Your Name</label>
+                <input id="inq-name" name="name" type="text" placeholder="e.g. Rahim Ahmed" required>
+              </div>
+              <div class="field">
+                <label for="inq-service">Service Needed</label>
+                <select id="inq-service" name="service">
+                  <option value="Mobile App (Android / iOS / Flutter)">Mobile App (Android / iOS / Flutter)</option>
+                  <option value="Website / Web App">Website / Web App</option>
+                  <option value="E-Commerce Solution">E-Commerce Solution</option>
+                  <option value="Business Management System">Business Management System</option>
+                  <option value="Custom Software / API">Custom Software / API</option>
+                  <option value="AI Integration / Automation">AI Integration / Automation</option>
+                  <option value="UI / UX Design">UI / UX Design</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inq-details">Project Details</label>
+              <textarea id="inq-details" name="details" rows="4" placeholder="Briefly describe your idea, timeline, or goals..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn whatsapp" type="submit" data-channel="whatsapp">Send via WhatsApp</button>
+              <button class="btn secondary" type="button" id="send-email-btn">Send via Email</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -78,12 +500,19 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; 2026 IS-Tech</span>
+      <span>&copy; 2026 IS-TECH. App, Web &amp; Custom Software Development.</span>
       <nav aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
         <a href="hex-stack-sort/">Hex Stack Sort</a>
+        <a href="https://play.google.com/store/apps/details?id=com.subhwarrior.app" target="_blank" rel="noopener">Subh Warrior</a>
         <a href="hex-stack-sort/privacy.html">Privacy policy</a>
       </nav>
     </div>
   </footer>
+
+  <script src="assets/app.js"></script>
 </body>
 </html>
