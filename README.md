@@ -8,6 +8,8 @@ Static site (plain HTML/CSS/JS, no build step) on GitHub Pages at
 | `/ISTECH/` | IS-TECH business site: services, process, tech stack, products, contact |
 | `/ISTECH/hex-stack-sort/` | Hex Stack Sort game page (Play listing "website") |
 | `/ISTECH/hex-stack-sort/privacy.html` | Privacy policy (Play Console + AdMob) |
+| `/ISTECH/last-seven-minutes/` | The Last 7 Minutes game page (Play listing "website") |
+| `/ISTECH/last-seven-minutes/privacy.html` | Its privacy policy (Play Console + AdMob): Crashlytics, opt-in Analytics, rewarded ads, Play Billing |
 | `/ISTECH/sitemap.xml` | Sitemap. Submit it in Google Search Console. |
 
 ## Domain-root files live in a separate repo
@@ -42,6 +44,11 @@ update the `istiaq66.github.io/ISTECH/` URLs in `index.html` (canonical,
   That page only works once the game is in **production**. On launch day,
   delete the `<span class="store-note">Launching soon...</span>` lines in
   `index.html` and `hex-stack-sort/index.html`.
+- The Last 7 Minutes links to
+  `https://play.google.com/store/apps/details?id=com.istech.last_seven_minutes`;
+  on launch day delete its `store-note` lines in `index.html` and
+  `last-seven-minutes/index.html`. Its policy must change with the game's
+  data use (`docs/RELEASE.md` in the game repo).
 - FitnessPal shows "Coming soon" with no store link. When it is published,
   replace its tag and button in `index.html` with a Play badge.
 - Play Console → App content → set the developer website to

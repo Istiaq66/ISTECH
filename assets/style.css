@@ -543,3 +543,16 @@ section { padding: 56px 0; }
 .site-footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--text); }
+
+/* ---------- The Last 7 Minutes (/last-seven-minutes/) ---------- */
+.game-hero.l7-hero {
+  background:
+    radial-gradient(circle at 18% 30%, rgba(224, 71, 91, 0.32), transparent 55%),
+    linear-gradient(180deg, #111827, #070a11);
+}
+.l7-hero .app-icon { border-radius: 26px; }
+.l7-title { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; letter-spacing: 0.02em; }
+.l7-title span { color: #e0475b; }
+.shots.landscape img { width: min(78vw, 420px); aspect-ratio: 16 / 9; }
+.l7-story p { line-height: 1.7; }
+.game-feature + .game-feature { margin-top: 24px; }
