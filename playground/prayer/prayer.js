@@ -1,5 +1,7 @@
 // Prayer Room page: world (language + day phase), tabs, and the four panels.
 import { initWorld, getWorld } from '../assets/world.js';
+import { getStrings } from '../assets/i18n.js';
+import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 import { initQuran } from './quran.js';
 import { initTimes } from './times.js';
 import { initQibla } from './qibla.js';
@@ -54,6 +56,13 @@ function renderToday() {
   if (h) today.append(Object.assign(document.createElement('span'), { className: 'hijri', textContent: h }));
 }
 setInterval(renderToday, 60000);
+
+// The window shows the visitor's own weather, softly.
+const windowSky = mountWeather(document.getElementById('wx-window'), { box: { x: 300, y: 50, w: 200, h: 290 }, room: 'prayer' });
+document.addEventListener('world:change', async (e) => {
+  windowSky.set(e.detail.sky, e.detail.phase);
+  try { renderWeatherTag(document.querySelector('.wx-tag'), e.detail, await getStrings(e.detail.lang)); } catch { /* no tag */ }
+});
 
 // The language button names the other language.
 document.addEventListener('world:change', (e) => {

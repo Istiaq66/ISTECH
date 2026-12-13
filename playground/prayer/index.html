@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="prayer.css">
+  <link rel="stylesheet" href="/playground/assets/weather.css">
   <link rel="stylesheet" href="/playground/assets/site-bar.css">
   <script type="module" src="/playground/assets/site-bar.js"></script>
   <script type="module" src="prayer.js"></script>
@@ -128,6 +129,8 @@
             <circle cx="458" cy="250" r="1.1"/><circle cx="360" cy="280" r="0.9"/>
           </g>
           <rect x="400" y="100" width="80" height="60" class="moon" mask="url(#crescent)"/>
+          <!-- live weather, gently (weather-fx.js): no lightning here -->
+          <g id="wx-window"></g>
           <rect x="300" y="50" width="200" height="290" fill="url(#jali)"/>
         </g>
         <rect x="286" y="334" width="228" height="12" rx="2" class="sill"/>
@@ -256,6 +259,7 @@
     </div>
 
     <p class="today" id="today"></p>
+    <p class="wx-tag" hidden><span class="wx-dot" aria-hidden="true"></span><span class="wx-text"></span></p>
     </div>
 
     <section class="panel" aria-label="Prayer Room">

@@ -2,7 +2,7 @@
 // GET /context → the visitor's approximate location and live weather, used to
 // set the Playground's language, season, day/night and weather. Nothing about
 // the visitor is stored.
-import { isAllowedOrigin, round, shapeContext, parseMet, cacheSeconds } from './lib.js';
+import { isAllowedOrigin, round, shapeContext, parseMet, trimMet, cacheSeconds } from './lib.js';
 
 const MET_URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
 const USER_AGENT = 'istech-playground/1.0 https://istech.netlify.app';
@@ -17,23 +17,26 @@ function corsHeaders(origin) {
   return h;
 }
 
+// The forecast is cached per 0.1° square until MET says it expires; the hour
+// we are in is picked from it on every request, so the weather moves on.
 async function weatherFor(lat, lon, ctx) {
   if (lat === null || lon === null) return null;
   const gLat = round(lat, 1);
   const gLon = round(lon, 1);
-  const key = new Request(`https://met.cache/${gLat}/${gLon}`);
+  const key = new Request(`https://met.cache/v2/${gLat}/${gLon}`);
   const cache = caches.default;
   const hit = await cache.match(key);
-  if (hit) return hit.json();
+  if (hit) return parseMet(await hit.json());
   try {
     const res = await fetch(`${MET_URL}?lat=${gLat}&lon=${gLon}`, {
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
       signal: AbortSignal.timeout(2000),
     });
     if (!res.ok) return null;
-    const weather = parseMet(await res.json());
+    const small = trimMet(await res.json());
+    const weather = parseMet(small);
     if (!weather) return null;
-    const stored = new Response(JSON.stringify(weather), {
+    const stored = new Response(JSON.stringify(small), {
       headers: {
         'Content-Type': 'application/json',
         'Cache-Control': `s-maxage=${cacheSeconds(res.headers.get('Expires'))}`,

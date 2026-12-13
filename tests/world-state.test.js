@@ -11,7 +11,8 @@ const local = { year: 2026, month: 12, day: 13, hour: 14, minute: 0 };
 
 test('Bangladesh visitor: Bangla, Bangla season, daytime, live weather', () => {
   assert.deepEqual(worldState({ ctx: dhakaCtx, now: dhakaAfternoon, local }),
-    { lang: 'bn', season: 'hemonto', phase: 'day', weather: 'fog', country: 'BD' });
+    { lang: 'bn', season: 'hemonto', phase: 'day', weather: 'fog', country: 'BD', city: 'Dhaka',
+      sky: { condition: 'fog', detail: 'fog', intensity: 'moderate', tempC: 18, windMs: null, windFrom: null, cloud: null } });
 });
 
 test('saved language wins over location', () => {
@@ -26,7 +27,7 @@ test('southern hemisphere season flips', () => {
 test('no coordinates: phase from the local clock, weather clear', () => {
   const s = worldState({ ctx: { country: null, lat: null, lon: null }, now: dhakaAfternoon,
     local: { ...local, hour: 23, minute: 10 }, navLang: 'en-US' });
-  assert.deepEqual(s, { lang: 'en', season: 'winter', phase: 'night', weather: 'clear', country: null });
+  assert.deepEqual(s, { lang: 'en', season: 'winter', phase: 'night', weather: 'clear', country: null, city: null, sky: null });
 });
 
 test('night in Dhaka from sun position', () => {
@@ -35,9 +36,23 @@ test('night in Dhaka from sun position', () => {
 });
 
 test('untrusted context values are dropped', () => {
-  assert.deepEqual(cleanContext({ country: '<b>', lat: 'x', lon: 999, weather: { condition: 'lava' } }),
-    { country: null, lat: null, lon: null, weather: 'clear' });
-  assert.deepEqual(cleanContext(null), { country: null, lat: null, lon: null, weather: 'clear' });
-  assert.deepEqual(cleanContext({ country: 'GB', lat: 51.5, lon: -0.1, weather: { condition: 'rain' } }),
-    { country: 'GB', lat: 51.5, lon: -0.1, weather: 'rain' });
+  const empty = { country: null, city: null, lat: null, lon: null, weather: 'clear', sky: null };
+  assert.deepEqual(cleanContext({ country: '<b>', city: '<img src=x>', lat: 'x', lon: 999, weather: { condition: 'lava' } }), empty);
+  assert.deepEqual(cleanContext(null), empty);
+  assert.deepEqual(cleanContext({ country: 'GB', city: 'London', lat: 51.5, lon: -0.1, weather: { condition: 'rain' } }),
+    { country: 'GB', city: 'London', lat: 51.5, lon: -0.1, weather: 'rain',
+      sky: { condition: 'rain', detail: 'rain', intensity: 'moderate', tempC: null, windMs: null, windFrom: null, cloud: null } });
 });
+
+test('live weather details are kept when sane, dropped when not', () => {
+  const w = { condition: 'rain', detail: 'showers', intensity: 'heavy', tempC: 24.6, windMs: 9.3, windFrom: 200, cloud: 95, symbol: 'x' };
+  assert.deepEqual(cleanContext({ weather: w }).sky,
+    { condition: 'rain', detail: 'showers', intensity: 'heavy', tempC: 24.6, windMs: 9.3, windFrom: 200, cloud: 95 });
+  const bad = { condition: 'snow', detail: 'lava', intensity: 'extreme', tempC: 400, windMs: -3, windFrom: 720, cloud: 'lots' };
+  assert.deepEqual(cleanContext({ weather: bad }).sky,
+    { condition: 'snow', detail: 'snow', intensity: 'moderate', tempC: null, windMs: null, windFrom: null, cloud: null });
+  // a detail that does not belong to the condition is not trusted
+  assert.equal(cleanContext({ weather: { condition: 'clear', detail: 'thunder' } }).sky.detail, 'clear');
+  assert.equal(cleanContext({ city: 'x'.repeat(80) }).city, null);
+});
+

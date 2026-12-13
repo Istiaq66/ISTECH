@@ -2,6 +2,7 @@
 import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
 import { readSettings, readPlace, shelfLayout } from '../assets/reading-core.js';
+import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const SETTINGS = 'pg-reading';
@@ -202,8 +203,12 @@ lampBtn.addEventListener('click', () => {
   renderLamp();
 });
 
+// The window shows the visitor's own weather.
+const windowSky = mountWeather(document.getElementById('wx-window'), { box: { x: 470, y: 40, w: 220, h: 270 }, room: 'reading' });
+
 // The language button names the other language.
 document.addEventListener('world:change', async (e) => {
+  windowSky.set(e.detail.sky, e.detail.phase);
   const other = e.detail.lang === 'bn' ? 'en' : 'bn';
   for (const b of document.querySelectorAll('[data-lang-toggle]')) {
     b.textContent = other === 'bn' ? 'বাংলা' : 'EN';
@@ -215,6 +220,7 @@ document.addEventListener('world:change', async (e) => {
     renderLamp();
     if (catalog.length) { renderFilters(); renderBooks(); renderRecommended(); }
   }
+  renderWeatherTag(document.querySelector('.wx-tag'), e.detail, t);
 });
 document.addEventListener('reading:place', renderBooks);
 

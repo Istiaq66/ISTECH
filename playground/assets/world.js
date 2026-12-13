@@ -6,7 +6,7 @@ import { worldState, tzFallback, cleanContext } from './world-core.js';
 import { loadLang } from './i18n.js';
 
 const MINUTE = 6e4;
-const REFETCH = 30 * MINUTE;
+const REFETCH = 10 * MINUTE; // the weather moves on; the Worker caches the forecast
 const LANG_KEY = 'pg-lang';
 
 let ctx = null;
@@ -53,6 +53,7 @@ async function apply() {
   root.dataset.phase = next.phase;
   root.dataset.season = next.season;
   root.dataset.weather = next.weather;
+  root.dataset.wx = next.sky?.detail ?? 'clear';
   if (!state || state.lang !== next.lang) {
     try { await loadLang(next.lang); } catch { /* keep the HTML's own text */ }
   }

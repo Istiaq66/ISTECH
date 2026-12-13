@@ -2,11 +2,12 @@
 // World state comes from world.js via the `world:change` event.
 import { initWorld } from './world.js';
 import { getStrings, seasonSign } from './i18n.js';
+import { mountWeather, renderWeatherTag } from './weather-fx.js';
 
 const $ = (sel) => document.querySelector(sel);
 const root = document.documentElement;
 
-// Particle budget: 20 weather + 12 season + 8 ground decorations = 40.
+// Particles: 12 season + 8 ground decorations. Weather is drawn by weather-fx.js.
 function sprinkle(container, tag, count, fall) {
   for (let i = 0; i < count; i += 1) {
     const el = document.createElement(tag);
@@ -20,7 +21,6 @@ function sprinkle(container, tag, count, fall) {
     container.append(el);
   }
 }
-sprinkle($('.fx-weather'), 'i', 20, true);
 sprinkle($('.fx-season'), 'i', 12, true);
 sprinkle($('.deco'), 'b', 8, false);
 
@@ -30,8 +30,29 @@ document.addEventListener('visibilitychange', () => {
 
 let world = null;
 
+// The live sky over the whole House, sized to the screen.
+const wxSvg = $('.wx-sky');
+const skyBox = () => ({ x: 0, y: 0, w: Math.max(320, innerWidth), h: Math.max(320, innerHeight) });
+let box = skyBox();
+const fit = (b) => wxSvg.setAttribute('viewBox', `0 0 ${b.w} ${b.h}`);
+fit(box);
+const sky = mountWeather(wxSvg, { box, room: 'house' });
+let resizeTimer = 0;
+addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const next = skyBox();
+    // a phone's address bar coming and going is not worth a redraw
+    if (Math.abs(next.w - box.w) < 40 && Math.abs(next.h - box.h) < 120) return;
+    box = next;
+    fit(box);
+    sky.resize(box);
+  }, 300);
+});
+
 document.addEventListener('world:change', async (e) => {
   world = e.detail;
+  sky.set(world.sky, world.phase);
   const other = world.lang === 'bn' ? 'en' : 'bn';
   const toggle = $('.lang');
   toggle.textContent = other === 'bn' ? 'বাংলা' : 'EN';
@@ -41,6 +62,7 @@ document.addEventListener('world:change', async (e) => {
     const sign = seasonSign(world.season, cur, alt);
     $('.sign-main').textContent = sign.main;
     $('.sign-other').textContent = sign.other;
+    renderWeatherTag($('.wx-tag'), world, cur);
   } catch { /* strings unavailable: keep the HTML defaults */ }
 });
 

@@ -110,17 +110,40 @@ export function tzFallback(tz) {
 }
 
 const CONDITIONS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'thunder'];
-const num = (v, max) => (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max ? v : null);
+// The finer kinds each condition may carry (the first is its default).
+const DETAILS = {
+  clear: ['clear', 'fair'], cloudy: ['cloudy', 'partly'], fog: ['fog'],
+  rain: ['rain', 'drizzle', 'showers', 'sleet'], snow: ['snow'], thunder: ['thunder'],
+};
+const INTENSITIES = ['light', 'moderate', 'heavy'];
+const num = (v, max, min = -max) => (typeof v === 'number' && Number.isFinite(v) && v <= max && v >= min ? v : null);
+
+// Live weather, cleaned: what the scenes draw and the weather tag says.
+function cleanSky(w) {
+  if (!w || typeof w !== 'object' || !CONDITIONS.includes(w.condition)) return null;
+  const kinds = DETAILS[w.condition];
+  return {
+    condition: w.condition,
+    detail: kinds.includes(w.detail) ? w.detail : kinds[0],
+    intensity: INTENSITIES.includes(w.intensity) ? w.intensity : 'moderate',
+    tempC: num(w.tempC, 70),
+    windMs: num(w.windMs, 80, 0),
+    windFrom: num(w.windFrom, 360, 0),
+    cloud: num(w.cloud, 100, 0),
+  };
+}
 
 // Everything from /context is untrusted: keep only values from known shapes.
 export function cleanContext(ctx) {
   const c = ctx && typeof ctx === 'object' ? ctx : {};
-  const cond = c.weather && c.weather.condition;
+  const sky = cleanSky(c.weather);
   return {
     country: typeof c.country === 'string' && /^[A-Z]{2}$/.test(c.country) ? c.country : null,
+    city: typeof c.city === 'string' && /^[^\u0000-\u001f<>]{1,60}$/.test(c.city) ? c.city : null,
     lat: num(c.lat, 90),
     lon: num(c.lon, 180),
-    weather: CONDITIONS.includes(cond) ? cond : 'clear',
+    weather: sky ? sky.condition : 'clear',
+    sky,
   };
 }
 
@@ -138,5 +161,7 @@ export function worldState({ ctx, saved, navLang, now, local }) {
     phase: ph,
     weather: c.weather,
     country: c.country,
+    city: c.city,
+    sky: c.sky,
   };
 }

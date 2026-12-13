@@ -126,7 +126,11 @@ no bundler. The main site nav and footer get a **Playground** link.
 
 - `GET /context` → `{ country, city, lat, lon, timezone, weather }`.
   `lat/lon` from `request.cf`, rounded to 2 decimals before use or return.
-  `weather` = `{ condition: clear|cloudy|rain|thunder|snow|fog, tempC, symbol }`
+  `weather` = `{ condition: clear|cloudy|rain|thunder|snow|fog, detail, intensity,
+  tempC, symbol, windMs, windFrom, cloud, precipMm }` (`detail`: clear, fair,
+  partly, cloudy, fog, drizzle, rain, showers, sleet, snow, thunder; `intensity`:
+  light|moderate|heavy) for the hour we are in. The Worker caches twelve hours of
+  the forecast and picks the current hour on each request.
   from MET Norway `locationforecast/2.0/compact`, fetched with
   `User-Agent: istech-playground/1.0 https://istech.netlify.app` and cached
   in the Cache API per 0.1° grid cell, honouring `Expires`. Response cached
@@ -148,7 +152,8 @@ On load, `world.js`:
    `Intl.DateTimeFormat().resolvedOptions().timeZone`, country guessed from
    it (`Asia/Dhaka` → BD), hemisphere from timezone, no weather (clear).
 3. Derives and exposes `{ lang, season, phase, weather }`, re-checking
-   `phase` every minute and `weather` every 30 min.
+   `phase` every minute and `weather` every 10 min (owner, 2026-12-14: the
+   weather should keep changing on screen).
 
 - **Language**: saved choice → else `bn` if country is BD or
   `navigator.language` starts with `bn` → else `en`. EN / বাংলা toggle always
@@ -182,7 +187,8 @@ On load, `world.js`:
 
 ### 7.1 Prayer Room (private, quiet)
 - Centre: an original illustrated **jainamaz**, soft lamp light; scene follows
-  day/night but **no weather effects, no music, nothing autoplays**.
+  day/night and (owner, 2026-12-14) shows the live weather softly behind the
+  window lattice: no lightning, no flashing; **no music, nothing autoplays**.
 - **Surah player**: list of 114 surahs (names in Arabic/English/Bangla,
   bundled JSON). Reciter choice from AlQuran Cloud audio editions (start with
   `ar.alafasy`, `ar.husary`; builder confirms more exist). Play/pause,

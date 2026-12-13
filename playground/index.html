@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/house.css">
+  <link rel="stylesheet" href="assets/weather.css">
   <link rel="stylesheet" href="/playground/assets/site-bar.css">
   <script type="module" src="/playground/assets/site-bar.js"></script>
   <script type="module" src="assets/house.js"></script>
@@ -67,11 +68,9 @@
     <div class="stars"></div>
     <div class="sun"></div>
     <div class="moon"></div>
-    <div class="clouds"><span></span><span></span><span></span></div>
+    <svg class="wx-sky" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="mist"></div>
-    <div class="fx fx-weather"></div>
     <div class="fx fx-season"></div>
-    <div class="flash"></div>
   </div>
 
   <header class="topbar">
@@ -82,6 +81,7 @@
 
   <main class="stage" id="main">
     <p class="tagline" data-i18n="tagline">A small place to rest, read, talk and play.</p>
+    <p class="wx-tag" hidden><span class="wx-dot" aria-hidden="true"></span><span class="wx-text"></span></p>
 
     <div class="house">
       <div class="roof"><span class="neon">IS-TECH HOUSE</span></div>

@@ -109,31 +109,12 @@ body {
   box-shadow: inset -12px -6px 0 0 #d9d3b8, 0 0 40px 8px rgba(244, 241, 226, 0.25);
 }
 [data-phase="night"] .moon { opacity: 1; }
+[data-phase="night"][data-weather="rain"] .moon, [data-phase="night"][data-weather="thunder"] .moon,
+[data-phase="night"][data-weather="fog"] .moon, [data-phase="night"][data-weather="snow"] .moon { opacity: 0.35; }
 @media (max-width: 600px) { .sun, .moon { top: 64px; right: auto; left: 5%; } } /* the free corner beside the title */
 
-/* Clouds: always present, denser when cloudy / rain. */
-.clouds { inset: 0 0 50% 0; opacity: 0.35; transition: opacity 2s ease; }
-.clouds span {
-  position: absolute;
-  width: 180px; height: 52px;
-  border-radius: 52px;
-  background: #fff;
-  filter: blur(2px);
-  animation: drift 90s linear infinite;
-}
-.clouds span::before, .clouds span::after {
-  content: ""; position: absolute; background: inherit; border-radius: 50%;
-}
-.clouds span::before { width: 80px; height: 80px; left: 26px; top: -38px; }
-.clouds span::after  { width: 100px; height: 100px; right: 22px; top: -54px; }
-.clouds span:nth-child(1) { top: 16%; left: -20%; }
-.clouds span:nth-child(2) { top: 30%; left: 30%; transform: scale(0.7); animation-duration: 120s; animation-delay: -40s; }
-.clouds span:nth-child(3) { top: 8%; left: 60%; transform: scale(0.85); animation-duration: 140s; animation-delay: -80s; }
-[data-phase="night"] .clouds span { background: #31406a; }
-[data-weather="cloudy"] .clouds, [data-weather="rain"] .clouds { opacity: 0.9; }
-[data-weather="thunder"] .clouds { opacity: 1; }
-[data-weather="thunder"] .clouds span { background: #4a5068; }
-@keyframes drift { to { translate: 140vw 0; } }
+/* Clouds, rain, snow, fog and lightning: the .wx-sky layer (weather-fx.js, weather.css). */
+.wx-sky { inset: 0; width: 100%; height: 100%; display: block; }
 
 .mist {
   inset: 30% 0 0 0;
@@ -149,15 +130,6 @@ body {
 }
 [data-weather="fog"] .mist { opacity: 1; }
 
-.flash { inset: 0; background: #fff; opacity: 0; }
-[data-weather="thunder"] .flash { animation: flash 9s infinite; }
-@keyframes flash {
-  0%, 90%, 93%, 100% { opacity: 0; }
-  91% { opacity: 0.55; }
-  92% { opacity: 0.1; }
-  92.5% { opacity: 0.4; }
-}
-
 /* ---------- Particles (house.js adds <i> with --x --d --t --s) ---------- */
 .fx { inset: 0; }
 .fx i {
@@ -168,24 +140,6 @@ body {
   animation: fall var(--t) linear var(--d) infinite;
 }
 @keyframes fall { to { transform: translate(var(--drift, 0), 115vh); } }
-
-[data-weather="rain"] .fx-weather i,
-[data-weather="thunder"] .fx-weather i {
-  display: block;
-  width: 2px; height: 26px;
-  background: linear-gradient(to bottom, rgba(220, 235, 255, 0), rgba(235, 244, 255, 0.95));
-  --drift: -6vh;
-  animation-duration: calc(var(--t) * 0.18);
-}
-[data-weather="snow"] .fx-weather i {
-  display: block;
-  width: var(--s); height: var(--s);
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.9;
-  --drift: 6vw;
-  animation-duration: calc(var(--t) * 1.4);
-}
 
 /* Seasonal falling things: spring blossoms, autumn leaves. */
 [data-season="boshonto"] .fx-season i,
@@ -267,8 +221,9 @@ body {
   justify-content: flex-end;
   padding: 8px 12px 0;
 }
+.stage > .wx-tag { margin: 0 0 16px; }
 .tagline {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   text-align: center;
   font-weight: 600;
   max-width: 36ch;
@@ -531,7 +486,6 @@ button.room:active, a.room:active { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .fx i { display: none !important; }
-  .flash { display: none; }
 }
 
 @media (min-width: 900px) {

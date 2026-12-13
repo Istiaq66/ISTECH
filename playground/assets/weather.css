@@ -1,0 +1,48 @@
+/* Live weather layer (weather-fx.js). Shared by the House, Reading Bar and Prayer Room. */
+.wx-layer { transition: opacity 1.6s ease; }
+.wx-drift { animation: wx-drift var(--t) linear var(--d) infinite; }
+@keyframes wx-drift { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+.wx-puff ellipse { transform-box: fill-box; transform-origin: center; animation: wx-breathe var(--b) ease-in-out infinite alternate; }
+@keyframes wx-breathe { to { transform: scale(1.08, 1.05); } }
+.wx-bank { animation: wx-bank var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes wx-bank { to { transform: translateX(var(--dx)); } }
+.wx-tilt { transition: transform 2.8s cubic-bezier(0.45, 0.05, 0.35, 1); }
+.wx-drop {
+  stroke: #d8e6ff; stroke-opacity: calc(var(--a) * var(--o)); stroke-width: 1.4; stroke-linecap: round;
+  animation: wx-fall var(--t) linear var(--d) infinite; transition: opacity 1.4s ease;
+}
+.wx-drop.off { opacity: 0; }
+.wx-fall { animation: wx-fall var(--t) linear var(--d) infinite; }
+@keyframes wx-fall { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
+.wx-drifting { animation-name: wx-fall-drift; }
+@keyframes wx-fall-drift {
+  from { transform: translate(calc(var(--dx, 0px) * -0.5), var(--from)); }
+  to { transform: translate(calc(var(--dx, 0px) * 0.5), var(--to)); }
+}
+.wx-flake { fill: #fff; opacity: var(--o); animation: wx-sway var(--st) ease-in-out infinite alternate; }
+@keyframes wx-sway { from { transform: translateX(calc(var(--sx) * -1)); } to { transform: translateX(var(--sx)); } }
+.wx-splash {
+  fill: none; stroke: rgba(220, 232, 255, 0.75); stroke-width: 1.1;
+  transform-box: fill-box; transform-origin: center; animation: wx-splash var(--t) ease-out var(--d) infinite;
+}
+@keyframes wx-splash { 0% { transform: scale(0.2); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+.wx-flash { fill: #eef3ff; opacity: 0; animation: wx-flash 0.85s ease-out forwards; pointer-events: none; }
+.wx-bolt { fill: none; stroke: #f6f8ff; stroke-linejoin: round; stroke-linecap: round; opacity: 0; animation: wx-flash 0.85s ease-out forwards; }
+@keyframes wx-flash { 0% { opacity: 0; } 6% { opacity: 0.6; } 16% { opacity: 0.1; } 24% { opacity: 0.45; } 100% { opacity: 0; } }
+.wx-paused, .wx-paused * { animation-play-state: paused !important; }
+
+/* The weather tag */
+.wx-tag {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px 6px 10px;
+  border-radius: 999px; font-size: 0.82rem; font-weight: 600; line-height: 1.2;
+  background: rgba(10, 20, 40, 0.42); color: #f3f6fb; border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.wx-tag[hidden] { display: none; }
+.wx-dot { width: 8px; height: 8px; border-radius: 50%; background: #7fd18b; flex: none; box-shadow: 0 0 0 0 rgba(127, 209, 139, 0.6); animation: wx-live 3s ease-out infinite; }
+@keyframes wx-live { 70% { box-shadow: 0 0 0 7px rgba(127, 209, 139, 0); } 100% { box-shadow: 0 0 0 0 rgba(127, 209, 139, 0); } }
+.wx-tag:lang(bn), :lang(bn) .wx-tag { font-family: "Hind Siliguri", Inter, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wx *, .wx-dot { animation: none !important; transition: none !important; }
+}

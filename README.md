@@ -39,8 +39,17 @@ dark; each room keeps its own mood inside that frame. Rooms not open yet say
 - `playground/assets/world-core.js`: pure logic (season, sunrise/sunset,
   language, fallbacks), tested in `tests/`.
 - `playground/assets/world.js`: asks the Worker for `/context`, sets
-  `<html data-phase data-season data-weather lang>`. Falls back to the
-  browser's time zone if the Worker can't be reached.
+  `<html data-phase data-season data-weather data-wx lang>` and asks again
+  every 10 minutes while the page is open. Falls back to the browser's
+  time zone if the Worker can't be reached.
+- Live weather, animated: `weather-core.js` (pure: how much rain or snow,
+  how it leans with the wind, gusts, cloud cover, the tag's words; tested)
+  and `weather-fx.js` + `weather.css` (draws it in an SVG group: drifting
+  clouds, rain or snow leaning with each gust, showers that come and go,
+  mist, lightning). The House sky, the Reading Bar window and the Prayer
+  Room window all use it; the Prayer Room never gets lightning. With
+  reduced motion it is a still picture. A small tag reads e.g.
+  "Dhaka · 27° · Light rain".
 - `playground/assets/i18n/{en,bn}.json`: all text. Both files must keep
   the same keys (a test checks this).
 - `playground/privacy.html`: update it whenever the Playground starts

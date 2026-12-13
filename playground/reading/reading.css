@@ -1,5 +1,5 @@
 /* Reading Bar. Warm and still: light follows the visitor's day phase and the
-   lamp switch; rain or snow shows only in the window. */
+   lamp switch; the live weather shows only in the window. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: #24150d; }
@@ -87,6 +87,7 @@ body {
 [data-phase="day"] .sun { opacity: 1; }
 [data-phase="dawn"] .sun, [data-phase="dusk"] .sun { opacity: 0.5; }
 [data-phase="night"] .stars, [data-phase="night"] .moon { opacity: 1; }
+[data-phase="night"]:is([data-weather="rain"], [data-weather="thunder"], [data-weather="fog"], [data-weather="snow"]) :is(.stars, .moon) { opacity: 0.3; }
 [data-phase="dusk"] .stars { opacity: 0.35; }
 [data-weather="cloudy"] .window rect, [data-weather="rain"] .window rect,
 [data-weather="fog"] .window rect, [data-weather="thunder"] .window rect { filter: saturate(0.45) brightness(0.85); }
@@ -94,14 +95,7 @@ body {
 .hills { opacity: 0.85; }
 .beam { fill: var(--beam-color); opacity: var(--beam-opacity); mix-blend-mode: screen; transition: opacity 2s ease; }
 
-.rain, .snow { display: none; }
-[data-weather="rain"] .rain, [data-weather="thunder"] .rain { display: block; }
-[data-weather="snow"] .snow { display: block; }
-.rain path { stroke: rgba(220, 235, 255, 0.7); stroke-width: 1.6; stroke-linecap: round; }
-.rain { animation: rain 0.7s linear infinite; }
-.snow { animation: snow 6s linear infinite; }
-@keyframes rain { from { transform: translate(0, -60px); } to { transform: translate(-20px, 60px); } }
-@keyframes snow { from { transform: translate(0, -80px); } to { transform: translate(10px, 120px); } }
+/* Rain, snow, clouds and mist in the window: weather-fx.js (weather.css). */
 
 .lamp-stop { stop-color: var(--lamp-color); }
 .lamp-glow.pool { opacity: calc(var(--lamp) * 0.55); }
