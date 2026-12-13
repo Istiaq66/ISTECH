@@ -25,8 +25,11 @@ function svg(tag, attrs = {}) {
   return n;
 }
 
+// The book list can show before the reader has loaded, so a quick first tap waits for it.
+let markReaderReady;
+const readerReady = new Promise((resolve) => { markReaderReady = resolve; });
 export function openBook(id, from) {
-  document.dispatchEvent(new CustomEvent('reading:open', { detail: { id, from } }));
+  readerReady.then(() => document.dispatchEvent(new CustomEvent('reading:open', { detail: { id, from } })));
 }
 
 function drawSpines() {
@@ -146,4 +149,4 @@ t = await getStrings(lang);
 drawSpines();
 renderBooks();
 renderLamp();
-import('./reader.js').then((m) => m.initReader?.({ catalog, settings, saveSettings, getLang: () => lang })).catch(() => {});
+import('./reader.js').then((m) => m.initReader?.({ catalog, settings, saveSettings, getLang: () => lang })).catch(() => {}).finally(markReaderReady);
