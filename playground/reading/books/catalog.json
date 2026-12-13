@@ -1,10 +1,91 @@
 [
  {
+  "id": "confessions-ghazzali",
+  "title": "The Confessions of al-Ghazzali",
+  "author": "Imam al-Ghazali · tr. Claud Field",
+  "year": "1909",
+  "lang": "en",
+  "cat": "islamic",
+  "chapters": 8,
+  "spine": "#2f5e4a"
+ },
+ {
+  "id": "as-a-man-thinketh",
+  "title": "As a Man Thinketh",
+  "author": "James Allen",
+  "year": "1903",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 7,
+  "spine": "#7a5a2e"
+ },
+ {
+  "id": "twenty-four-hours",
+  "title": "How to Live on 24 Hours a Day",
+  "author": "Arnold Bennett",
+  "year": "1908",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 12,
+  "spine": "#35506b"
+ },
+ {
+  "id": "self-help",
+  "title": "Self-Help",
+  "author": "Samuel Smiles",
+  "year": "1859",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 13,
+  "spine": "#5a3a24"
+ },
+ {
+  "id": "meditations",
+  "title": "Meditations",
+  "author": "Marcus Aurelius · tr. George Long",
+  "year": "1862",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 12,
+  "spine": "#6b6b5a"
+ },
+ {
+  "id": "franklin",
+  "title": "The Autobiography of Benjamin Franklin",
+  "author": "Benjamin Franklin",
+  "year": "1791",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 19,
+  "spine": "#4a5e2f"
+ },
+ {
+  "id": "art-of-war",
+  "title": "The Art of War",
+  "author": "Sun Tzu · tr. Lionel Giles",
+  "year": "1910",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 13,
+  "spine": "#7a2f2f"
+ },
+ {
+  "id": "acres-of-diamonds",
+  "title": "Acres of Diamonds",
+  "author": "Russell H. Conwell",
+  "year": "1890",
+  "lang": "en",
+  "cat": "self-help",
+  "chapters": 12,
+  "spine": "#2f6b6b"
+ },
+ {
   "id": "hajabarala",
   "title": "হ য ব র ল",
   "author": "সুকুমার রায়",
   "year": "১৯২১",
   "lang": "bn",
+  "cat": "stories",
   "chapters": 9,
   "spine": "#3f6b3a"
  },
@@ -14,6 +95,7 @@
   "author": "Lewis Carroll",
   "year": "1865",
   "lang": "en",
+  "cat": "stories",
   "chapters": 12,
   "spine": "#b5532f"
  },
@@ -23,6 +105,7 @@
   "author": "Kenneth Grahame",
   "year": "1908",
   "lang": "en",
+  "cat": "stories",
   "chapters": 12,
   "spine": "#4d6b2f"
  },
@@ -32,6 +115,7 @@
   "author": "Frances Hodgson Burnett",
   "year": "1911",
   "lang": "en",
+  "cat": "stories",
   "chapters": 27,
   "spine": "#5e7f4f"
  },
@@ -41,6 +125,7 @@
   "author": "Robert Louis Stevenson",
   "year": "1883",
   "lang": "en",
+  "cat": "stories",
   "chapters": 34,
   "spine": "#1f4f5a"
  },
@@ -50,6 +135,7 @@
   "author": "Arthur Conan Doyle",
   "year": "1892",
   "lang": "en",
+  "cat": "stories",
   "chapters": 12,
   "spine": "#2b2f3a"
  },
@@ -59,6 +145,7 @@
   "author": "Aesop · pictures by Milo Winter",
   "year": "1919",
   "lang": "en",
+  "cat": "stories",
   "chapters": 15,
   "spine": "#a33b3b"
  }

@@ -1,0 +1,42 @@
+{
+ "id": "confessions-ghazzali",
+ "title": "The Confessions of al-Ghazzali",
+ "author": "Imam al-Ghazali · tr. Claud Field",
+ "year": "1909",
+ "lang": "en",
+ "cat": "islamic",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction"
+  },
+  {
+   "n": 2,
+   "title": "Ghazzali’s Search for Truth"
+  },
+  {
+   "n": 3,
+   "title": "The Subterfuges of the Sophists"
+  },
+  {
+   "n": 4,
+   "title": "The Different Kinds of Seekers After Truth"
+  },
+  {
+   "n": 5,
+   "title": "The Aim of Scholastic Theology and Its Results"
+  },
+  {
+   "n": 6,
+   "title": "Divisions of the Philosophic Sciences"
+  },
+  {
+   "n": 7,
+   "title": "Sufism"
+  },
+  {
+   "n": 8,
+   "title": "The Reality of Inspiration: Its Importance for the Human Race"
+  }
+ ]
+}

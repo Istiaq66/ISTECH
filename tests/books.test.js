@@ -14,12 +14,15 @@ function walk(dir) {
   });
 }
 
-test('catalog has 7 books: 6 English, 1 Bangla, unique ids', () => {
+test('catalog has 15 books: 14 English, 1 Bangla, unique ids, each in a known category', () => {
   const cat = json(new URL('catalog.json', BOOKS));
-  assert.equal(cat.length, 7);
-  assert.equal(cat.filter((b) => b.lang === 'en').length, 6);
+  assert.equal(cat.length, 15);
+  assert.equal(cat.filter((b) => b.lang === 'en').length, 14);
   assert.equal(cat.filter((b) => b.lang === 'bn').length, 1);
-  assert.equal(new Set(cat.map((b) => b.id)).size, 7);
+  assert.equal(new Set(cat.map((b) => b.id)).size, 15);
+  for (const b of cat) assert.ok(['islamic', 'self-help', 'stories'].includes(b.cat), `${b.id} cat ${b.cat}`);
+  assert.equal(cat.filter((b) => b.cat === 'self-help').length, 7);
+  assert.equal(cat.filter((b) => b.cat === 'islamic').length, 1);
   for (const b of cat) {
     assert.ok(b.title && b.author && b.year, b.id);
     assert.match(b.spine, /^#[0-9a-f]{6}$/i, b.id);
@@ -38,11 +41,16 @@ test('every book has its chapter files and they match the index', () => {
   }
 });
 
+const EXPECTED = {
+  alice: 12, 'wind-willows': 12, 'secret-garden': 27, 'treasure-island': 34, sherlock: 12,
+  'confessions-ghazzali': 8, 'as-a-man-thinketh': 7, 'self-help': 13, meditations: 12,
+  'twenty-four-hours': 12, franklin: 19, 'art-of-war': 13, 'acres-of-diamonds': 12,
+};
 test('known chapter counts', () => {
   const cat = Object.fromEntries(json(new URL('catalog.json', BOOKS)).map((b) => [b.id, b.chapters]));
   assert.deepEqual(
-    { alice: cat.alice, 'wind-willows': cat['wind-willows'], 'secret-garden': cat['secret-garden'], 'treasure-island': cat['treasure-island'], sherlock: cat.sherlock },
-    { alice: 12, 'wind-willows': 12, 'secret-garden': 27, 'treasure-island': 34, sherlock: 12 },
+    Object.fromEntries(Object.keys(EXPECTED).map((k) => [k, cat[k]])),
+    EXPECTED,
   );
 });
 
@@ -66,6 +74,10 @@ test('chapter fragments use only plain text tags and are not empty', () => {
 test('books open where they should', () => {
   const alice = json(new URL('alice/index.json', BOOKS));
   assert.match(alice.chapters[0].title, /Down the Rabbit-Hole/i);
+  assert.equal(json(new URL('as-a-man-thinketh/index.json', BOOKS)).chapters[0].title, 'Thought and Character');
+  assert.match(json(new URL('self-help/index.json', BOOKS)).chapters[0].title, /National and Individual/);
+  assert.equal(json(new URL('art-of-war/index.json', BOOKS)).chapters[0].title, 'Laying Plans');
+  assert.equal(json(new URL('confessions-ghazzali/index.json', BOOKS)).chapters.at(-1).title, 'The Reality of Inspiration: Its Importance for the Human Race');
   const hb = json(new URL('hajabarala/index.json', BOOKS));
   assert.ok(hb.chapters.length >= 5);
 });

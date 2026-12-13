@@ -1,0 +1,62 @@
+{
+ "id": "self-help",
+ "title": "Self-Help",
+ "author": "Samuel Smiles",
+ "year": "1859",
+ "lang": "en",
+ "cat": "self-help",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Self-Help: National and Individual"
+  },
+  {
+   "n": 2,
+   "title": "Leaders of Industry: Inventors and Producers"
+  },
+  {
+   "n": 3,
+   "title": "Three Great Potters: Palissy, Böttgher, Wedgwood"
+  },
+  {
+   "n": 4,
+   "title": "Application and Perseverance"
+  },
+  {
+   "n": 5,
+   "title": "Helps and Opportunities: Scientific Pursuits"
+  },
+  {
+   "n": 6,
+   "title": "Workers in Art"
+  },
+  {
+   "n": 7,
+   "title": "Industry and the Peerage"
+  },
+  {
+   "n": 8,
+   "title": "Energy and Courage"
+  },
+  {
+   "n": 9,
+   "title": "Men of Business"
+  },
+  {
+   "n": 10,
+   "title": "Money: Its Use and Abuse"
+  },
+  {
+   "n": 11,
+   "title": "Self-Culture: Facilities and Difficulties"
+  },
+  {
+   "n": 12,
+   "title": "Example: Models"
+  },
+  {
+   "n": 13,
+   "title": "Character: The True Gentleman"
+  }
+ ]
+}

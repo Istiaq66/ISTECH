@@ -1,0 +1,86 @@
+{
+ "id": "franklin",
+ "title": "The Autobiography of Benjamin Franklin",
+ "author": "Benjamin Franklin",
+ "year": "1791",
+ "lang": "en",
+ "cat": "self-help",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Ancestry and Early Youth in Boston"
+  },
+  {
+   "n": 2,
+   "title": "Beginning Life as a Printer"
+  },
+  {
+   "n": 3,
+   "title": "Arrival in Philadelphia"
+  },
+  {
+   "n": 4,
+   "title": "First Visit to Boston"
+  },
+  {
+   "n": 5,
+   "title": "Early Friends in Philadelphia"
+  },
+  {
+   "n": 6,
+   "title": "First Visit to London"
+  },
+  {
+   "n": 7,
+   "title": "Beginning Business in Philadelphia"
+  },
+  {
+   "n": 8,
+   "title": "Business Success and First Public Service"
+  },
+  {
+   "n": 9,
+   "title": "Plan for Attaining Moral Perfection"
+  },
+  {
+   "n": 10,
+   "title": "Poor Richard's Almanac and Other Activities"
+  },
+  {
+   "n": 11,
+   "title": "Interest in Public Affairs"
+  },
+  {
+   "n": 12,
+   "title": "Defense of the Province"
+  },
+  {
+   "n": 13,
+   "title": "Public Services and Duties"
+  },
+  {
+   "n": 14,
+   "title": "Albany Plan of Union"
+  },
+  {
+   "n": 15,
+   "title": "Quarrels with the Proprietary Governors"
+  },
+  {
+   "n": 16,
+   "title": "Braddock's Expedition"
+  },
+  {
+   "n": 17,
+   "title": "Franklin's Defense of the Frontier"
+  },
+  {
+   "n": 18,
+   "title": "Scientific Experiments"
+  },
+  {
+   "n": 19,
+   "title": "Agent of Pennsylvania in London"
+  }
+ ]
+}

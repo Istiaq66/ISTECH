@@ -1,0 +1,62 @@
+{
+ "id": "art-of-war",
+ "title": "The Art of War",
+ "author": "Sun Tzu · tr. Lionel Giles",
+ "year": "1910",
+ "lang": "en",
+ "cat": "self-help",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Laying Plans"
+  },
+  {
+   "n": 2,
+   "title": "Waging War"
+  },
+  {
+   "n": 3,
+   "title": "Attack by Stratagem"
+  },
+  {
+   "n": 4,
+   "title": "Tactical Dispositions"
+  },
+  {
+   "n": 5,
+   "title": "Energy"
+  },
+  {
+   "n": 6,
+   "title": "Weak Points and Strong"
+  },
+  {
+   "n": 7,
+   "title": "Manœuvering"
+  },
+  {
+   "n": 8,
+   "title": "Variation of Tactics"
+  },
+  {
+   "n": 9,
+   "title": "The Army on the March"
+  },
+  {
+   "n": 10,
+   "title": "Terrain"
+  },
+  {
+   "n": 11,
+   "title": "The Nine Situations"
+  },
+  {
+   "n": 12,
+   "title": "The Attack by Fire"
+  },
+  {
+   "n": 13,
+   "title": "The Use of Spies"
+  }
+ ]
+}

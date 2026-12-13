@@ -1,0 +1,250 @@
+[
+ {
+  "id": "atomic-habits",
+  "cat": "self-help",
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "desc": "Build good habits and break bad ones through small, steady improvements.",
+  "link": "https://openlibrary.org/works/OL17930368W"
+ },
+ {
+  "id": "the-7-habits-of-highly-effective-people",
+  "cat": "self-help",
+  "title": "The 7 Habits of Highly Effective People",
+  "author": "Stephen R. Covey",
+  "desc": "Principles for effectiveness, leadership and personal growth.",
+  "link": "https://openlibrary.org/works/OL2629977W"
+ },
+ {
+  "id": "deep-work",
+  "cat": "self-help",
+  "title": "Deep Work",
+  "author": "Cal Newport",
+  "desc": "Learn to focus without distraction and produce work that matters.",
+  "link": "https://openlibrary.org/works/OL17713267W"
+ },
+ {
+  "id": "cant-hurt-me",
+  "cat": "self-help",
+  "title": "Can't Hurt Me",
+  "author": "David Goggins",
+  "desc": "Mental toughness, resilience and pushing past your limits.",
+  "link": "https://openlibrary.org/works/OL18108064W"
+ },
+ {
+  "id": "mindset",
+  "cat": "self-help",
+  "title": "Mindset",
+  "author": "Carol S. Dweck",
+  "desc": "How a growth mindset changes learning, work and relationships.",
+  "link": "https://openlibrary.org/works/OL2003465W"
+ },
+ {
+  "id": "the-psychology-of-money",
+  "cat": "self-help",
+  "title": "The Psychology of Money",
+  "author": "Morgan Housel",
+  "desc": "Timeless lessons on wealth, greed and happiness.",
+  "link": "https://openlibrary.org/works/OL21640039W"
+ },
+ {
+  "id": "the-sealed-nectar",
+  "cat": "islamic",
+  "title": "The Sealed Nectar",
+  "author": "Safiur Rahman al-Mubarakpuri",
+  "desc": "A complete biography of the Prophet Muhammad ﷺ.",
+  "link": "https://openlibrary.org/works/OL13540891W"
+ },
+ {
+  "id": "riyad-as-salihin",
+  "cat": "islamic",
+  "title": "Riyad as-Salihin",
+  "author": "Imam an-Nawawi",
+  "desc": "Hadith on worship, character and daily life, gathered by Imam an-Nawawi.",
+  "link": "https://openlibrary.org/works/OL11900453W"
+ },
+ {
+  "id": "fortress-of-the-muslim",
+  "cat": "islamic",
+  "title": "Fortress of the Muslim",
+  "author": "Said bin Ali bin Wahf al-Qahtani",
+  "desc": "Authentic supplications for everyday life (Hisnul Muslim).",
+  "link": "https://openlibrary.org/works/OL16817005W"
+ },
+ {
+  "id": "the-quran-english-meanings",
+  "cat": "islamic",
+  "title": "The Qur'an: English Meanings",
+  "author": "Saheeh International",
+  "desc": "A clear English rendering of the meanings of the Qur'an.",
+  "link": "https://openlibrary.org/works/OL17801187W"
+ },
+ {
+  "id": "al-adab-al-mufrad",
+  "cat": "islamic",
+  "title": "Al-Adab al-Mufrad",
+  "author": "Imam al-Bukhari",
+  "desc": "Imam al-Bukhari on manners, family and good character.",
+  "link": "https://openlibrary.org/works/OL10360460W"
+ },
+ {
+  "id": "purification-of-the-heart",
+  "cat": "islamic",
+  "title": "Purification of the Heart",
+  "author": "Hamza Yusuf",
+  "desc": "The diseases of the heart and their cures.",
+  "link": "https://openlibrary.org/works/OL15906066W"
+ },
+ {
+  "id": "the-ideal-muslim",
+  "cat": "islamic",
+  "title": "The Ideal Muslim",
+  "author": "Muhammad Ali Al-Hashimi",
+  "desc": "Building Islamic character in every part of life.",
+  "link": "https://openlibrary.org/works/OL20567676W"
+ },
+ {
+  "id": "dont-be-sad",
+  "cat": "islamic",
+  "title": "Don't Be Sad",
+  "author": "Aaidh ibn Abdullah al-Qarni",
+  "desc": "Reflections on patience, gratitude and hard times (La Tahzan).",
+  "link": "https://openlibrary.org/works/OL16310798W"
+ },
+ {
+  "id": "clean-code",
+  "cat": "programming",
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "desc": "Writing code that is readable, maintainable and easy to change.",
+  "link": "https://openlibrary.org/works/OL17618370W"
+ },
+ {
+  "id": "the-pragmatic-programmer",
+  "cat": "programming",
+  "title": "The Pragmatic Programmer",
+  "author": "David Thomas, Andrew Hunt",
+  "desc": "Practical habits and thinking for professional developers.",
+  "link": "https://openlibrary.org/works/OL5748544W"
+ },
+ {
+  "id": "design-patterns",
+  "cat": "programming",
+  "title": "Design Patterns",
+  "author": "Gamma, Helm, Johnson, Vlissides",
+  "desc": "The classic catalogue of reusable object-oriented designs.",
+  "link": "https://openlibrary.org/works/OL6030812W"
+ },
+ {
+  "id": "refactoring",
+  "cat": "programming",
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "desc": "Improving existing code without changing what it does.",
+  "link": "https://openlibrary.org/works/OL16551230W"
+ },
+ {
+  "id": "grokking-algorithms",
+  "cat": "programming",
+  "title": "Grokking Algorithms",
+  "author": "Aditya Bhargava",
+  "desc": "An illustrated, friendly introduction to algorithms.",
+  "link": "https://openlibrary.org/works/OL19546865W"
+ },
+ {
+  "id": "cracking-the-coding-interview",
+  "cat": "programming",
+  "title": "Cracking the Coding Interview",
+  "author": "Gayle Laakmann McDowell",
+  "desc": "Preparation and problem-solving for coding interviews.",
+  "link": "https://openlibrary.org/works/OL16816263W"
+ },
+ {
+  "id": "computer-networking-a-top-down-approach",
+  "cat": "programming",
+  "title": "Computer Networking: A Top-Down Approach",
+  "author": "James F. Kurose, Keith W. Ross",
+  "desc": "How the internet and its protocols work.",
+  "link": "https://openlibrary.org/works/OL45032796W"
+ },
+ {
+  "id": "introduction-to-algorithms",
+  "cat": "programming",
+  "title": "Introduction to Algorithms",
+  "author": "Cormen, Leiserson, Rivest, Stein",
+  "desc": "The comprehensive reference on algorithms.",
+  "link": "https://openlibrary.org/works/OL4781294W"
+ },
+ {
+  "id": "flutter-apprentice",
+  "cat": "mobile",
+  "title": "Flutter Apprentice",
+  "author": "Mike Katz, Kevin D. Moore, Vincent Ngo",
+  "desc": "Build real Flutter apps step by step.",
+  "link": "https://openlibrary.org/works/OL28961766W"
+ },
+ {
+  "id": "programming-flutter",
+  "cat": "mobile",
+  "title": "Programming Flutter",
+  "author": "Carmine Zaccagnino",
+  "desc": "Native, cross-platform apps with Flutter and Dart.",
+  "link": "https://openlibrary.org/works/OL21655269W"
+ },
+ {
+  "id": "head-first-design-patterns",
+  "cat": "mobile",
+  "title": "Head First Design Patterns",
+  "author": "Eric Freeman, Elisabeth Robson",
+  "desc": "Design patterns learned through practical examples.",
+  "link": "https://openlibrary.org/works/OL16942701W"
+ },
+ {
+  "id": "domain-driven-design",
+  "cat": "mobile",
+  "title": "Domain-Driven Design",
+  "author": "Eric Evans",
+  "desc": "Designing complex software around the business domain.",
+  "link": "https://openlibrary.org/works/OL4464385W"
+ },
+ {
+  "id": "the-lean-startup",
+  "cat": "business",
+  "title": "The Lean Startup",
+  "author": "Eric Ries",
+  "desc": "Build, measure, learn: starting a business with less waste.",
+  "link": "https://openlibrary.org/works/OL16086010W"
+ },
+ {
+  "id": "zero-to-one",
+  "cat": "business",
+  "title": "Zero to One",
+  "author": "Peter Thiel",
+  "desc": "Building companies that create something new.",
+  "link": "https://openlibrary.org/works/OL17078706W"
+ },
+ {
+  "id": "start-with-why",
+  "cat": "business",
+  "title": "Start With Why",
+  "author": "Simon Sinek",
+  "desc": "How great leaders inspire people to act.",
+  "link": "https://openlibrary.org/works/OL13806374W"
+ },
+ {
+  "id": "rework",
+  "cat": "business",
+  "title": "Rework",
+  "author": "Jason Fried, David Heinemeier Hansson",
+  "desc": "A simpler, calmer way to run a business.",
+  "link": "https://openlibrary.org/works/OL15168112W"
+ },
+ {
+  "id": "the-e-myth-revisited",
+  "cat": "business",
+  "title": "The E-Myth Revisited",
+  "author": "Michael E. Gerber",
+  "desc": "Why most small businesses struggle and what to do about it.",
+  "link": "https://openlibrary.org/works/OL1821254W"
+ }
+]

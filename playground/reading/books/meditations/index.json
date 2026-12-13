@@ -1,0 +1,58 @@
+{
+ "id": "meditations",
+ "title": "Meditations",
+ "author": "Marcus Aurelius · tr. George Long",
+ "year": "1862",
+ "lang": "en",
+ "cat": "self-help",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The First Book"
+  },
+  {
+   "n": 2,
+   "title": "The Second Book"
+  },
+  {
+   "n": 3,
+   "title": "The Third Book"
+  },
+  {
+   "n": 4,
+   "title": "The Fourth Book"
+  },
+  {
+   "n": 5,
+   "title": "The Fifth Book"
+  },
+  {
+   "n": 6,
+   "title": "The Sixth Book"
+  },
+  {
+   "n": 7,
+   "title": "The Seventh Book"
+  },
+  {
+   "n": 8,
+   "title": "The Eighth Book"
+  },
+  {
+   "n": 9,
+   "title": "The Ninth Book"
+  },
+  {
+   "n": 10,
+   "title": "The Tenth Book"
+  },
+  {
+   "n": 11,
+   "title": "The Eleventh Book"
+  },
+  {
+   "n": 12,
+   "title": "The Twelfth Book"
+  }
+ ]
+}

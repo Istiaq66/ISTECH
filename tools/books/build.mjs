@@ -47,16 +47,6 @@ function tidy(body) {
     .trim();
 }
 
-function gitanjali(text) {
-  const intro = text.slice(text.indexOf('INTRODUCTION'), text.lastIndexOf('GITANJALI'));
-  const poems = splitChapters(text.slice(text.lastIndexOf('GITANJALI')), /^\d+\.$/m)
-    .map((p) => ({ title: p.title.replace('.', ''), body: tidy(p.body) }));
-  return [
-    { title: 'Introduction by W. B. Yeats', body: tidy(intro.replace(/^INTRODUCTION\s*/, '')) },
-    ...chunkPieces(poems, 10, (a, b) => `Poems ${a}–${b}`),
-  ];
-}
-
 // Split a long run of paragraphs into chapters of about `size` characters.
 function splitHtml(html, size) {
   const paras = html.match(/<p>[\s\S]*?<\/p>/g) ?? [];
@@ -82,11 +72,11 @@ async function buildBook(b) {
     const raw = await cached(`pg${b.pg}.txt`, `https://www.gutenberg.org/cache/epub/${b.pg}/pg${b.pg}.txt`);
     let text = stripGutenberg(raw);
     if (b.startAfter) text = text.slice(text.search(b.startAfter)).replace(b.startAfter, '');
-    let pieces = b.custom === 'gitanjali' ? gitanjali(text)
-      : splitChapters(text, b.heading)
-        .filter((c) => !(b.skip ?? []).includes(c.title.trim()))
-        .map((c) => ({ title: niceTitle(c.title), body: tidy(c.body) }))
-        .filter((c) => c.body.length >= 40);
+    if (b.endBefore && text.search(b.endBefore) > 0) text = text.slice(0, text.search(b.endBefore)); // back matter
+    let pieces = splitChapters(text, b.heading)
+      .filter((c) => !(b.skip ?? []).includes(c.title.trim()))
+      .map((c, i) => ({ title: b.titles?.[i] ?? niceTitle(c.title), body: tidy(c.body) }))
+      .filter((c) => c.body.length >= 40);
     if (b.chunk) pieces = chunkPieces(pieces, b.chunk, (x, y) => `${x} – ${y}`);
     chapters = pieces.map((c) => ({ title: c.title, html: toParagraphs(c.body) }));
   } else {
@@ -108,7 +98,7 @@ async function buildBook(b) {
   const dir = new URL(`${b.id}/`, OUT);
   await mkdir(dir, { recursive: true });
   await Promise.all(chapters.map((c, i) => writeFile(new URL(`${i + 1}.html`, dir), `${c.html}\n`)));
-  const meta = { id: b.id, title: b.title, author: b.author, year: b.year, lang: b.lang };
+  const meta = { id: b.id, title: b.title, author: b.author, year: b.year, lang: b.lang, cat: b.cat };
   await writeFile(new URL('index.json', dir), `${JSON.stringify({ ...meta, chapters: chapters.map((c, i) => ({ n: i + 1, title: c.title })) }, null, 1)}\n`);
   console.log(`${b.id}: ${chapters.length} chapters`);
   return { ...meta, chapters: chapters.length, spine: b.spine };
