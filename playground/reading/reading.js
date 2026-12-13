@@ -1,7 +1,7 @@
 // Reading Bar page: world (language, day phase, weather), the shelf, the lamp.
 import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
-import { readSettings, readPlace, shelfLayout, fitSpine, labelStyle } from '../assets/reading-core.js';
+import { readSettings, readPlace, shelfLayout, fitSpine, labelStyle, shelfTap } from '../assets/reading-core.js';
 import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -62,14 +62,102 @@ function drawSpines() {
     label.dataset.across = String(paper ? w - 16 : w - 12);
     body.append(label);
     spine.append(svg('rect', { class: 'hit', x: hit.x, y: hit.y, width: hit.w, height: hit.h }), body);
-    spine.addEventListener('click', () => openBook(b.id, spine));
-    spine.addEventListener('pointerenter', () => document.querySelector(`.book[data-book="${b.id}"]`)?.classList.add('hover'));
-    spine.addEventListener('pointerleave', () => document.querySelector(`.book[data-book="${b.id}"]`)?.classList.remove('hover'));
+    spine.addEventListener('pointerdown', (e) => { pointerType = e.pointerType || 'mouse'; });
+    spine.addEventListener('click', () => (shelfTap(pointerType, picked, b.id) === 'open' ? takeBook(b.id) : pick(b.id)));
+    spine.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cardEl(b.id)?.classList.add('hover');
+      if (!picked) showCard(b, 'peek');
+    });
+    spine.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (picked !== b.id) cardEl(b.id)?.classList.remove('hover');
+      restoreCard();
+    });
     g.append(spine);
   });
   layoutSpineLabels();
   markShelf();
 }
+
+// ---------- Taking a book from the shelf ----------
+// A mouse opens at once. A finger takes the book down first (it lifts, the plaque names it);
+// a second tap, or a tap on the plaque, opens it. A near miss only picks the neighbour.
+const plaque = document.querySelector('.shelf-card');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const wide = matchMedia('(min-width: 960px)');
+const SHELF_USED = 'pg-reading-shelf';
+let picked = null;
+let pointerType = 'mouse';
+let hinting = false;
+let hintTimer = 0;
+const byId = (id) => catalog.find((b) => b.id === id);
+const spineEl = (id) => document.querySelector(`#spines .spine[data-book="${id}"]`);
+const cardEl = (id) => document.querySelector(`.book[data-book="${id}"]`);
+
+function showCard(b, mode) {
+  plaque.dataset.mode = mode;
+  if (mode === 'hint') {
+    plaque.querySelector('.sc-hint-t').textContent = t[fine.matches ? 'reading.shelf_click' : 'reading.shelf_tap'];
+  } else {
+    const p = progress(b);
+    plaque.style.setProperty('--c', b.spine);
+    const ti = plaque.querySelector('.sc-t');
+    ti.textContent = b.title;
+    ti.lang = b.lang;
+    const a = plaque.querySelector('.sc-a');
+    if (p) { a.textContent = `${t['reading.chapter']} ${num(p.chapter)} · ${num(p.pct)}%`; a.lang = lang; } else { a.textContent = `${b.author} · ${b.year}`; a.lang = b.lang; }
+    plaque.querySelector('.sc-go').textContent = t[p && p.pct < 100 ? 'reading.continue' : 'reading.read'];
+  }
+  plaque.classList.add('on');
+}
+function restoreCard() {
+  if (picked) showCard(byId(picked), 'picked');
+  else if (hinting) showCard(null, 'hint');
+  else plaque.classList.remove('on');
+}
+function endHint() {
+  if (!hinting) return;
+  hinting = false;
+  clearTimeout(hintTimer);
+  restoreCard();
+}
+function pick(id) {
+  endHint();
+  if (picked) { spineEl(picked)?.classList.remove('picked'); cardEl(picked)?.classList.remove('hover'); }
+  picked = id;
+  spineEl(id)?.classList.add('picked');
+  cardEl(id)?.classList.add('hover');
+  showCard(byId(id), 'picked');
+}
+function unpick() {
+  if (!picked) return;
+  spineEl(picked)?.classList.remove('picked');
+  cardEl(picked)?.classList.remove('hover');
+  picked = null;
+  restoreCard();
+}
+function takeBook(id) {
+  try { localStorage.setItem(SHELF_USED, '1'); } catch { /* ignore */ }
+  endHint();
+  unpick();
+  plaque.classList.remove('on');
+  const sp = spineEl(id);
+  const cover = sp?.querySelector('.cover');
+  if (reduce.matches || !sp) { openBook(id, cover); return; }
+  sp.classList.add('pulling');
+  setTimeout(() => openBook(id, cover), 220);
+  setTimeout(() => sp.classList.remove('pulling'), 700); // never stuck if the book fails to load
+}
+plaque.addEventListener('click', () => { if (picked) takeBook(picked); });
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.scene')) endHint();
+  if (picked && !e.target.closest('#spines .spine, .shelf-card')) unpick();
+}, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && picked && !document.querySelector('dialog[open]')) unpick();
+});
 
 // Each title as large as its spine allows, on one line or two.
 const measure = document.createElement('canvas').getContext('2d');
@@ -142,11 +230,14 @@ export function renderBooks() {
       bar.firstChild.style.width = `${pr.pct}%`;
       btn.querySelector('.meta').append(p, bar);
     }
+    if (picked === b.id) btn.classList.add('hover');
     btn.addEventListener('click', () => openBook(b.id, btn));
-    btn.addEventListener('pointerenter', () => document.querySelector(`.spine[data-book="${b.id}"]`)?.classList.add('peek'));
-    btn.addEventListener('pointerleave', () => document.querySelector(`.spine[data-book="${b.id}"]`)?.classList.remove('peek'));
-    btn.addEventListener('focus', () => document.querySelector(`.spine[data-book="${b.id}"]`)?.classList.add('peek'));
-    btn.addEventListener('blur', () => document.querySelector(`.spine[data-book="${b.id}"]`)?.classList.remove('peek'));
+    const peekOn = () => { spineEl(b.id)?.classList.add('peek'); if (wide.matches && !picked) showCard(b, 'peek'); };
+    const peekOff = () => { spineEl(b.id)?.classList.remove('peek'); restoreCard(); };
+    btn.addEventListener('pointerenter', peekOn);
+    btn.addEventListener('pointerleave', peekOff);
+    btn.addEventListener('focus', peekOn);
+    btn.addEventListener('blur', peekOff);
     li.append(btn);
     return li;
   }));
@@ -179,6 +270,7 @@ function renderFilters() {
   for (const sp of document.querySelectorAll('#spines .spine')) {
     sp.classList.toggle('dim', filter !== 'all' && filter !== 'recommended' && sp.dataset.cat !== filter);
   }
+  if (picked && spineEl(picked)?.classList.contains('dim')) unpick();
 }
 
 // Recommended: books still under copyright. A drawn cover, a line about the book, and a link out.
@@ -248,7 +340,7 @@ document.addEventListener('world:change', async (e) => {
     lang = e.detail.lang;
     t = await getStrings(lang);
     renderLamp();
-    if (catalog.length) { renderFilters(); renderBooks(); renderRecommended(); }
+    if (catalog.length) { renderFilters(); renderBooks(); renderRecommended(); restoreCard(); }
   }
   renderWeatherTag(document.querySelector('.wx-tag'), e.detail, t);
 });
@@ -265,4 +357,8 @@ Promise.all([document.fonts.load('700 20px Amiri'), document.fonts.load('600 20p
 renderFilters();
 renderBooks();
 renderLamp();
+// first visits get a hint on the picture until a book has been taken from the shelf
+let shelfUsed = false;
+try { shelfUsed = localStorage.getItem(SHELF_USED) === '1'; } catch { /* ignore */ }
+if (!shelfUsed) { hinting = true; showCard(null, 'hint'); hintTimer = setTimeout(endHint, 9000); }
 import('./reader.js').then((m) => m.initReader?.({ catalog, settings, saveSettings, getLang: () => lang })).catch(() => {}).finally(markReaderReady);

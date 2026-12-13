@@ -58,8 +58,9 @@
 
   <main class="room" id="main">
     <div class="scene-col">
-      <!-- The room. Original illustration. Spines open books with a pointer;
-           the list beside it is the keyboard and screen-reader way in. -->
+      <!-- The room. Original illustration. Spines open with one click, or a tap to take a
+           book down and a second tap to open it; the list beside it is the keyboard and
+           screen-reader way in. -->
       <div class="scene">
         <svg class="scene-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -210,6 +211,11 @@
           </g>
 
         </svg>
+        <!-- the book you took down (or a hint on a first visit); the list is the accessible way in -->
+        <div class="shelf-card" aria-hidden="true" data-mode="hint">
+          <span class="sc-hint"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="sc-hint-t"></span></span>
+          <span class="sc-book"><span class="sc-mini"></span><span class="sc-meta"><span class="sc-t"></span><span class="sc-a"></span></span><span class="sc-go"></span></span>
+        </div>
       </div>
       <div class="under">
         <div class="chalk" aria-hidden="true">

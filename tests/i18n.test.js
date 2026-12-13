@@ -44,6 +44,7 @@ const REQUIRED = [
   'reading.filter_label', 'reading.cat_all', 'reading.cat_islamic', 'reading.cat_self-help', 'reading.cat_stories',
   'reading.cat_recommended', 'reading.cat_programming', 'reading.cat_mobile', 'reading.cat_business',
   'reading.rec_note', 'reading.find_book', 'reading.new_tab',
+  'reading.shelf_tap', 'reading.shelf_click', 'reading.read', 'reading.continue',
   ...['clear', 'fair', 'partly', 'cloudy', 'fog', 'drizzle', 'thunder', 'windy', 'live',
     ...['rain', 'showers', 'sleet', 'snow'].flatMap((d) => [d, `${d}_light`, `${d}_heavy`])].map((k) => `wx.${k}`),
   'title', 'tagline', 'back_to_site', 'lang_toggle_label',

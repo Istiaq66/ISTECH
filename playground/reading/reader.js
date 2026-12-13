@@ -239,8 +239,10 @@ export function initReader({ catalog, settings, saveSettings, getLang }) {
 
   dlg.addEventListener('close', () => {
     for (const s of document.querySelectorAll('.spine')) s.classList.remove('open');
+    document.dispatchEvent(new CustomEvent('reading:place')); // cards and ribbons show the new place
     const card = document.querySelector(`.book[data-book="${book?.id}"]`);
-    (opener?.focus && opener.tagName === 'BUTTON' ? opener : card)?.focus();
+    if (opener && !(opener instanceof HTMLElement)) card?.focus({ preventScroll: true }); // from the shelf: stay at the shelf
+    else (opener?.tagName === 'BUTTON' ? opener : card)?.focus();
     book = null;
   });
   $('.r-close').addEventListener('click', () => dlg.close());
