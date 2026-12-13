@@ -1,38 +1,33 @@
 # IS-TECH website
 
-Static site (plain HTML/CSS/JS, no build step) on GitHub Pages at
-**https://istiaq66.github.io/ISTECH/**.
+Static site (plain HTML/CSS/JS, no build step) on Netlify at
+**https://istech.netlify.app/**. Netlify deploys every push to `main`.
+Netlify settings: base directory, build command and publish directory all
+empty (the repo root is the site).
 
 | Path | Purpose |
 |---|---|
-| `/ISTECH/` | IS-TECH business site: services, process, tech stack, products, contact |
-| `/ISTECH/hex-stack-sort/` | Hex Stack Sort game page (Play listing "website") |
-| `/ISTECH/hex-stack-sort/privacy.html` | Privacy policy (Play Console + AdMob) |
-| `/ISTECH/last-seven-minutes/` | The Last 7 Minutes game page (Play listing "website") |
-| `/ISTECH/last-seven-minutes/privacy.html` | Its privacy policy (Play Console + AdMob): Crashlytics, opt-in Analytics, rewarded ads, Play Billing |
-| `/ISTECH/sitemap.xml` | Sitemap. Submit it in Google Search Console. |
+| `/` | IS-TECH business site: services, process, tech stack, products, contact |
+| `/hex-stack-sort/` | Hex Stack Sort game page (Play listing "website") |
+| `/hex-stack-sort/privacy.html` | Privacy policy (Play Console + AdMob) |
+| `/last-seven-minutes/` | The Last 7 Minutes game page (Play listing "website") |
+| `/last-seven-minutes/privacy.html` | Its privacy policy (Play Console + AdMob): Crashlytics, opt-in Analytics, rewarded ads, Play Billing |
+| `/app-ads.txt` | AdMob authorized sellers. Must stay at the domain root. |
+| `/sitemap.xml`, `/robots.txt` | Submit the sitemap in Google Search Console. |
+| `_headers` | Netlify security headers (frame blocking, HSTS, etc.) |
 
-## Domain-root files live in a separate repo
+The home page's Content-Security-Policy is a `<meta>` tag in `index.html`.
+It allows Google Tag Manager / Analytics; add any new third-party script
+domain there too, or the browser blocks it.
 
-This repo is a *project* site, so it is served under `/ISTECH/`. Files that
-crawlers and AdMob only read at the domain root are in
-[Istiaq66/Istiaq66.github.io](https://github.com/Istiaq66/Istiaq66.github.io):
-
-- `https://istiaq66.github.io/app-ads.txt`: AdMob verification. The copy of
-  `app-ads.txt` in this repo is a backup; **edit both** if it changes.
-- `https://istiaq66.github.io/robots.txt`: points to this repo's sitemap.
-- `https://istiaq66.github.io/`: redirects to `/ISTECH/`.
-
-Use relative links (`./`, `../`) inside the site. A link to `/` goes to the
-domain root, not to this site.
+Use relative links (`./`, `../`) inside the site so pages also work when
+opened from another host.
 
 ## Custom domain (optional)
 
-GitHub Pages only accepts a full registered domain (e.g. `istech.dev`), not
-a bare name like `istech`. To use one: buy the domain, set it under
-Settings → Pages → Custom domain, add the DNS records GitHub shows, then
-update the `istiaq66.github.io/ISTECH/` URLs in `index.html` (canonical,
-`og:*`, JSON-LD), `sitemap.xml` and `robots.txt`.
+Netlify → Domain management → Add a domain you own (e.g. `istech.dev`),
+then replace `istech.netlify.app` in `index.html` (canonical, `og:*`,
+JSON-LD), the game pages' canonical tags, `sitemap.xml` and `robots.txt`.
 
 ## Keep in sync with the apps
 
@@ -51,5 +46,5 @@ update the `istiaq66.github.io/ISTECH/` URLs in `index.html` (canonical,
   data use (`docs/RELEASE.md` in the game repo).
 - FitnessPal shows "Coming soon" with no store link. When it is published,
   replace its tag and button in `index.html` with a Play badge.
-- Play Console → App content → set the developer website to
-  `https://istiaq66.github.io` so AdMob can find `app-ads.txt`.
+- Play Console → Store settings → set the developer website to
+  `https://istech.netlify.app` so AdMob can find `app-ads.txt`.

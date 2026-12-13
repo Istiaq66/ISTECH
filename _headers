@@ -1,0 +1,13 @@
+# Netlify response headers (https://docs.netlify.com/routing/headers/).
+# The home page also sets a Content-Security-Policy <meta> tag; game pages
+# have none, so a site-wide CSP here would need their inline scripts allowed.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/app-ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
