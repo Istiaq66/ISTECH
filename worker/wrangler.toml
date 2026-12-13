@@ -1,0 +1,6 @@
+# IS-TECH Playground Worker: /context (location + weather) now, Coffee Room later.
+# Deploy: cd worker && npx wrangler deploy
+name = "istech-playground"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
