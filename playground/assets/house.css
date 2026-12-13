@@ -255,9 +255,6 @@ body {
   font-size: 0.85rem;
   background: var(--ground-2);
 }
-.footbar .now { color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 999px; background: rgba(10, 31, 68, 0.55); }
-.footbar .now:empty { display: none; }
-.footbar .credit[hidden] { display: none; }
 
 /* ---------- Stage + house ---------- */
 .stage {

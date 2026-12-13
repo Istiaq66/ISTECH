@@ -36,14 +36,11 @@ document.addEventListener('world:change', async (e) => {
   const toggle = $('.lang');
   toggle.textContent = other === 'bn' ? 'বাংলা' : 'EN';
   toggle.lang = other;
-  $('.credit').hidden = !world.liveWeather;
   try {
     const [cur, alt] = await Promise.all([getStrings(world.lang), getStrings(other)]);
     const sign = seasonSign(world.season, cur, alt);
     $('.sign-main').textContent = sign.main;
     $('.sign-other').textContent = sign.other;
-    $('.now').textContent = [cur[`phase.${world.phase}`], cur[`weather.${world.weather}`]]
-      .filter(Boolean).join(' · ');
   } catch { /* strings unavailable: keep the HTML defaults */ }
 });
 
