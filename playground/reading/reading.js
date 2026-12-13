@@ -7,10 +7,8 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const SETTINGS = 'pg-reading';
 // Short names that fit on a spine.
 const SHORT = {
-  gitanjali: 'Gitanjali', 'crescent-moon': 'Crescent Moon', galpaguchchha: 'গল্পগুচ্ছ', hajabarala: 'হ য ব র ল',
-  alice: 'Alice', 'wind-willows': 'The Willows', 'secret-garden': 'Secret Garden',
-  'jungle-book': 'Jungle Book', 'treasure-island': 'Treasure Island', 'eighty-days': '80 Days',
-  sherlock: 'Sherlock Holmes', aesop: 'Aesop',
+  hajabarala: 'হ য ব র ল', alice: 'Alice', 'wind-willows': 'The Willows', 'secret-garden': 'Secret Garden',
+  'treasure-island': 'Treasure Island', sherlock: 'Sherlock Holmes', aesop: 'Aesop',
 };
 
 let lang = 'en';
@@ -37,9 +35,10 @@ function drawSpines() {
   g.replaceChildren();
   const widths = [44, 50, 42, 48, 46, 52];
   const heights = [88, 80, 92, 84, 90, 78];
+  const perRow = Math.min(6, Math.ceil(catalog.length / 2)); // two shelves, filled evenly
   catalog.forEach((b, i) => {
-    const row = Math.floor(i / 6);
-    const col = i % 6;
+    const row = Math.floor(i / perRow);
+    const col = i % perRow;
     const base = row === 0 ? 150 : 260;
     let x = 46;
     for (let k = 0; k < col; k++) x += widths[k] + 4;

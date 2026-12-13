@@ -14,12 +14,12 @@ function walk(dir) {
   });
 }
 
-test('catalog has 12 books: 10 English, 2 Bangla, unique ids', () => {
+test('catalog has 7 books: 6 English, 1 Bangla, unique ids', () => {
   const cat = json(new URL('catalog.json', BOOKS));
-  assert.equal(cat.length, 12);
-  assert.equal(cat.filter((b) => b.lang === 'en').length, 10);
-  assert.equal(cat.filter((b) => b.lang === 'bn').length, 2);
-  assert.equal(new Set(cat.map((b) => b.id)).size, 12);
+  assert.equal(cat.length, 7);
+  assert.equal(cat.filter((b) => b.lang === 'en').length, 6);
+  assert.equal(cat.filter((b) => b.lang === 'bn').length, 1);
+  assert.equal(new Set(cat.map((b) => b.id)).size, 7);
   for (const b of cat) {
     assert.ok(b.title && b.author && b.year, b.id);
     assert.match(b.spine, /^#[0-9a-f]{6}$/i, b.id);
@@ -41,8 +41,8 @@ test('every book has its chapter files and they match the index', () => {
 test('known chapter counts', () => {
   const cat = Object.fromEntries(json(new URL('catalog.json', BOOKS)).map((b) => [b.id, b.chapters]));
   assert.deepEqual(
-    { alice: cat.alice, 'wind-willows': cat['wind-willows'], 'secret-garden': cat['secret-garden'], 'treasure-island': cat['treasure-island'], 'eighty-days': cat['eighty-days'], sherlock: cat.sherlock },
-    { alice: 12, 'wind-willows': 12, 'secret-garden': 27, 'treasure-island': 34, 'eighty-days': 37, sherlock: 12 },
+    { alice: cat.alice, 'wind-willows': cat['wind-willows'], 'secret-garden': cat['secret-garden'], 'treasure-island': cat['treasure-island'], sherlock: cat.sherlock },
+    { alice: 12, 'wind-willows': 12, 'secret-garden': 27, 'treasure-island': 34, sherlock: 12 },
   );
 });
 
@@ -66,6 +66,17 @@ test('chapter fragments use only plain text tags and are not empty', () => {
 test('books open where they should', () => {
   const alice = json(new URL('alice/index.json', BOOKS));
   assert.match(alice.chapters[0].title, /Down the Rabbit-Hole/i);
-  const gg = json(new URL('galpaguchchha/index.json', BOOKS));
-  assert.ok(gg.chapters.some((c) => c.title.includes('কাবুলিওয়ালা')));
+  const hb = json(new URL('hajabarala/index.json', BOOKS));
+  assert.ok(hb.chapters.length >= 5);
+});
+
+// Owner's rule: no Tagore, and no books whose stories turn on Hindu religion.
+test('owner-excluded books are not on the shelf or the site', () => {
+  const EXCLUDED = ['gitanjali', 'crescent-moon', 'galpaguchchha', 'jungle-book', 'eighty-days'];
+  const cat = json(new URL('catalog.json', BOOKS));
+  for (const id of EXCLUDED) {
+    assert.ok(!cat.some((b) => b.id === id), `${id} in catalog`);
+    assert.ok(!existsSync(new URL(`${id}/`, BOOKS)), `${id}/ still published`);
+  }
+  for (const b of cat) assert.doesNotMatch(`${b.author} ${b.title}`, /tagore|ঠাকুর|রবীন্দ্র/i, b.id);
 });

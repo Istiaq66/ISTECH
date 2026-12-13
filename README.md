@@ -72,8 +72,8 @@ to `RECITERS` in `prayer-core.js`.
 
 ### Reading Bar
 
-`playground/reading/`: a cosy illustrated library with twelve public-domain
-books (ten English, two Bangla), read in a paged book with page turns.
+`playground/reading/`: a cosy illustrated library with seven public-domain
+books (six English, one Bangla), read in a paged book with page turns.
 
 - `reading.js`: the room, shelf spines, book list, lamp switch.
 - `reader.js`: the book: CSS-column pages, page turns, contents, text size,
@@ -89,6 +89,9 @@ books (ten English, two Bangla), read in a paged book with page turns.
 sources once into `tools/books/.cache/` (git-ignored), strips the source
 headers and footers, splits chapters and writes `playground/reading/books/`.
 Then run the tests.
+
+**Owner's rule:** no Tagore, and no books whose stories turn on Hindu
+religion (a test lists the removed ones).
 
 **Adding a book:** it must be public domain in both the US and Bangladesh
 (Bangladesh: the author died more than 60 years ago; US: first published
