@@ -236,3 +236,23 @@ body {
 .ayah .ar { font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 2.1; margin: 0 0 6px; color: #10251d; }
 .ayah .tr { margin: 0; line-height: 1.6; color: #34433c; }
 .credits { margin: 12px 0 0; }
+
+/* ---------- Prayer times panel ---------- */
+.place { margin: 0 0 6px; font-weight: 800; color: var(--green); font-size: 1.05rem; }
+.next {
+  margin: 8px 0 12px; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--green), #2b7a5a); color: #fff; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.next:empty { display: none; }
+.times { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.times li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #eee2c4;
+  font-weight: 700;
+}
+.times li time { font-variant-numeric: tabular-nums; color: var(--green); font-size: 1.05rem; }
+.times li.sunrise { font-weight: 500; color: var(--muted); background: transparent; padding-block: 8px; }
+.times li.sunrise time { color: var(--muted); font-size: 0.95rem; }
+.times li.is-next { background: #fff3d6; border-color: var(--gold); box-shadow: inset 4px 0 0 var(--gold); }
+.place-actions { margin-bottom: 10px; }
