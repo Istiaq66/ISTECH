@@ -83,6 +83,17 @@
             <radialGradient id="lampglow">
               <stop offset="0" class="lamp-stop" stop-opacity="0.75"/><stop offset="1" class="lamp-stop" stop-opacity="0"/>
             </radialGradient>
+            <radialGradient id="shelfpool">
+              <stop offset="0" stop-color="#333"/><stop offset="0.75" stop-color="#4d4d4d"/><stop offset="1" stop-color="#fff"/>
+            </radialGradient>
+            <!-- the bookcase keeps a pool of its picture light when night falls -->
+            <mask id="shade-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="560">
+              <rect width="800" height="560" fill="#fff"/>
+              <ellipse cx="210" cy="215" rx="260" ry="300" fill="url(#shelfpool)"/>
+            </mask>
+            <radialGradient id="shelfwash" cx="0.5" cy="0.2" r="0.75">
+              <stop offset="0" class="lamp-stop" stop-opacity="0.45"/><stop offset="0.6" class="lamp-stop" stop-opacity="0.15"/><stop offset="1" class="lamp-stop" stop-opacity="0"/>
+            </radialGradient>
             <radialGradient id="sunglow">
               <stop offset="0" stop-color="#fff7d6"/><stop offset="0.35" stop-color="#ffe9a8" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
             </radialGradient>
@@ -143,7 +154,14 @@
               <rect x="38" y="150" width="344" height="12"/><rect x="38" y="260" width="344" height="12"/><rect x="38" y="370" width="344" height="12"/>
             </g>
             <g fill="#000" opacity="0.25"><rect x="38" y="162" width="344" height="8"/><rect x="38" y="272" width="344" height="8"/><rect x="38" y="382" width="344" height="8"/></g>
+            <rect class="shelf-wash" x="38" y="50" width="344" height="414" fill="url(#shelfwash)"/>
             <rect x="18" y="28" width="384" height="14" rx="3" fill="#6b4024"/>
+            <!-- brass picture light on the top rail -->
+            <g class="shelf-lamp">
+              <path d="M186 28 V19 M234 28 V19" stroke="#7a4a1f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M150 24 Q150 12 162 12 H258 Q270 12 270 24 Z" fill="#b8893f" stroke="#7a4a1f" stroke-width="1.5"/>
+              <path d="M162 16 H250" stroke="#e6c98d" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            </g>
           </g>
           <!-- The books (spines drawn by reading.js) -->
           <g id="spines"></g>
@@ -177,8 +195,12 @@
             <rect x="590" y="384" width="80" height="30" rx="10" fill="#c49a52" opacity="0.85"/>
           </g>
 
-          <!-- Night falls on everything but the lamp -->
-          <rect width="800" height="560" class="shade"/>
+          <!-- Night falls on everything but the lamps; the bookcase keeps a pool of its picture light -->
+          <rect width="800" height="560" class="shade" mask="url(#shade-mask)"/>
+          <g class="shelf-light">
+            <ellipse class="shelf-glow" cx="210" cy="34" rx="150" ry="42" fill="url(#lampglow)"/>
+            <rect class="shelf-lamp-bulb" x="154" y="22" width="112" height="3" rx="1.5"/>
+          </g>
           <!-- Floor lamp: its own light, so it sits above the night shade -->
           <g class="lamp">
             <circle cx="766" cy="196" r="210" fill="url(#lampglow)" class="lamp-glow"/>
