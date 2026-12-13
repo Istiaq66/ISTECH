@@ -228,7 +228,7 @@ body {
   font-size: 0.9rem;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(10, 31, 68, 0.45);
+  background: rgba(10, 31, 68, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -255,7 +255,8 @@ body {
   font-size: 0.85rem;
   background: var(--ground-2);
 }
-.footbar .now { color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.footbar .now { color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 999px; background: rgba(10, 31, 68, 0.55); }
+.footbar .now:empty { display: none; }
 .footbar .credit[hidden] { display: none; }
 
 /* ---------- Stage + house ---------- */
@@ -457,7 +458,7 @@ button.room:active { transform: translateY(0); }
   position: relative;
   transition: background 2s ease;
 }
-.deco { position: absolute; inset: -26px 0 0 0; pointer-events: none; }
+.deco { position: absolute; inset: -40px 0 0 0; pointer-events: none; overflow: hidden; }
 .deco b { /* house.js adds a few; CSS decides what they look like */
   position: absolute;
   bottom: 26px;
@@ -537,4 +538,9 @@ button.room:active { transform: translateY(0); }
 @media (min-width: 900px) {
   .room { min-height: 150px; }
   .room-prayer { min-height: 132px; }
+}
+
+/* Narrow phones: keep the roof's overhang inside the screen. */
+@media (max-width: 600px) {
+  .roof { left: -12px; right: -12px; }
 }

@@ -8,23 +8,67 @@ empty (the repo root is the site).
 | Path | Purpose |
 |---|---|
 | `/` | IS-TECH business site: services, process, tech stack, products, contact |
+| `/playground/` | The Playground ("The House"): see below |
 | `/hex-stack-sort/*`, `/last-seven-minutes/*` | 301 redirects (in `_redirects`) to each game's own site: https://hex-stack-sort.web.app/ and https://last-seven-minutes.web.app/ |
 | `/app-ads.txt` | AdMob authorized sellers. Must stay at the domain root. |
 | `/sitemap.xml`, `/robots.txt` | Submit the sitemap in Google Search Console. |
 | `_headers` | Netlify security headers (frame blocking, HSTS, etc.) |
+| `_redirects` | Game redirects; `/docs/*`, `/worker/*`, `/tests/*` return `404.html` |
 
-The home page's Content-Security-Policy is a `<meta>` tag in `index.html`.
+Each page's Content-Security-Policy is a `<meta>` tag in that page.
 It allows Google Tag Manager / Analytics; add any new third-party script
 domain there too, or the browser blocks it.
 
 Use relative links (`./`, `../`) inside the site so pages also work when
 opened from another host.
 
+## Playground
+
+`playground/` is a small house (Prayer Room, Coffee Room, Reading Bar,
+Arcade, Lobby) whose sky, season, weather and language follow the
+visitor. Rooms open in later stages; for now they show "opening soon".
+
+- `playground/assets/world-core.js`: pure logic (season, sunrise/sunset,
+  language, fallbacks), tested in `tests/`.
+- `playground/assets/world.js`: asks the Worker for `/context`, sets
+  `<html data-phase data-season data-weather lang>`. Falls back to the
+  browser's time zone if the Worker can't be reached.
+- `playground/assets/i18n/{en,bn}.json`: all text. Both files must keep
+  the same keys (a test checks this).
+- `playground/privacy.html`: update it whenever the Playground starts
+  collecting anything new (the Coffee Room chat needs a section first).
+
+### Worker (Cloudflare)
+
+`worker/` is the Playground's backend:
+https://istech-playground.ahmedboby66.workers.dev. `GET /context` returns
+the visitor's approximate place and the weather from MET Norway. It
+answers only `istech.netlify.app`, its deploy previews and localhost.
+
+Deploy by hand, **from the `worker/` folder** (running it at the repo root
+makes wrangler try to upload the whole repo as a static site):
+
+```sh
+cd worker
+npx wrangler deploy
+```
+
+If the Worker's address changes, update `playground/assets/config.js`
+and `connect-src` in `playground/index.html`'s CSP. Secrets for later
+stages go in Cloudflare (`npx wrangler secret put NAME`), never in the repo.
+
+### Tests
+
+```sh
+node --test 'tests/**/*.test.js' 'worker/test/*.test.js'
+```
+
 ## Custom domain (optional)
 
 Netlify → Domain management → Add a domain you own (e.g. `istech.dev`),
 then replace `istech.netlify.app` in `index.html` (canonical, `og:*`,
-JSON-LD), `sitemap.xml` and `robots.txt`.
+JSON-LD), `playground/*.html`, `sitemap.xml`, `robots.txt`, and the
+allowed origin in `worker/src/lib.js` (then redeploy the Worker).
 
 ## Keep in sync with the apps
 
