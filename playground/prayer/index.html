@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-phase="day" data-season="spring" data-weather="clear">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src https://cdn.islamic.network; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://api.alquran.cloud https://api.aladhan.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Prayer Room — IS-TECH Playground</title>
+  <meta name="description" content="A quiet room to listen to the Quran, check today's prayer times, find the Qibla and keep a tasbih count.">
+  <!-- Hidden until the Playground launches. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://istech.netlify.app/playground/prayer/">
+  <meta name="theme-color" content="#0f2e26">
+  <link rel="icon" href="../../assets/istech-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="prayer.css">
+  <script type="module" src="prayer.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../">← <span data-i18n="prayer.back">The House</span></a>
+    <h1 class="title" data-i18n="prayer.title">Prayer Room</h1>
+    <button class="lang" type="button" data-lang-toggle data-i18n-label="lang_toggle_label" aria-label="Switch language">বাংলা</button>
+  </header>
+
+  <main class="room">
+    <!-- The room. Original illustration; decorative only. -->
+    <div class="scene" aria-hidden="true">
+      <svg class="scene-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="tile" width="48" height="48" patternUnits="userSpaceOnUse">
+            <rect width="48" height="48" class="tile-bg"/>
+            <polygon points="24,5.6 42.4,24 24,42.4 5.6,24" class="tile-star"/>
+            <polygon points="11,11 37,11 37,37 11,37" class="tile-star"/>
+            <polygon points="24,13 35,24 24,35 13,24" class="tile-core"/>
+            <circle cx="24" cy="24" r="2.2" class="tile-dot"/>
+            <circle cx="0" cy="0" r="3" class="tile-dot"/><circle cx="48" cy="0" r="3" class="tile-dot"/>
+            <circle cx="0" cy="48" r="3" class="tile-dot"/><circle cx="48" cy="48" r="3" class="tile-dot"/>
+          </pattern>
+          <pattern id="jali" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 10 H20 M10 0 V20" class="jali-line"/>
+            <circle cx="10" cy="10" r="3.2" class="jali-knot"/>
+          </pattern>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="sky-top"/>
+            <stop offset="1" class="sky-bottom"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a4e2c"/>
+            <stop offset="1" stop-color="#4a2e18"/>
+          </linearGradient>
+          <linearGradient id="wainscot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d8c095"/>
+            <stop offset="1" stop-color="#c4a874"/>
+          </linearGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="beam-top"/>
+            <stop offset="1" class="beam-bottom"/>
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.95"/>
+            <stop offset="0.35" stop-color="#ffb84d" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#ff9f2e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="sunglow">
+            <stop offset="0" stop-color="#fff6d6"/>
+            <stop offset="0.4" stop-color="#ffe08a" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#ffd25c" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="arch">
+            <path d="M318 330 V168 Q318 98 400 66 Q482 98 482 168 V330 Z"/>
+          </clipPath>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+          <mask id="crescent">
+            <circle cx="452" cy="128" r="15" fill="#fff"/>
+            <circle cx="459" cy="122" r="13" fill="#000"/>
+          </mask>
+        </defs>
+
+        <!-- Wall with geometric tiles -->
+        <rect width="800" height="430" fill="url(#tile)"/>
+        <rect width="800" height="430" class="wall-tint"/>
+        <!-- Frieze band under the ceiling -->
+        <rect y="0" width="800" height="22" class="frieze"/>
+        <path d="M0 22 H800" class="gold-line"/>
+
+        <!-- Window: sky, sun or moon, lattice -->
+        <path d="M300 338 V164 Q300 84 400 46 Q500 84 500 164 V338 Z" class="window-stone"/>
+        <path d="M308 334 V166 Q308 92 400 56 Q492 92 492 166 V334 Z" class="gold-trim"/>
+        <g clip-path="url(#arch)">
+          <rect x="300" y="50" width="200" height="290" fill="url(#sky)"/>
+          <circle cx="440" cy="140" r="70" fill="url(#sunglow)" class="sun"/>
+          <g class="stars">
+            <circle cx="350" cy="110" r="1.4"/><circle cx="372" cy="170" r="1"/><circle cx="420" cy="96" r="1.2"/>
+            <circle cx="468" cy="190" r="1"/><circle cx="338" cy="220" r="1.3"/><circle cx="404" cy="150" r="0.9"/>
+            <circle cx="458" cy="250" r="1.1"/><circle cx="360" cy="280" r="0.9"/>
+          </g>
+          <rect x="400" y="100" width="80" height="60" class="moon" mask="url(#crescent)"/>
+          <rect x="300" y="50" width="200" height="290" fill="url(#jali)"/>
+        </g>
+        <rect x="286" y="334" width="228" height="12" rx="2" class="sill"/>
+
+        <!-- Wainscot with small arches -->
+        <rect y="360" width="800" height="70" fill="url(#wainscot)"/>
+        <path d="M0 360 H800" class="gold-line thick"/>
+        <g class="niches">
+          <path d="M40 425 V395 Q40 375 60 370 Q80 375 80 395 V425 Z"/>
+          <path d="M130 425 V395 Q130 375 150 370 Q170 375 170 395 V425 Z"/>
+          <path d="M220 425 V395 Q220 375 240 370 Q260 375 260 395 V425 Z"/>
+          <path d="M540 425 V395 Q540 375 560 370 Q580 375 580 395 V425 Z"/>
+          <path d="M630 425 V395 Q630 375 650 370 Q670 375 670 395 V425 Z"/>
+          <path d="M720 425 V395 Q720 375 740 370 Q760 375 760 395 V425 Z"/>
+        </g>
+        <rect y="424" width="800" height="8" class="baseboard"/>
+
+        <!-- Wooden floor in perspective -->
+        <rect y="430" width="800" height="130" fill="url(#wood)"/>
+        <g class="planks">
+          <path d="M40 432 L-180 560 M120 432 L-60 560 M200 432 L60 560 M280 432 L180 560 M360 432 L310 560
+                   M440 432 L490 560 M520 432 L620 560 M600 432 L740 560 M680 432 L860 560 M760 432 L980 560"/>
+          <path d="M0 462 H800 M0 505 H800" class="plank-joint"/>
+        </g>
+
+        <!-- Light from the window -->
+        <polygon points="326,346 474,346 660,560 140,560" fill="url(#beam)" class="beam" filter="url(#soft)"/>
+
+        <!-- Prayer beads on the floor -->
+        <g class="beads">
+          <circle cx="196" cy="512" r="3.4"/><circle cx="203" cy="506" r="3.4"/><circle cx="212" cy="502" r="3.4"/>
+          <circle cx="222" cy="500" r="3.4"/><circle cx="232" cy="501" r="3.4"/><circle cx="241" cy="505" r="3.4"/>
+          <circle cx="248" cy="511" r="3.4"/><circle cx="251" cy="519" r="3.4"/><circle cx="247" cy="527" r="3.4"/>
+          <circle cx="239" cy="532" r="3.4"/><circle cx="229" cy="534" r="3.4"/><circle cx="218" cy="533" r="3.4"/>
+          <circle cx="208" cy="529" r="3.4"/><circle cx="200" cy="522" r="3.4"/>
+          <path d="M196 516 L186 530" class="bead-tassel"/>
+        </g>
+
+        <!-- Rehal (folding stand) with an open mushaf -->
+        <g class="rehal">
+          <path d="M600 548 L668 474 M668 548 L600 474" class="rehal-leg"/>
+          <path d="M594 470 L634 482 L634 458 L597 448 Z" class="page"/>
+          <path d="M634 482 L674 470 L671 448 L634 458 Z" class="page"/>
+          <path d="M594 470 L634 482 L674 470" class="cover-edge"/>
+          <path d="M603 456 L626 462 M603 461 L626 467 M603 466 L626 472 M642 462 L665 456 M642 467 L665 461 M642 472 L665 466" class="text-lines"/>
+        </g>
+
+        <!-- Shade: the room darkens at dusk and night -->
+        <rect width="800" height="560" class="shade"/>
+
+        <!-- Hanging brass lanterns -->
+        <g class="lantern" transform="translate(196 0)">
+          <path d="M0 22 V92" class="chain"/>
+          <circle cx="0" cy="140" r="120" fill="url(#glow)" class="lamp-glow"/>
+          <path d="M-20 108 Q0 80 20 108 Z" class="brass"/>
+          <circle cx="0" cy="84" r="4" class="brass"/>
+          <path d="M-24 108 H24 L18 168 H-18 Z" class="brass-body"/>
+          <g class="holes">
+            <circle cx="-10" cy="122" r="2.4"/><circle cx="0" cy="118" r="2.4"/><circle cx="10" cy="122" r="2.4"/>
+            <circle cx="-8" cy="138" r="2.4"/><circle cx="8" cy="138" r="2.4"/><circle cx="0" cy="134" r="3"/>
+            <circle cx="-6" cy="154" r="2.4"/><circle cx="6" cy="154" r="2.4"/><circle cx="0" cy="150" r="2"/>
+          </g>
+          <path d="M-18 168 H18 L0 190 Z" class="brass"/>
+          <circle cx="0" cy="194" r="3.5" class="brass"/>
+        </g>
+        <g class="lantern" transform="translate(604 0)">
+          <path d="M0 22 V72" class="chain"/>
+          <circle cx="0" cy="120" r="110" fill="url(#glow)" class="lamp-glow"/>
+          <path d="M-18 88 Q0 62 18 88 Z" class="brass"/>
+          <circle cx="0" cy="64" r="4" class="brass"/>
+          <path d="M-22 88 H22 L16 144 H-16 Z" class="brass-body"/>
+          <g class="holes">
+            <circle cx="-9" cy="101" r="2.2"/><circle cx="0" cy="97" r="2.2"/><circle cx="9" cy="101" r="2.2"/>
+            <circle cx="-7" cy="116" r="2.2"/><circle cx="7" cy="116" r="2.2"/><circle cx="0" cy="112" r="2.8"/>
+            <circle cx="-5" cy="131" r="2.2"/><circle cx="5" cy="131" r="2.2"/>
+          </g>
+          <path d="M-16 144 H16 L0 164 Z" class="brass"/>
+          <circle cx="0" cy="168" r="3.2" class="brass"/>
+        </g>
+      </svg>
+
+      <!-- The jainamaz, drawn flat and laid on the floor with CSS perspective -->
+      <div class="rug-floor">
+        <svg class="rug" viewBox="0 0 200 300">
+          <defs>
+            <pattern id="band" width="16" height="16" patternUnits="userSpaceOnUse">
+              <rect width="16" height="16" fill="#b8862f"/>
+              <path d="M8 2 L14 8 L8 14 L2 8 Z" fill="#7a2f2a"/>
+              <circle cx="8" cy="8" r="1.8" fill="#f3d58a"/>
+            </pattern>
+            <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d6a4c"/>
+              <stop offset="1" stop-color="#124733"/>
+            </linearGradient>
+          </defs>
+          <g class="fringe">
+            <path d="M14 0 V-10 M22 0 V-10 M30 0 V-10 M38 0 V-10 M46 0 V-10 M54 0 V-10 M62 0 V-10 M70 0 V-10 M78 0 V-10 M86 0 V-10 M94 0 V-10 M102 0 V-10 M110 0 V-10 M118 0 V-10 M126 0 V-10 M134 0 V-10 M142 0 V-10 M150 0 V-10 M158 0 V-10 M166 0 V-10 M174 0 V-10 M182 0 V-10" transform="translate(0 0)"/>
+            <path d="M14 300 V310 M22 300 V310 M30 300 V310 M38 300 V310 M46 300 V310 M54 300 V310 M62 300 V310 M70 300 V310 M78 300 V310 M86 300 V310 M94 300 V310 M102 300 V310 M110 300 V310 M118 300 V310 M126 300 V310 M134 300 V310 M142 300 V310 M150 300 V310 M158 300 V310 M166 300 V310 M174 300 V310 M182 300 V310"/>
+          </g>
+          <rect width="200" height="300" rx="3" fill="url(#band)"/>
+          <rect x="14" y="14" width="172" height="272" fill="#e9cf8a"/>
+          <rect x="18" y="18" width="164" height="264" fill="url(#field)"/>
+          <!-- Mihrab arch at the head of the mat -->
+          <path d="M40 200 V92 Q40 56 100 34 Q160 56 160 92 V200" fill="#0f3a29" stroke="#e2bf6a" stroke-width="3"/>
+          <path d="M50 200 V96 Q50 66 100 46 Q150 66 150 96 V200" fill="none" stroke="#b8862f" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <!-- Hanging lamp motif -->
+          <path d="M100 46 V70" stroke="#e2bf6a" stroke-width="1.5"/>
+          <path d="M90 70 H110 L106 88 H94 Z" fill="#e2bf6a"/>
+          <path d="M94 88 L100 96 L106 88" fill="#e2bf6a"/>
+          <!-- Columns -->
+          <path d="M40 200 V110 M160 200 V110" stroke="#e2bf6a" stroke-width="4"/>
+          <!-- Central medallion: eight-point star -->
+          <g transform="translate(100 238)">
+            <polygon points="0,-24 17,-17 24,0 17,17 0,24 -17,17 -24,0 -17,-17" fill="#b8862f"/>
+            <polygon points="-17,-17 17,-17 17,17 -17,17" fill="none" stroke="#e9cf8a" stroke-width="2"/>
+            <polygon points="0,-24 24,0 0,24 -24,0" fill="none" stroke="#e9cf8a" stroke-width="2"/>
+            <circle r="6" fill="#7a2f2a"/>
+          </g>
+          <!-- Corner motifs -->
+          <g fill="#b8862f">
+            <path d="M26 270 l10 -10 l10 10 l-10 10 z"/><path d="M154 270 l10 -10 l10 10 l-10 10 z"/>
+            <path d="M26 30 l10 -10 l10 10 l-10 10 z"/><path d="M154 30 l10 -10 l10 10 l-10 10 z"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <section class="panel" aria-label="Prayer Room">
+      <div class="tabs" role="tablist" aria-label="Prayer Room">
+        <button role="tab" id="t-quran" aria-controls="tab-quran" aria-selected="true" data-i18n="prayer.tab_quran">Quran</button>
+        <button role="tab" id="t-times" aria-controls="tab-times" aria-selected="false" tabindex="-1" data-i18n="prayer.tab_times">Prayer times</button>
+        <button role="tab" id="t-qibla" aria-controls="tab-qibla" aria-selected="false" tabindex="-1" data-i18n="prayer.tab_qibla">Qibla</button>
+        <button role="tab" id="t-tasbih" aria-controls="tab-tasbih" aria-selected="false" tabindex="-1" data-i18n="prayer.tab_tasbih">Tasbih</button>
+      </div>
+      <div class="card" id="tab-quran" role="tabpanel" aria-labelledby="t-quran" tabindex="0"></div>
+      <div class="card" id="tab-times" role="tabpanel" aria-labelledby="t-times" tabindex="0" hidden></div>
+      <div class="card" id="tab-qibla" role="tabpanel" aria-labelledby="t-qibla" tabindex="0" hidden></div>
+      <div class="card" id="tab-tasbih" role="tabpanel" aria-labelledby="t-tasbih" tabindex="0" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <a href="../privacy.html" data-i18n="privacy">Privacy</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* Prayer Room. Calm on purpose: nothing animates; light changes with the
+   visitor's day phase (<html data-phase>). No weather inside. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --green: #1f5e45;
+  --green-deep: #0f2e26;
+  --gold: #c89b3c;
+  --gold-soft: #e9cf8a;
+  --cream: #fbf6ea;
+  --ink: #1d2b25;
+  --muted: #5d6b64;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* phase-driven light */
+  --sky-top: #4aa3e0;
+  --sky-bottom: #cfeaf9;
+  --shade: 0;
+  --lamp: 0.35;
+  --beam-color: #fff1c4;
+  --beam-opacity: 0.55;
+  --rug-light: 1;
+}
+
+[data-phase="dawn"]  { --sky-top: #3b4a85; --sky-bottom: #f7b98f; --shade: 0.18; --lamp: 0.7;  --beam-color: #ffd2a6; --beam-opacity: 0.45; --rug-light: 0.9; }
+[data-phase="day"]   { --sky-top: #4aa3e0; --sky-bottom: #cfeaf9; --shade: 0;    --lamp: 0.3;  --beam-color: #fff3c9; --beam-opacity: 0.6;  --rug-light: 1; }
+[data-phase="dusk"]  { --sky-top: #2e2559; --sky-bottom: #f08d5e; --shade: 0.3;  --lamp: 0.85; --beam-color: #ffbe8a; --beam-opacity: 0.4;  --rug-light: 0.82; }
+[data-phase="night"] { --sky-top: #040a1c; --sky-bottom: #14264f; --shade: 0.5;  --lamp: 1;    --beam-color: #b9cdf5; --beam-opacity: 0.22; --rug-light: 0.68; }
+
+:lang(bn) body { font-family: "Hind Siliguri", Inter, sans-serif; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--cream);
+  background: radial-gradient(ellipse at 50% 0%, #1a4a3b, var(--green-deep) 70%);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+/* ---------- Bars ---------- */
+.topbar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.title {
+  flex: 1; margin: 0; text-align: center;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem); font-weight: 800; color: var(--gold-soft);
+}
+.back, .lang, .footbar a {
+  color: var(--cream); text-decoration: none; font: inherit; font-weight: 600; font-size: 0.9rem;
+  padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(233, 207, 138, 0.35); cursor: pointer;
+}
+.back:hover, .lang:hover, .footbar a:hover { background: rgba(255, 255, 255, 0.16); }
+.footbar { display: flex; justify-content: center; padding: 18px 16px 24px; }
+
+/* ---------- Layout ---------- */
+.room { flex: 1; display: grid; gap: 16px; padding: 0 12px 8px; align-content: start; }
+@media (min-width: 960px) {
+  .room { grid-template-columns: 11fr 9fr; align-items: start; padding: 0 24px 8px; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .scene { position: sticky; top: 12px; }
+}
+
+/* ---------- Scene ---------- */
+.scene {
+  position: relative;
+  aspect-ratio: 800 / 560;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(233, 207, 138, 0.25);
+  isolation: isolate;
+}
+.scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tile-bg { fill: #efe3c6; }
+.tile-star { fill: none; stroke: #b88f45; stroke-width: 1.2; opacity: 0.45; }
+.tile-core { fill: #e4d3ab; opacity: 0.7; }
+.tile-dot { fill: #2f6f6a; opacity: 0.55; }
+.wall-tint { fill: url(#wainscot); opacity: 0.12; }
+.frieze { fill: #1f5e45; }
+.gold-line { stroke: var(--gold); stroke-width: 2; fill: none; }
+.gold-line.thick { stroke-width: 4; }
+
+.window-stone { fill: #d6c49d; stroke: #a8874f; stroke-width: 2; }
+.gold-trim { fill: none; stroke: var(--gold); stroke-width: 3; }
+.sky-top { stop-color: var(--sky-top); transition: stop-color 2s ease; }
+.sky-bottom { stop-color: var(--sky-bottom); transition: stop-color 2s ease; }
+.sun { opacity: 0; transition: opacity 2s ease; }
+[data-phase="day"] .sun { opacity: 1; }
+[data-phase="dawn"] .sun, [data-phase="dusk"] .sun { opacity: 0.55; }
+.stars circle { fill: #fff; }
+.stars, .moon { opacity: 0; transition: opacity 2s ease; }
+.moon { fill: #f4efd9; }
+[data-phase="night"] .stars, [data-phase="night"] .moon { opacity: 1; }
+[data-phase="dusk"] .stars { opacity: 0.35; }
+.jali-line { stroke: #f4ead0; stroke-width: 2.6; }
+.jali-knot { fill: none; stroke: #f4ead0; stroke-width: 1.6; }
+.sill { fill: #bfa676; }
+
+.niches path { fill: #b99a62; stroke: #a07f45; stroke-width: 1.5; }
+.baseboard { fill: #5b3a20; }
+.planks path { stroke: rgba(30, 15, 5, 0.45); stroke-width: 1.4; fill: none; }
+.planks .plank-joint { stroke: rgba(30, 15, 5, 0.25); }
+
+.beam-top { stop-color: var(--beam-color); stop-opacity: var(--beam-opacity); transition: stop-color 2s ease; }
+.beam-bottom { stop-color: var(--beam-color); stop-opacity: 0; }
+
+.beads circle { fill: #6b2f24; stroke: #3d1a13; stroke-width: 0.8; }
+.bead-tassel { stroke: #c89b3c; stroke-width: 2.5; stroke-linecap: round; }
+
+.rehal-leg { stroke: #6e4423; stroke-width: 6; stroke-linecap: round; }
+.page { fill: #fbf3dc; stroke: #a8874f; stroke-width: 1; }
+.cover-edge { fill: none; stroke: #1f5e45; stroke-width: 3; }
+.text-lines { stroke: #8d7a58; stroke-width: 0.9; }
+
+.shade { fill: #1d2650; mix-blend-mode: multiply; opacity: calc(var(--shade) * 1.7); transition: opacity 2s ease; }
+
+.chain { stroke: #8f6b2d; stroke-width: 2; stroke-dasharray: 4 3; }
+.brass { fill: #c08a2c; stroke: #7d5a1c; stroke-width: 1; }
+.brass-body { fill: #a8731f; stroke: #7d5a1c; stroke-width: 1.2; }
+.holes circle { fill: #ffe2a0; opacity: calc(0.35 + var(--lamp) * 0.65); }
+.lamp-glow { opacity: var(--lamp); transition: opacity 2s ease; mix-blend-mode: screen; }
+
+/* The jainamaz: drawn flat, laid onto the floor with perspective. */
+.rug-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 27%;
+  translate: -50% 0;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  filter: brightness(var(--rug-light)) drop-shadow(0 6px 4px rgba(0, 0, 0, 0.45));
+  transition: filter 2s ease;
+}
+.rug { display: block; width: 100%; height: auto; overflow: visible; }
+.rug .fringe path { stroke: #efe2bf; stroke-width: 2; }
+
+/* ---------- Panel ---------- */
+.panel { min-width: 0; }
+.tabs {
+  display: flex; gap: 6px; padding: 6px; margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.22); border-radius: 999px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role="tab"] {
+  flex: 1 0 auto; font: inherit; font-weight: 700; font-size: 0.92rem;
+  color: var(--cream); background: transparent; border: 0; border-radius: 999px;
+  padding: 10px 14px; min-height: 42px; cursor: pointer; white-space: nowrap;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--gold-soft); color: var(--green-deep); }
+.card {
+  background: var(--cream); color: var(--ink);
+  border-radius: 18px; padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border-top: 4px solid var(--gold);
+}
+.card[hidden] { display: none; }
+
+/* Shared panel bits used by quran/times/qibla/tasbih modules */
+.card h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--green); }
+.card .muted { color: var(--muted); font-size: 0.88rem; }
+.card .notice { background: #fff3d6; border: 1px solid #e9cf8a; border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.card .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.card label { font-weight: 600; font-size: 0.88rem; display: grid; gap: 4px; }
+.card select, .card input[type="search"] {
+  font: inherit; font-size: 0.95rem; color: var(--ink);
+  padding: 9px 12px; border-radius: 10px; border: 1px solid #d6c7a3; background: #fff; min-height: 42px;
+}
+.btn {
+  font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+  padding: 10px 16px; min-height: 42px; border-radius: 999px;
+  border: 1px solid var(--green); background: #fff; color: var(--green);
+}
+.btn.primary { background: var(--green); color: #fff; }
+.btn:hover { filter: brightness(1.05); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+[lang="ar"] { font-family: "Amiri Quran", "Amiri", serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Narrow phones: tabs as a 2×2 grid so every label fits (Bangla too). */
+@media (max-width: 480px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
+}

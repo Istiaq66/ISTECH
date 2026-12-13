@@ -335,9 +335,9 @@ body {
   filter: brightness(var(--glass));
   transition: filter 2s ease, transform 0.2s ease;
 }
-button.room { cursor: pointer; }
-button.room:hover { transform: translateY(-2px); }
-button.room:active { transform: translateY(0); }
+button.room, a.room { cursor: pointer; text-decoration: none; }
+button.room:hover, a.room:hover { transform: translateY(-2px); }
+button.room:active, a.room:active { transform: translateY(0); }
 .room::after { /* warm lamp light, stronger at night */
   content: "";
   position: absolute;
