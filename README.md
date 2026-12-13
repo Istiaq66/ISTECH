@@ -26,7 +26,7 @@ opened from another host.
 
 `playground/` is a small house (Prayer Room, Coffee Room, Reading Bar,
 Arcade, Lobby) whose sky, season, weather and language follow the
-visitor. Rooms open in later stages; for now they show "opening soon".
+visitor. The Prayer Room is open; the other rooms open in later stages.
 
 **Hidden for now:** not linked from the home page, not in the sitemap, and
 `noindex`. To launch: add `<a href="playground/">Playground</a>` back to the
@@ -42,6 +42,30 @@ and delete the `noindex` meta in `playground/index.html`.
   the same keys (a test checks this).
 - `playground/privacy.html`: update it whenever the Playground starts
   collecting anything new (the Coffee Room chat needs a section first).
+
+### Prayer Room
+
+`playground/prayer/`: a quiet illustrated room with four panels. Nothing
+autoplays; no music, games or pop-ups.
+
+- `prayer.js`: tabs, today's Gregorian + Hijri date (no network).
+- `quran.js`: surah picker (`surahs.json`, 114 surahs with Bangla names),
+  Arabic + translation from [AlQuran Cloud](https://alquran.cloud/api),
+  ayah-by-ayah audio from `cdn.islamic.network`.
+- `times.js`: prayer times from [Aladhan](https://aladhan.com/prayer-times-api)
+  (coordinates rounded to 2 decimals), countdown, city/method/Asr choice.
+  Precise location only after a tap.
+- `qibla.js`: compass dial; phone compass only after a tap.
+- `tasbih.js`: counter saved in `localStorage`.
+- `icons.js`: the panel's line icons.
+- Pure logic (Qibla bearing, method by country, timings, Bismillah split,
+  surah search) is in `playground/assets/prayer-core.js`, tested in `tests/`.
+
+Reciters: Mishary Rashid Alafasy (`ar.alafasy`), Mahmoud Khalil Al-Husary
+(`ar.husary`), Mohamed Siddiq El-Minshawi (`ar.minshawi`). To add one, check
+that `https://cdn.islamic.network/quran/audio/128/<edition>/1.mp3` returns
+200 (some editions, e.g. `ar.abdurrahmaansudais`, return 403), then add it
+to `RECITERS` in `prayer-core.js`.
 
 ### Worker (Cloudflare)
 
