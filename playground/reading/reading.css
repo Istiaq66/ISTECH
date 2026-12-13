@@ -71,7 +71,7 @@ body {
 .scene-col, .panel { min-width: 0; }
 @media (min-width: 960px) {
   .room { grid-template-columns: 11fr 9fr; align-items: start; padding: 0 24px 8px; max-width: 1400px; margin: 0 auto; width: 100%; }
-  .scene-col { position: sticky; top: 12px; }
+  .scene-col { position: sticky; top: 76px; }
 }
 
 /* ---------- Scene ---------- */

@@ -90,7 +90,7 @@ body {
 .sun, .moon {
   width: 76px; height: 76px;
   border-radius: 50%;
-  top: 9%; right: 12%;
+  top: calc(64px + 8%); right: 12%; /* below the IS-TECH bar and the language button */
   opacity: 0;
   transition: opacity 2s ease, top 2s ease;
 }
@@ -109,6 +109,7 @@ body {
   box-shadow: inset -12px -6px 0 0 #d9d3b8, 0 0 40px 8px rgba(244, 241, 226, 0.25);
 }
 [data-phase="night"] .moon { opacity: 1; }
+@media (max-width: 600px) { .sun, .moon { top: 64px; right: auto; left: 5%; } } /* the free corner beside the title */
 
 /* Clouds: always present, denser when cloudy / rain. */
 .clouds { inset: 0 0 50% 0; opacity: 0.35; transition: opacity 2s ease; }
@@ -234,6 +235,7 @@ body {
   -webkit-backdrop-filter: blur(6px);
 }
 .lang { font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; min-height: 40px; }
+.spacer { width: 70px; flex-shrink: 0; }
 .back:hover, .lang:hover, .footbar a:hover { background: rgba(10, 31, 68, 0.7); }
 .title {
   flex: 1;
@@ -449,7 +451,7 @@ button.room:active, a.room:active { transform: translateY(0); }
 
 /* ---------- Ground and season decorations ---------- */
 .ground {
-  width: 100vw;
+  align-self: stretch; margin: 0 -12px; /* full width without 100vw, which overflows next to a scrollbar */
   height: 56px;
   background: linear-gradient(var(--ground), var(--ground-2));
   position: relative;

@@ -29,10 +29,12 @@ Arcade, Lobby) whose sky, season, weather and language follow the
 visitor. The Prayer Room and Reading Bar are open; the other rooms open in
 later stages.
 
-**Hidden for now:** not linked from the home page, not in the sitemap, and
-`noindex`. To launch: add `<a href="playground/">Playground</a>` back to the
-home page's main and footer navs, re-add `/playground/` to `sitemap.xml`,
-and delete the `noindex` meta in `playground/index.html`.
+**Part of the site:** "Playground" is in the home page's main menu and
+footer, and the Playground pages are in `sitemap.xml`. Every Playground page
+carries the IS-TECH header and footer (`playground/assets/site-bar.css`,
+`site-bar.js`) in the site's dark-mode colours, so it reads as IS-TECH after
+dark; each room keeps its own mood inside that frame. Rooms not open yet say
+"Opening soon".
 
 - `playground/assets/world-core.js`: pure logic (season, sunrise/sunset,
   language, fallbacks), tested in `tests/`.

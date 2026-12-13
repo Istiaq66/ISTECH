@@ -333,7 +333,7 @@ body {
 
 /* ---------- Under the room ---------- */
 .scene-col { min-width: 0; }
-@media (min-width: 960px) { .scene-col { position: sticky; top: 12px; } }
+@media (min-width: 960px) { .scene-col { position: sticky; top: 76px; } }
 .today {
   margin: 14px 4px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px;
   font-family: "Amiri", "Hind Siliguri", Georgia, serif; font-size: 1.1rem; color: rgba(251, 246, 234, 0.8);
