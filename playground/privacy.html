@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Playground privacy — IS-TECH</title>
+  <meta name="description" content="What the IS-TECH Playground uses, what it keeps and what it never stores.">
+  <link rel="canonical" href="https://istech.netlify.app/playground/privacy.html">
+  <meta name="theme-color" content="#0a1f44">
+  <link rel="icon" href="../assets/istech-mark.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme-init.js"></script>
+  <style>
+    .policy { max-width: 760px; padding: 40px 20px 72px; }
+    .policy h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0 0 6px; }
+    .policy h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+    .policy p, .policy li { color: var(--text); line-height: 1.65; }
+    .policy .meta { color: var(--muted); margin: 0 0 24px; }
+    .policy hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 8px; }
+    .policy [lang="bn"] { font-family: "Hind Siliguri", Inter, sans-serif; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="IS-TECH home">
+        <img src="../assets/istech-mark.svg" alt="" width="38" height="35">
+        <span class="wordmark"><span class="is">IS-</span><span class="tech">TECH</span></span>
+      </a>
+      <nav class="nav" aria-label="Playground">
+        <a href="./">← Back to the House</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap policy">
+    <h1>Playground privacy</h1>
+    <p class="meta">Effective 13 December 2026 · <a href="#bn" lang="bn">বাংলায় পড়ুন</a></p>
+
+    <p>The Playground ("The House") changes its sky, season, weather and language to match where you are. This page explains what that uses and what we keep. In short: we don't store where you are, and we don't ask for an account.</p>
+
+    <h2>Your approximate location</h2>
+    <p>When the House opens, it asks our small server (a Cloudflare Worker) for your approximate location. Cloudflare works this out from your internet connection, at about city level. The server sends back your country, city, time zone and coordinates rounded to about 1 km. The House uses them to pick your season, day or night, and language. The server does not save them, and we never ask your device for its GPS location.</p>
+    <p>Like any website, Cloudflare and our host Netlify see your IP address when they deliver a page. We don't keep logs of it.</p>
+
+    <h2>Weather</h2>
+    <p>Weather comes from <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a>. Our server asks MET Norway for the weather at a point rounded to about 10 km. The request comes from our server, not your browser, so MET Norway never sees your IP address. We keep the answer for a short time so that people in the same area share one request.</p>
+
+    <h2>Kept in your browser</h2>
+    <p>Your language choice (English or বাংলা) is saved in your own browser's storage (<code>localStorage</code>). Game scores will be saved the same way when the Arcade opens. None of this is sent to us. You can clear it at any time through your browser's site data settings.</p>
+
+    <h2>Analytics</h2>
+    <p>Like the rest of the IS-TECH site, the Playground uses Google Analytics through Google Tag Manager to count visits and see which pages are used. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to that data. Fonts load from Google Fonts.</p>
+
+    <h2>Chat</h2>
+    <p>There is no chat yet. Before the Coffee Room opens, this page will explain how chat messages, moderation and reports work.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or requests: <a href="mailto:ahmedboby66@gmail.com">ahmedboby66@gmail.com</a>.</p>
+
+    <hr>
+
+    <section id="bn" lang="bn">
+      <h1>প্লেগ্রাউন্ডের গোপনীয়তা</h1>
+      <p class="meta">কার্যকর: ১৩ ডিসেম্বর ২০২৬</p>
+
+      <p>প্লেগ্রাউন্ড ("ঘর") আপনার অবস্থান অনুযায়ী আকাশ, ঋতু, আবহাওয়া ও ভাষা বদলায়। এর জন্য কী ব্যবহার হয় আর আমরা কী রাখি, তা এখানে লেখা আছে। সংক্ষেপে: আপনি কোথায় আছেন তা আমরা সংরক্ষণ করি না, এবং কোনো অ্যাকাউন্টও চাই না।</p>
+
+      <h2>আপনার আনুমানিক অবস্থান</h2>
+      <p>ঘর খোলার সময় এটি আমাদের ছোট সার্ভার (একটি Cloudflare Worker) থেকে আপনার আনুমানিক অবস্থান জেনে নেয়। Cloudflare আপনার ইন্টারনেট সংযোগ থেকে শহর পর্যায়ে এটি নির্ধারণ করে। সার্ভার আপনার দেশ, শহর, সময় অঞ্চল এবং প্রায় ১ কিমি পর্যন্ত গোল করা স্থানাঙ্ক ফেরত পাঠায়। এগুলো দিয়ে ঘর আপনার ঋতু, দিন বা রাত এবং ভাষা ঠিক করে। সার্ভার এগুলো সংরক্ষণ করে না, আর আমরা কখনো আপনার ডিভাইসের জিপিএস অবস্থান চাই না।</p>
+      <p>যেকোনো ওয়েবসাইটের মতোই পেজ পাঠানোর সময় Cloudflare ও আমাদের হোস্ট Netlify আপনার আইপি ঠিকানা দেখতে পায়। আমরা এর কোনো লগ রাখি না।</p>
+
+      <h2>আবহাওয়া</h2>
+      <p>আবহাওয়ার তথ্য আসে <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a> থেকে। আমাদের সার্ভার প্রায় ১০ কিমি পর্যন্ত গোল করা একটি বিন্দুর আবহাওয়া জানতে চায়। অনুরোধটি আপনার ব্রাউজার থেকে নয়, আমাদের সার্ভার থেকে যায়, তাই MET Norway আপনার আইপি ঠিকানা দেখে না। একই এলাকার সবাই যেন একটি অনুরোধ ভাগ করে নিতে পারে, সেজন্য উত্তরটি অল্প সময়ের জন্য রাখা হয়।</p>
+
+      <h2>আপনার ব্রাউজারে যা থাকে</h2>
+      <p>আপনার ভাষা পছন্দ (English বা বাংলা) আপনার নিজের ব্রাউজারের স্টোরেজে (<code>localStorage</code>) সংরক্ষিত থাকে। খেলাঘর চালু হলে গেমের স্কোরও একইভাবে রাখা হবে। এর কিছুই আমাদের কাছে পাঠানো হয় না। ব্রাউজারের সাইট ডেটা সেটিংস থেকে যেকোনো সময় এগুলো মুছে ফেলতে পারেন।</p>
+
+      <h2>অ্যানালিটিক্স</h2>
+      <p>IS-TECH সাইটের বাকি অংশের মতো প্লেগ্রাউন্ডেও ভিজিট গোনার জন্য Google Tag Manager-এর মাধ্যমে Google Analytics ব্যবহার করা হয়। সেই ডেটার ক্ষেত্রে Google-এর <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> প্রযোজ্য। ফন্ট লোড হয় Google Fonts থেকে।</p>
+
+      <h2>চ্যাট</h2>
+      <p>এখনো কোনো চ্যাট নেই। কফি রুম চালু হওয়ার আগে চ্যাটের বার্তা, মডারেশন ও রিপোর্ট কীভাবে কাজ করে তা এই পেজে যোগ করা হবে।</p>
+
+      <h2>যোগাযোগ</h2>
+      <p>প্রশ্ন বা অনুরোধ: <a href="mailto:ahmedboby66@gmail.com">ahmedboby66@gmail.com</a></p>
+    </section>
+  </main>
+</body>
+</html>
