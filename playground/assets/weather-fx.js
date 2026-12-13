@@ -4,7 +4,7 @@
 // from weather-core.js; this file only draws them.
 //
 // mountWeather(g, { box: {x, y, w, h}, room }) → { set(sky, phase), resize(box) }
-import { weatherScene, gustFactor, skyLabel } from './weather-core.js';
+import { weatherScene, gustFactor, skyLabel, formatTemp } from './weather-core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -40,10 +40,14 @@ function buildClouds(layer, p, box, ids, phase) {
     const travel = box.w + cw * 2;
     const dur = p.cloudSecs * rnd(0.8, 1.25);
     const [a, b] = [box.x - cw, box.x - cw + travel];
+    // with the wind: drift left when it blows from the east
+    const [from, to] = p.rainSlant < 0 ? [b, a] : [a, b];
+    const progress = (i + Math.random() * 0.6) / Math.max(n, 1);
     const drift = el('g', { class: 'wx-drift' }, {
-      // with the wind: drift left when it blows from the east
-      '--from': `${f(p.rainSlant < 0 ? b : a)}px`, '--to': `${f(p.rainSlant < 0 ? a : b)}px`,
-      '--t': `${dur}s`, '--d': `${f(-((i + Math.random() * 0.6) / Math.max(n, 1)) * dur)}s`,
+      '--from': `${f(from)}px`, '--to': `${f(to)}px`,
+      '--t': `${dur}s`, '--d': `${f(-progress * dur)}s`,
+      // its resting place, used when motion is reduced (the animation overrides it otherwise)
+      transform: `translateX(${f(from + (to - from) * progress)}px)`,
     });
     const puff = el('g', { class: 'wx-puff', transform: `translate(0 ${f(y)}) scale(${f(scale)})` }, { '--b': `${f(rnd(14, 26))}s` });
     // a cloud: a flat base and four soft rounded heads
@@ -71,9 +75,11 @@ function buildFog(layer, p, box, ids) {
 
 // Where drops start so a slanted fall still covers the box: extra room on the
 // upwind side only (plus a little for gusts), and more drops to keep the density.
-function fallRange(box, leanDeg, count) {
+function fallRange(box, leanDeg, count, maxDeg) {
   const tan = (d) => Math.tan((d * Math.PI) / 180);
-  const shift = box.h * tan(leanDeg);
+  // the furthest a gust can push it (weather-fx caps the skew), and a little the other way
+  const most = Math.sign(leanDeg) * Math.min(maxDeg, Math.abs(leanDeg) * 1.6 + 3);
+  const shift = box.h * tan(most);
   const slack = box.h * tan(10);
   const x0 = box.x - Math.max(0, shift) - slack;
   const x1 = box.x + box.w - Math.min(0, shift) + slack;
@@ -85,7 +91,7 @@ function buildRain(layer, p, box, scale) {
   if (!p.rain) return null;
   const tilt = el('g', { class: 'wx-tilt' }, { 'transform-origin': `${f(box.x + box.w / 2)}px ${f(box.y)}px` });
   const g = el('g', { class: 'wx-rain' }, { '--a': String(p.dropAlpha) });
-  const [x0, x1, n] = fallRange(box, p.rainSlant, p.rain);
+  const [x0, x1, n] = fallRange(box, p.rainSlant, p.rain, 40);
   const len = p.dropLen * scale;
   for (let i = 0; i < n; i++) {
     const x = x0 + ((i + Math.random()) / n) * (x1 - x0);
@@ -108,12 +114,13 @@ function buildSnow(layer, p, box, scale) {
   // A strong skew would smear the round flakes, so the skew stays small (it carries the
   // gusts) and the rest of the lean is a sideways drift in the fall itself.
   const skew = Math.max(-20, Math.min(20, p.snowSlant));
-  const drift = (box.h + 20) * Math.tan(((p.snowSlant - skew) * Math.PI) / 180);
+  const tan = (d) => Math.tan((d * Math.PI) / 180);
+  const drift = (box.h + 20) * (tan(p.snowSlant) - tan(skew)); // skew and drift add as tangents
   const g = el('g', { class: 'wx-snow' }, { '--dx': `${f(drift)}px` });
   // over a whole fall a flake moves by the skew plus the drift; the drift is centred on its
   // own place, so a flake that starts at x sits at x + drift/2
   const lean = (Math.atan(Math.tan((skew * Math.PI) / 180) + drift / box.h) * 180) / Math.PI;
-  const [x0, x1, n] = fallRange(box, lean, p.snow);
+  const [x0, x1, n] = fallRange(box, lean, p.snow, Math.min(75, Math.abs(lean) + 8));
   for (let i = 0; i < n; i++) {
     const x = x0 + ((i + Math.random()) / n) * (x1 - x0) + drift / 2;
     const y = box.y + Math.random() * box.h;
@@ -266,15 +273,14 @@ export function mountWeather(root, { box, room = 'house' }) {
 
 // The small tag that names the weather: "Dhaka · 27° · Light rain".
 
-const BN = '০১২৩৪৫৬৭৮৯';
 export function renderWeatherTag(tag, world, t) {
   const sky = world?.sky;
   const label = skyLabel(sky);
   if (!tag || !label || !t[label.key]) { if (tag) tag.hidden = true; return; }
-  const digits = (n) => (world.lang === 'bn' ? String(n).replace(/\d/g, (d) => BN[d]) : String(n));
   const parts = [];
   if (world.city) parts.push(world.city);
-  if (sky.tempC !== null) parts.push(`${sky.tempC < 0 ? '−' : ''}${digits(Math.abs(Math.round(sky.tempC)))}°`);
+  const temp = formatTemp(sky.tempC, world.lang);
+  if (temp) parts.push(temp);
   parts.push(t[label.key] + (label.windy && t['wx.windy'] ? `, ${t['wx.windy']}` : ''));
   tag.querySelector('.wx-text').textContent = parts.join(' · ');
   tag.dataset.wx = sky.detail;

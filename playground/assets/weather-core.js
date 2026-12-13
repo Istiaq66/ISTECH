@@ -75,3 +75,12 @@ export function skyLabel(sky) {
   const graded = GRADED.includes(sky.detail) && sky.intensity !== 'moderate';
   return { key: graded ? `wx.${sky.detail}_${sky.intensity}` : `wx.${sky.detail}`, windy: (sky.windMs ?? 0) >= 10 };
 }
+
+// "27°", "−1°"; rounds before the sign, so −0.3 is "0°", not "−0°".
+const BN = '০১২৩৪৫৬৭৮৯';
+export function formatTemp(c, lang = 'en') {
+  if (typeof c !== 'number' || !Number.isFinite(c)) return null;
+  const r = Math.round(c);
+  const digits = String(Math.abs(r)).replace(/\d/g, (d) => (lang === 'bn' ? BN[d] : d));
+  return `${r < 0 ? '−' : ''}${digits}°`;
+}

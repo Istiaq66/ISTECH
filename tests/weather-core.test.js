@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { weatherScene, gustFactor, skyLabel, slantFor } from '../playground/assets/weather-core.js';
+import { weatherScene, gustFactor, skyLabel, slantFor, formatTemp } from '../playground/assets/weather-core.js';
 
 const sky = (detail, intensity = 'moderate', more = {}) => {
   const condition = { clear: 'clear', fair: 'clear', partly: 'cloudy', cloudy: 'cloudy', fog: 'fog', drizzle: 'rain',
@@ -99,4 +99,12 @@ test('skyLabel names the weather for the tag, with intensity where it matters', 
   assert.deepEqual(skyLabel(sky('partly', 'light')), { key: 'wx.partly', windy: false });
   assert.deepEqual(skyLabel(sky('clear', 'moderate', { windMs: 12 })), { key: 'wx.clear', windy: true });
   assert.equal(skyLabel(null), null);
+});
+
+test('formatTemp rounds first, so a hair below zero is 0°, and uses Bangla digits in Bangla', () => {
+  assert.equal(formatTemp(-0.3, 'en'), '0°');
+  assert.equal(formatTemp(-0.6, 'en'), '−1°');
+  assert.equal(formatTemp(26.5, 'en'), '27°');
+  assert.equal(formatTemp(-12, 'bn'), '−১২°');
+  assert.equal(formatTemp(null, 'en'), null);
 });

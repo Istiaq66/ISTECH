@@ -131,21 +131,26 @@ export function renderBooks() {
 function renderFilters() {
   const bar = document.getElementById('filters');
   bar.setAttribute('aria-label', t['reading.filter_label']);
-  bar.replaceChildren(...FILTERS.map((f) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'chip';
-    btn.dataset.filter = f;
-    btn.setAttribute('aria-pressed', String(f === filter));
-    btn.textContent = t[`reading.cat_${f}`];
-    btn.addEventListener('click', () => {
-      filter = f;
-      renderFilters();
-      renderBooks();
-      renderRecommended();
-    });
-    return btn;
-  }));
+  // built once and then only updated, so a chip keeps keyboard focus when pressed
+  if (!bar.children.length) {
+    bar.append(...FILTERS.map((f) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.filter = f;
+      btn.addEventListener('click', () => {
+        filter = f;
+        renderFilters();
+        renderBooks();
+        renderRecommended();
+      });
+      return btn;
+    }));
+  }
+  for (const btn of bar.children) {
+    btn.textContent = t[`reading.cat_${btn.dataset.filter}`];
+    btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+  }
   for (const sp of document.querySelectorAll('#spines .spine')) {
     sp.classList.toggle('dim', filter !== 'all' && filter !== 'recommended' && sp.dataset.cat !== filter);
   }
