@@ -57,7 +57,7 @@ function buildClouds(layer, p, box, ids, phase) {
     drift.append(puff);
     g.append(drift);
   }
-  for (const stop of document.getElementById(ids.cloud).children) stop.setAttribute('stop-color', cloudColour(p.cloudDark, phase));
+  for (const stop of ids.cloudGrad.children) stop.setAttribute('stop-color', cloudColour(p.cloudDark, phase));
   layer.append(g);
 }
 
@@ -163,6 +163,7 @@ export function mountWeather(root, { box, room = 'house' }) {
   const fogGrad = el('radialGradient', { id: ids.fog });
   fogGrad.append(el('stop', { offset: '0', 'stop-color': '#e9eef3', 'stop-opacity': '0.9' }), el('stop', { offset: '1', 'stop-color': '#e9eef3', 'stop-opacity': '0' }));
   defs.append(cloudGrad, fogGrad);
+  ids.cloudGrad = cloudGrad; // held directly: a lookup by id fails if the page is mid-teardown
   root.append(defs);
   root.classList.add('wx');
 
