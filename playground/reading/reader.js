@@ -127,25 +127,31 @@ export function initReader({ catalog, settings, saveSettings, getLang }) {
   }
 
   // Open chapter n at a fraction (0–1) or at its last page.
+  // Only the newest request may draw: a slow chapter that arrives late is dropped.
+  let loadId = 0;
   async function goChapter(n, { fraction = 0, atEnd = false } = {}) {
+    const id = ++loadId;
     chapter = n;
     fail.hidden = true;
     let html;
     try {
       html = await loadChapter(n);
     } catch {
+      if (id !== loadId) return;
       flow.replaceChildren();
       fail.hidden = false;
       pages = 1; page = 0;
       renderWhere();
       return;
     }
+    if (id !== loadId) return;
     const h = document.createElement('h2');
     h.className = 'r-ch-title';
     h.textContent = index.chapters[n - 1].title;
     flow.innerHTML = html; // our own build output: p, br, em, strong, h2, h3 only
     flow.prepend(h);
     await document.fonts?.ready;
+    if (id !== loadId) return;
     paginate();
     page = atEnd ? pages - 1 : pageFor(fraction, pages);
     show();
