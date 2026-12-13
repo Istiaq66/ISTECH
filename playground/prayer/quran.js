@@ -1,5 +1,6 @@
 // Quran panel: surah picker, Arabic + translation, ayah-by-ayah recitation.
 // Nothing plays until the visitor taps Play (or an ayah).
+import { icon } from './icons.js';
 import { getStrings } from '../assets/i18n.js';
 import { ayahAudioUrl, mergeEditions, surahMatches, RECITERS, TRANSLATIONS } from '../assets/prayer-core.js';
 
@@ -70,9 +71,12 @@ export async function initQuran(root, world) {
   const list = el('ul', { class: 'surah-list' });
   const picker = el('details', { class: 'surah-picker' }, pickerSummary, search, list);
   const playBtn = el('button', { type: 'button', class: 'btn primary play' });
-  const prevBtn = el('button', { type: 'button', class: 'btn icon' }, '⏮');
-  const nextBtn = el('button', { type: 'button', class: 'btn icon' }, '⏭');
-  const repeatBtn = el('button', { type: 'button', class: 'btn icon', 'aria-pressed': 'false' }, '↻');
+  const prevBtn = el('button', { type: 'button', class: 'btn icon' });
+  prevBtn.innerHTML = icon('prev');
+  const nextBtn = el('button', { type: 'button', class: 'btn icon' });
+  nextBtn.innerHTML = icon('next');
+  const repeatBtn = el('button', { type: 'button', class: 'btn icon', 'aria-pressed': 'false' });
+  repeatBtn.innerHTML = icon('repeat');
   const reciterSel = el('select');
   const transSel = el('select');
   const reciterLabel = el('label', {}, el('span'), reciterSel);
@@ -101,7 +105,7 @@ export async function initQuran(root, world) {
     pickerSummary.textContent = `${s.n}. ${surahName(s)}  ${s.ar}`;
     search.placeholder = t['prayer.search'];
     search.setAttribute('aria-label', t['prayer.search']);
-    playBtn.textContent = state.playing ? `⏸ ${t['prayer.pause']}` : `▶ ${t['prayer.play']}`;
+    renderPlay();
     prevBtn.setAttribute('aria-label', t['prayer.prev']);
     nextBtn.setAttribute('aria-label', t['prayer.next']);
     repeatBtn.setAttribute('aria-label', t['prayer.repeat']);
@@ -200,7 +204,8 @@ export async function initQuran(root, world) {
   }
 
   function renderPlay() {
-    playBtn.textContent = state.playing ? `⏸ ${t['prayer.pause']}` : `▶ ${t['prayer.play']}`;
+    playBtn.innerHTML = `${icon(state.playing ? 'pause' : 'play')}<span></span>`;
+    playBtn.lastChild.textContent = state.playing ? t['prayer.pause'] : t['prayer.play'];
   }
 
   function advance() {

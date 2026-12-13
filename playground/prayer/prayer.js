@@ -35,8 +35,29 @@ try {
   if (saved && tabs.includes(saved)) select(saved, false);
 } catch { /* ignore */ }
 
+// Under the room: today's date, Gregorian and Hijri (Umm al-Qura), no network.
+const today = document.getElementById('today');
+let todayLang = 'en';
+function renderToday() {
+  const tag = todayLang === 'bn' ? 'bn' : 'en-GB';
+  const now = new Date();
+  const g = new Intl.DateTimeFormat(tag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  let h = '';
+  try {
+    // Drop the locale's era word ("যুগ" in Bangla) and add the usual one.
+    h = new Intl.DateTimeFormat(`${tag}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric' })
+      .formatToParts(now).filter((x) => x.type !== 'era').map((x) => x.value).join('')
+      .replace(/[\s,]+$/, '');
+    h += todayLang === 'bn' ? ' হিজরি' : ' AH';
+  } catch { /* calendar not supported */ }
+  today.replaceChildren(Object.assign(document.createElement('span'), { textContent: g }));
+  if (h) today.append(Object.assign(document.createElement('span'), { className: 'hijri', textContent: h }));
+}
+setInterval(renderToday, 60000);
+
 // The language button names the other language.
 document.addEventListener('world:change', (e) => {
+  if (e.detail.lang !== todayLang || !today.firstChild) { todayLang = e.detail.lang; renderToday(); }
   const other = e.detail.lang === 'bn' ? 'en' : 'bn';
   for (const b of document.querySelectorAll('[data-lang-toggle]')) {
     b.textContent = other === 'bn' ? 'বাংলা' : 'EN';

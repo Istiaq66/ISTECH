@@ -6,6 +6,7 @@ import { getPlace } from '../assets/world.js';
 import {
   prayerParams, parseTimings, nextPrayer, formatCountdown, roundCoord, CITIES,
 } from '../assets/prayer-core.js';
+import { icon } from './icons.js';
 
 const PLACE_KEY = 'pg-prayer-place';
 const CALC_KEY = 'pg-prayer-calc';
@@ -92,11 +93,12 @@ export async function initTimes(root, world) {
       const c = CITIES.find((x) => x.id === place.city);
       if (c) return c[lang];
     }
-    return place.kind === 'gps' ? `📍 ${t['prayer.your_area']}` : t['prayer.your_area'];
+    return t['prayer.your_area'];
   }
 
   function renderControls() {
-    placeLine.textContent = placeName();
+    placeLine.innerHTML = icon('pin');
+    placeLine.append(placeName());
     preciseBtn.textContent = t['prayer.use_precise'];
     retry.textContent = t['prayer.retry'];
     cityLabel.firstChild.textContent = t['prayer.pick_city'];
