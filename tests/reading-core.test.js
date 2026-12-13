@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FONT_STEPS, THEMES, readSettings, readPlace, pageFor, fractionFor, step, shelfLayout, SHELF,
+  FONT_STEPS, THEMES, readSettings, readPlace, pageFor, fractionFor, step, shelfLayout, SHELF, fitSpine, labelStyle, luminance, shelfTap,
 } from '../playground/assets/reading-core.js';
 
 test('font steps and themes', () => {
@@ -68,4 +68,55 @@ test('shelfLayout fills shelves evenly and uses fewer shelves for fewer books', 
   assert.equal(new Set(shelfLayout(4).map((s) => s.base)).size, 1);
   const per = SHELF.bases.map((b) => shelfLayout(14).filter((s) => s.base === b).length);
   assert.ok(Math.max(...per) - Math.min(...per) <= 1, `per shelf ${per}`);
+});
+
+test('shelfLayout spines fit their slots with a gap between books', () => {
+  for (const base of SHELF.bases) {
+    const row = shelfLayout(15).filter((s) => s.base === base).sort((a, b) => a.x - b.x);
+    for (const s of row) assert.ok(s.w <= s.hit.w && s.x >= s.hit.x);
+    for (let i = 1; i < row.length; i++) assert.ok(row[i].x - (row[i - 1].x + row[i - 1].w) >= 2);
+  }
+  // fuller books than before (they were 50-60 units wide)
+  assert.ok(Math.min(...shelfLayout(15).map((s) => s.w)) >= 60);
+});
+
+const half = (s) => s.length * 0.5;
+test('fitSpine splits long names onto two lines and keeps short ones big', () => {
+  assert.deepEqual(fitSpine('As a Man Thinketh', half, { room: 62, across: 48 }).lines, ['As a Man', 'Thinketh']);
+  assert.deepEqual(fitSpine('Al-Ghazali', half, { room: 62, across: 48 }).lines, ['Al-', 'Ghazali']);
+  const alice = fitSpine('Alice', half, { room: 62, across: 48 });
+  assert.deepEqual(alice.lines, ['Alice']);
+  assert.equal(alice.size, 22);
+  const med = fitSpine('Meditations', half, { room: 62, across: 48 });
+  assert.deepEqual(med.lines, ['Meditations']);
+  assert.equal(med.size, 14);
+  assert.ok(med.squeeze[0] < 1);
+  assert.equal(fitSpine('হ য ব র ল', half, { room: 62, across: 48, split: false }).lines.length, 1);
+});
+
+test('fitSpine stays within min..max and two lines fit across the spine', () => {
+  for (const name of ['As a Man Thinketh', '24 Hours a Day', 'Acres of Diamonds', 'Sherlock Holmes', 'Aesop', 'Self-Help']) {
+    for (const across of [44, 50, 54]) {
+      const f = fitSpine(name, half, { room: 58, across });
+      assert.ok(f.size >= 14 && f.size <= 22);
+      if (f.lines.length === 2) assert.ok(2.05 * f.size <= across + 1e-9);
+      f.squeeze.forEach((q) => assert.ok(q > 0 && q <= 1));
+    }
+  }
+});
+
+test('labelStyle: gilt on dark cloth, a paper label on lighter cloth', () => {
+  assert.equal(labelStyle('#2b2f3a'), 'cloth');
+  assert.equal(labelStyle('#2f5e4a'), 'cloth');
+  assert.equal(labelStyle('#5e7f4f'), 'paper');
+  assert.equal(labelStyle('#b5532f'), 'paper');
+  assert.ok(Math.abs(luminance('#ffffff') - 1) < 1e-9 && luminance('#000000') === 0);
+});
+
+test('shelfTap: a mouse opens, a finger takes the book down first', () => {
+  assert.equal(shelfTap('mouse', null, 'a'), 'open');
+  assert.equal(shelfTap('touch', null, 'a'), 'pick');
+  assert.equal(shelfTap('touch', 'b', 'a'), 'pick');
+  assert.equal(shelfTap('touch', 'a', 'a'), 'open');
+  assert.equal(shelfTap('pen', 'a', 'a'), 'open');
 });

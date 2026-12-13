@@ -1,7 +1,7 @@
 // Reading Bar page: world (language, day phase, weather), the shelf, the lamp.
 import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
-import { readSettings, readPlace, shelfLayout } from '../assets/reading-core.js';
+import { readSettings, readPlace, shelfLayout, fitSpine, labelStyle } from '../assets/reading-core.js';
 import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -37,45 +37,70 @@ function drawSpines() {
   const slots = shelfLayout(catalog.length);
   catalog.forEach((b, i) => {
     const { x, w, h, base, hit } = slots[i];
-    const spine = svg('g', { class: 'spine', 'data-book': b.id, 'data-cat': b.cat });
-    spine.append(
-      // the whole slot answers a tap, not only the thin spine
-      svg('rect', { class: 'hit', x: hit.x, y: hit.y, width: hit.w, height: hit.h }),
-      svg('rect', { class: 'cover', x, y: base - h, width: w, height: h, rx: 2, fill: b.spine }),
-      svg('rect', { class: 'band', x, y: base - h + 8, width: w, height: 3 }),
-      svg('rect', { class: 'band', x, y: base - 14, width: w, height: 3 }),
+    const style = labelStyle(b.spine);
+    const paper = style === 'paper';
+    const spine = svg('g', { class: `spine ${style}`, 'data-book': b.id, 'data-cat': b.cat });
+    // the whole book (cover, bands, label, ribbon) lifts together
+    const body = svg('g', { class: 'body' });
+    body.style.transformOrigin = `${x + w / 2}px ${base}px`;
+    body.append(
+      svg('rect', { class: 'cover', x, y: base - h, width: w, height: h, rx: 2.5, fill: b.spine }),
+      svg('rect', { class: 'sheen', x: x + 4, y: base - h + 2, width: 4, height: h - 4 }),
+      svg('rect', { class: 'edge', x: x + w - 4, y: base - h + 2, width: 3, height: h - 4 }),
+      svg('rect', { class: 'band', x, y: base - h + 4, width: w, height: 2.5 }),
+      svg('rect', { class: 'band', x, y: base - 7, width: w, height: 2.5 }),
     );
-    const name = b.short ?? b.title;
+    if (paper) body.append(svg('rect', { class: 'plate', x: x + 6, y: base - h + 10, width: w - 12, height: h - 20, rx: 2 }));
+    // a bookmark ribbon over the top band while the book is being read
+    body.append(svg('path', { class: 'ribbon', d: `M${x + w - 16} ${base - h - 9} h8 v15 l-4 -4 l-4 4 z` }));
     const label = svg('text', {
-      x: 0, y: 0, 'text-anchor': 'middle', 'dominant-baseline': 'central',
-      transform: `translate(${x + w / 2} ${base - h / 2}) rotate(-90)`, lang: b.lang,
+      class: `label on-${style}`, 'text-anchor': 'middle', lang: b.lang,
+      transform: `translate(${x + w / 2} ${base - h / 2}) rotate(-90)`,
     });
-    label.textContent = name;
-    if (name.length > 11) label.classList.add('long');
-    label.dataset.room = String(h - 28);
-    spine.append(label);
+    label.dataset.name = b.short ?? b.title;
+    label.dataset.room = String(paper ? h - 26 : h - 20);
+    label.dataset.across = String(paper ? w - 16 : w - 12);
+    body.append(label);
+    spine.append(svg('rect', { class: 'hit', x: hit.x, y: hit.y, width: hit.w, height: hit.h }), body);
     spine.addEventListener('click', () => openBook(b.id, spine));
     spine.addEventListener('pointerenter', () => document.querySelector(`.book[data-book="${b.id}"]`)?.classList.add('hover'));
     spine.addEventListener('pointerleave', () => document.querySelector(`.book[data-book="${b.id}"]`)?.classList.remove('hover'));
     g.append(spine);
   });
-  fitSpineNames();
+  layoutSpineLabels();
+  markShelf();
 }
 
-// A long name is squeezed to fit between the bands of its spine.
-function fitSpineNames() {
-  for (const label of document.querySelectorAll('#spines text')) {
-    label.removeAttribute('textLength');
+// Each title as large as its spine allows, on one line or two.
+const measure = document.createElement('canvas').getContext('2d');
+function layoutSpineLabels() {
+  for (const label of document.querySelectorAll('#spines text.label')) {
+    const bn = label.getAttribute('lang') === 'bn';
+    measure.font = bn ? '600 100px "Hind Siliguri"' : '700 100px Amiri';
     const room = Number(label.dataset.room);
-    try {
-      if (label.getComputedTextLength() > room) {
-        label.setAttribute('textLength', room);
-        label.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    const fit = fitSpine(label.dataset.name, (str) => measure.measureText(str).width / 100, { room, across: Number(label.dataset.across), split: !bn });
+    label.style.fontSize = `${fit.size}px`;
+    label.replaceChildren(...fit.lines.map((line, k) => {
+      const y = fit.lines.length === 1 ? 0.33 : (k ? 0.83 : -0.17);
+      const ts = svg('tspan', { x: 0, y: (y * fit.size).toFixed(2) });
+      ts.textContent = line;
+      if (fit.squeeze[k] < 1) {
+        ts.setAttribute('textLength', room);
+        ts.setAttribute('lengthAdjust', 'spacingAndGlyphs');
       }
-    } catch { /* not laid out yet */ }
+      return ts;
+    }));
   }
 }
-document.fonts?.ready.then(fitSpineNames);
+
+// Books with a saved place wear a ribbon.
+function markShelf() {
+  for (const sp of document.querySelectorAll('#spines .spine')) {
+    const b = catalog.find((c) => c.id === sp.dataset.book);
+    const p = b && progress(b);
+    sp.classList.toggle('started', Boolean(p) && p.pct < 100);
+  }
+}
 
 function progress(b) {
   let raw = null;
@@ -227,7 +252,7 @@ document.addEventListener('world:change', async (e) => {
   }
   renderWeatherTag(document.querySelector('.wx-tag'), e.detail, t);
 });
-document.addEventListener('reading:place', renderBooks);
+document.addEventListener('reading:place', () => { renderBooks(); markShelf(); });
 
 catalog = await (await fetch('books/catalog.json')).json();
 fetch('recommended.json').then((r) => r.json()).then((list) => { recommended = list; renderRecommended(); }).catch(() => {});
@@ -235,6 +260,8 @@ await initWorld();
 lang = getWorld().lang;
 t = await getStrings(lang);
 drawSpines();
+// once the fonts are in, measure again (the Bangla subset needs its own sample)
+Promise.all([document.fonts.load('700 20px Amiri'), document.fonts.load('600 20px "Hind Siliguri"', 'হ')]).then(layoutSpineLabels, layoutSpineLabels);
 renderFilters();
 renderBooks();
 renderLamp();

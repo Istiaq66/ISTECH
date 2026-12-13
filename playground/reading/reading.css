@@ -113,17 +113,29 @@ body {
 @keyframes steam { 0%, 100% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.8; } 80% { opacity: 0; transform: translateY(-8px); } }
 
 /* Spines (drawn by reading.js) */
-.spine { cursor: pointer; }
-.spine rect.cover { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1; transition: transform 0.25s ease, filter 0.25s ease; transform-box: fill-box; transform-origin: bottom; }
-.spine .band { fill: var(--brass); opacity: 0.85; pointer-events: none; }
-.spine text { font: 700 11px var(--display); fill: #f6ecd9; pointer-events: none; letter-spacing: 0.02em; }
-.spine text.long { font-size: 9px; }
-.spine text:lang(bn) { font: 600 11px "Hind Siliguri", sans-serif; }
+.spine { cursor: pointer; transition: opacity 0.3s ease; }
 .spine .hit { fill: transparent; }
-.spine { transition: opacity 0.3s ease; }
+.spine .body { transition: transform 0.25s ease; }
+.spine .cover { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1; transition: filter 0.25s ease, stroke 0.2s ease; }
+.spine :is(.sheen, .edge, .band, .plate, .ribbon, text) { pointer-events: none; }
+.spine .sheen { fill: #fff8e6; opacity: 0.14; }
+.spine .edge { fill: #000; opacity: 0.16; }
+.spine .band { fill: var(--brass); opacity: 0.9; }
+.spine .plate { fill: #f1e3c3; stroke: rgba(74, 42, 23, 0.4); stroke-width: 0.8; }
+.spine text { font-family: var(--display); font-weight: 700; letter-spacing: 0; } /* size is set inline, in user units */
+.spine text:lang(bn) { font-family: "Hind Siliguri", sans-serif; font-weight: 600; }
+.spine text.on-paper { fill: #2b1d14; }
+.spine text.on-cloth { fill: #f7e2ae; paint-order: stroke; stroke: rgba(18, 10, 4, 0.55); stroke-width: 2px; stroke-linejoin: round; }
+.spine .ribbon { fill: #d4553f; display: none; }
+.spine.started .ribbon { display: inline; }
+@media (hover: hover) { .spine:hover .body { transform: translateY(-8px); } .spine:hover .cover { filter: brightness(1.12); } }
+.spine.peek .body, .spine:active .body { transform: translateY(-8px); }
+.spine.picked .body, .spine.open .body { transform: translateY(-10px) scale(1.06); }
+.spine.picked .cover, .spine.open .cover { stroke: #f3d08a; stroke-width: 2.5; }
+.spine.pulling .body { animation: pull 0.22s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+@keyframes pull { to { transform: translateY(-20px) scale(1.1); } }
 .spine.dim { opacity: 0.32; }
-.spine:hover rect.cover, .spine.peek rect.cover, .spine:active rect.cover { transform: translateY(-8px); filter: brightness(1.15); }
-.spine.open rect.cover { transform: translateY(-14px); filter: brightness(1.25); }
+.book.hover { border-color: var(--brass); box-shadow: 0 0 0 2px var(--brass); } /* a book picked or hovered on the shelf */
 
 /* ---------- Under the room ---------- */
 .under { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
