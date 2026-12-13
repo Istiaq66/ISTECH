@@ -1,0 +1,86 @@
+// The Playground's living world: reads the visitor's place and weather from
+// the Worker, then sets <html data-phase data-season data-weather lang>
+// and fires `world:change`. All decisions live in world-core.js.
+import { WORKER_ORIGIN } from './config.js';
+import { worldState, tzFallback } from './world-core.js';
+import { loadLang } from './i18n.js';
+
+const MINUTE = 6e4;
+const REFETCH = 30 * MINUTE;
+const LANG_KEY = 'pg-lang';
+
+let ctx = null;
+let fetchedAt = 0;
+let state = null;
+
+function savedLang() {
+  try { return localStorage.getItem(LANG_KEY); } catch { return null; }
+}
+
+function saveLang(lang) {
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* private mode */ }
+}
+
+function browserTz() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; }
+}
+
+async function fetchContext() {
+  fetchedAt = Date.now();
+  if (WORKER_ORIGIN.startsWith('http')) {
+    try {
+      const res = await fetch(`${WORKER_ORIGIN}/context`, { signal: AbortSignal.timeout(2500) });
+      if (res.ok) {
+        ctx = await res.json();
+        return;
+      }
+    } catch { /* offline, blocked or slow: fall back below */ }
+  }
+  if (!ctx) ctx = { ...tzFallback(browserTz()), weather: null };
+}
+
+function localClock(now) {
+  return {
+    year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate(),
+    hour: now.getHours(), minute: now.getMinutes(),
+  };
+}
+
+async function apply() {
+  const now = new Date();
+  const next = worldState({ ctx, saved: savedLang(), navLang: navigator.language, now, local: localClock(now) });
+  const root = document.documentElement;
+  root.dataset.phase = next.phase;
+  root.dataset.season = next.season;
+  root.dataset.weather = next.weather;
+  if (!state || state.lang !== next.lang) {
+    try { await loadLang(next.lang); } catch { /* keep the HTML's own text */ }
+  }
+  state = next;
+  document.dispatchEvent(new CustomEvent('world:change', { detail: { ...state } }));
+}
+
+async function refresh() {
+  if (document.hidden) return;
+  if (Date.now() - fetchedAt >= REFETCH) await fetchContext();
+  await apply();
+}
+
+export function getWorld() {
+  return state ? { ...state } : null;
+}
+
+export async function initWorld() {
+  await fetchContext();
+  await apply();
+
+  setInterval(refresh, MINUTE);
+  document.addEventListener('visibilitychange', refresh);
+
+  for (const btn of document.querySelectorAll('[data-lang-toggle]')) {
+    btn.addEventListener('click', () => {
+      saveLang(state && state.lang === 'bn' ? 'en' : 'bn');
+      apply();
+    });
+  }
+}

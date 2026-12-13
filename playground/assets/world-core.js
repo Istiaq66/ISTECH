@@ -108,3 +108,35 @@ export function tzFallback(tz) {
   const [country, lat, lon] = hit;
   return { country, lat, lon };
 }
+
+const CONDITIONS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'thunder'];
+const num = (v, max) => (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max ? v : null);
+
+// Everything from /context is untrusted: keep only values from known shapes.
+export function cleanContext(ctx) {
+  const c = ctx && typeof ctx === 'object' ? ctx : {};
+  const cond = c.weather && c.weather.condition;
+  return {
+    country: typeof c.country === 'string' && /^[A-Z]{2}$/.test(c.country) ? c.country : null,
+    lat: num(c.lat, 90),
+    lon: num(c.lon, 180),
+    weather: CONDITIONS.includes(cond) ? cond : 'clear',
+  };
+}
+
+// The whole world state for one moment. `local` is the visitor's own
+// calendar date and clock ({year, month, day, hour, minute}).
+export function worldState({ ctx, saved, navLang, now, local }) {
+  const c = cleanContext(ctx);
+  const known = c.lat !== null && c.lon !== null;
+  const ph = known
+    ? phase(now, sunTimes(new Date(Date.UTC(local.year, local.month - 1, local.day)), c.lat, c.lon))
+    : phaseFromClock(local.hour, local.minute);
+  return {
+    lang: pickLang({ saved, country: c.country, navLang }),
+    season: season({ country: c.country, lat: c.lat, month: local.month, day: local.day }),
+    phase: ph,
+    weather: c.weather,
+    country: c.country,
+  };
+}
