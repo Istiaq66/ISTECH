@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { seasonSign } from '../playground/assets/i18n.js';
+
+const load = (lang) => JSON.parse(
+  readFileSync(new URL(`../playground/assets/i18n/${lang}.json`, import.meta.url), 'utf8'));
+const en = load('en');
+const bn = load('bn');
+
+const SEASONS = ['grishmo', 'borsha', 'shorot', 'hemonto', 'sheet', 'boshonto',
+  'spring', 'summer', 'autumn', 'winter'];
+const CONDITIONS = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'thunder'];
+const PHASES = ['dawn', 'day', 'dusk', 'night'];
+const REQUIRED = [
+  'title', 'tagline', 'back_to_site', 'lang_toggle_label',
+  'room.prayer', 'room.coffee', 'room.reading', 'room.arcade', 'room.lobby',
+  'room.prayer_sub', 'room.coffee_sub', 'room.reading_sub', 'room.arcade_sub',
+  'opening_soon', 'privacy', 'credit_met',
+  ...SEASONS.map((s) => `season.${s}`),
+  ...CONDITIONS.map((c) => `weather.${c}`),
+  ...PHASES.map((p) => `phase.${p}`),
+];
+
+test('en and bn have exactly the same keys', () => {
+  assert.deepEqual(Object.keys(bn).sort(), Object.keys(en).sort());
+});
+
+test('every key the House uses exists with a non-empty string', () => {
+  for (const dict of [en, bn]) {
+    for (const key of REQUIRED) {
+      assert.equal(typeof dict[key], 'string', key);
+      assert.ok(dict[key].trim().length > 0, key);
+    }
+  }
+});
+
+test('Bangla season names', () => {
+  const want = ['গ্রীষ্ম', 'বর্ষা', 'শরৎ', 'হেমন্ত', 'শীত', 'বসন্ত', 'বসন্ত', 'গ্রীষ্ম', 'শরৎ', 'শীত'];
+  assert.deepEqual(SEASONS.map((s) => bn[`season.${s}`]), want);
+});
+
+test('MET credit is in English', () => {
+  assert.equal(en.credit_met, 'Weather: MET Norway');
+});
+
+test('door sign: current language first, the other language second', () => {
+  assert.deepEqual(seasonSign('sheet', bn, en), { main: 'শীত', other: en['season.sheet'] });
+  assert.deepEqual(seasonSign('winter', en, bn), { main: 'Winter', other: 'শীত' });
+});
+
+test('door sign falls back to the id for an unknown season', () => {
+  assert.deepEqual(seasonSign('monsoonish', en, bn), { main: 'monsoonish', other: '' });
+});
