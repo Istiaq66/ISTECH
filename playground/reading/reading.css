@@ -119,7 +119,10 @@ body {
 .spine text { font: 700 11px var(--display); fill: #f6ecd9; pointer-events: none; letter-spacing: 0.02em; }
 .spine text.long { font-size: 9px; }
 .spine text:lang(bn) { font: 600 11px "Hind Siliguri", sans-serif; }
-.spine:hover rect.cover, .spine.peek rect.cover { transform: translateY(-8px); filter: brightness(1.15); }
+.spine .hit { fill: transparent; }
+.spine { transition: opacity 0.3s ease; }
+.spine.dim { opacity: 0.32; }
+.spine:hover rect.cover, .spine.peek rect.cover, .spine:active rect.cover { transform: translateY(-8px); filter: brightness(1.15); }
 .spine.open rect.cover { transform: translateY(-14px); filter: brightness(1.25); }
 
 /* ---------- Under the room ---------- */
@@ -155,13 +158,75 @@ body {
   box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.18), inset 0 10px 0 -6px rgba(196, 154, 82, 0.9), inset 0 -10px 0 -6px rgba(196, 154, 82, 0.9);
 }
 .book .meta { display: grid; align-content: start; gap: 3px; min-width: 0; }
-.book .t { font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.2; color: var(--walnut); overflow-wrap: anywhere; }
+.book .t { font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.2; color: var(--walnut); overflow-wrap: anywhere; hyphens: auto; }
 .book .t:lang(bn), .book .a:lang(bn) { font-family: "Hind Siliguri", sans-serif; }
 .book .a { font-size: 0.8rem; color: var(--muted); }
 .book .p { font-size: 0.75rem; color: var(--teal); font-weight: 600; margin-top: 4px; }
 .book .bar { height: 3px; border-radius: 2px; background: #eadcc0; overflow: hidden; margin-top: 2px; }
 .book .bar i { display: block; height: 100%; background: var(--teal); }
 @media (max-width: 380px) { .books { grid-template-columns: 1fr 1fr; gap: 8px; } }
+
+/* Filters: one row of chips, scrolls sideways on a narrow phone */
+.filters {
+  display: flex; gap: 8px; margin: 0 -18px 16px; padding: 2px 18px 4px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 600 0.9rem var(--font); color: var(--walnut);
+  background: #fffaf0; border: 1px solid #e0cda8;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:lang(bn), :lang(bn) .chip { font-family: "Hind Siliguri", sans-serif; }
+.chip:hover { border-color: var(--brass); }
+.chip[aria-pressed="true"] { background: var(--walnut); color: var(--paper); border-color: var(--walnut); }
+.chip[data-filter="recommended"] { margin-left: auto; }
+.chip:focus-visible, .find:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* Recommended: drawn cloth covers, a line about each book, a link out */
+.rec-note { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.rec-group + .rec-group { margin-top: 22px; }
+.rec-group h3 {
+  margin: 0 0 10px; font: 700 0.78rem var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+}
+.rec-group h3::after { content: ""; flex: 1; height: 1px; background: #e0cda8; }
+:lang(bn) .rec-group h3 { font-family: "Hind Siliguri", sans-serif; letter-spacing: 0; font-size: 0.9rem; }
+.rec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.rec-book {
+  display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 12px;
+  background: #fffaf0; border: 1px solid #e6d6b6; border-radius: 12px;
+  --cloth: #5a3a24;
+}
+.rec-book[data-cat="islamic"] { --cloth: #1f5e45; }
+.rec-book[data-cat="self-help"] { --cloth: #7a4a24; }
+.rec-book[data-cat="programming"] { --cloth: #26405e; }
+.rec-book[data-cat="mobile"] { --cloth: #1e6b8a; }
+.rec-book[data-cat="business"] { --cloth: #6b2a32; }
+.rec-cover {
+  position: relative; aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 10px 7px 8px 11px;
+  color: #f6ecd9; background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 5px, rgba(255, 255, 255, 0.08) 5px 6px, transparent 6px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 4px),
+    var(--cloth);
+  box-shadow: 0 4px 10px rgba(43, 29, 20, 0.28);
+}
+.rec-cover::before { content: ""; position: absolute; left: 11px; right: 7px; top: 6px; height: 1px; background: var(--brass-soft); opacity: 0.7; }
+.rec-cover .ct { font: 700 0.72rem/1.15 var(--display); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.rec-cover .ca { font-size: 0.5rem; letter-spacing: 0.04em; opacity: 0.8; border-top: 1px solid rgba(230, 201, 141, 0.6); padding-top: 4px; }
+.rec-meta { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.rec-meta .t { font: 700 1.02rem/1.2 var(--display); color: var(--walnut); }
+.rec-meta .a { font-size: 0.8rem; color: var(--muted); }
+.rec-meta .d { font-size: 0.84rem; line-height: 1.45; color: var(--ink); margin-top: 2px; }
+.find {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+  min-height: 36px; padding: 0 2px; font-weight: 600; font-size: 0.86rem; color: var(--teal);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.find:hover { color: var(--walnut); }
+:lang(bn) .find { font-family: "Hind Siliguri", sans-serif; }
 
 /* ---------- Reader ---------- */
 .reader {

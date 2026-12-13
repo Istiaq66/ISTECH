@@ -109,5 +109,17 @@
   "reading.page_of": "পাতা {x} / {y}",
   "reading.load_failed": "অধ্যায়টি লোড হয়নি। ইন্টারনেট সংযোগ দেখুন।",
   "reading.retry": "আবার চেষ্টা করুন",
-  "reading.last_page": "শেষ"
+  "reading.last_page": "শেষ",
+  "reading.filter_label": "দেখান",
+  "reading.cat_all": "সব",
+  "reading.cat_islamic": "ইসলামি",
+  "reading.cat_self-help": "আত্মোন্নয়ন",
+  "reading.cat_stories": "গল্প",
+  "reading.cat_recommended": "আমাদের পছন্দ",
+  "reading.cat_programming": "প্রোগ্রামিং",
+  "reading.cat_mobile": "মোবাইল অ্যাপ",
+  "reading.cat_business": "ব্যবসা",
+  "reading.rec_note": "আমাদের প্রিয় কিছু বই, যেগুলোর কপিরাইট এখনো আছে, তাই এখানে পড়া যায় না। লাইব্রেরি বা বইয়ের দোকানে খুঁজে নিন।",
+  "reading.find_book": "বইটি খুঁজুন",
+  "reading.new_tab": "নতুন ট্যাবে Open Library খুলবে"
 }

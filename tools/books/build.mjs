@@ -75,8 +75,9 @@ async function buildBook(b) {
     if (b.endBefore && text.search(b.endBefore) > 0) text = text.slice(0, text.search(b.endBefore)); // back matter
     let pieces = splitChapters(text, b.heading)
       .filter((c) => !(b.skip ?? []).includes(c.title.trim()))
-      .map((c, i) => ({ title: b.titles?.[i] ?? niceTitle(c.title), body: tidy(c.body) }))
-      .filter((c) => c.body.length >= 40);
+      .map((c) => ({ title: c.title, body: tidy(c.body) }))
+      .filter((c) => c.body.length >= 40)
+      .map((c, i) => ({ ...c, title: b.titles?.[i] ?? niceTitle(c.title) })); // titles count kept pieces
     if (b.chunk) pieces = chunkPieces(pieces, b.chunk, (x, y) => `${x} – ${y}`);
     chapters = pieces.map((c) => ({ title: c.title, html: toParagraphs(c.body) }));
   } else {
@@ -101,7 +102,7 @@ async function buildBook(b) {
   const meta = { id: b.id, title: b.title, author: b.author, year: b.year, lang: b.lang, cat: b.cat };
   await writeFile(new URL('index.json', dir), `${JSON.stringify({ ...meta, chapters: chapters.map((c, i) => ({ n: i + 1, title: c.title })) }, null, 1)}\n`);
   console.log(`${b.id}: ${chapters.length} chapters`);
-  return { ...meta, chapters: chapters.length, spine: b.spine };
+  return { ...meta, short: b.short, chapters: chapters.length, spine: b.spine };
 }
 
 await rm(OUT, { recursive: true, force: true });

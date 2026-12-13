@@ -26,6 +26,19 @@ test('catalog has 15 books: 14 English, 1 Bangla, unique ids, each in a known ca
   for (const b of cat) {
     assert.ok(b.title && b.author && b.year, b.id);
     assert.match(b.spine, /^#[0-9a-f]{6}$/i, b.id);
+    assert.ok(b.short && b.short.length <= 18, `${b.id} spine name "${b.short}" fits a spine`);
+  }
+});
+
+test('recommended shelf: link-only cards, each in a known category, linking to Open Library', () => {
+  const rec = json(new URL('recommended.json', ROOT));
+  assert.ok(rec.length >= 20);
+  assert.equal(new Set(rec.map((b) => b.id)).size, rec.length);
+  for (const b of rec) {
+    assert.ok(['self-help', 'islamic', 'programming', 'mobile', 'business'].includes(b.cat), `${b.id} cat ${b.cat}`);
+    assert.ok(b.title && b.author && b.desc, b.id);
+    assert.match(b.link, /^https:\/\/openlibrary\.org\/works\/OL\d+W$/, b.id);
+    assert.doesNotMatch(`${b.title} ${b.author}`, /tagore|ঠাকুর|রবীন্দ্র/i, b.id);
   }
 });
 
@@ -80,6 +93,11 @@ test('books open where they should', () => {
   assert.equal(json(new URL('confessions-ghazzali/index.json', BOOKS)).chapters.at(-1).title, 'The Reality of Inspiration: Its Importance for the Human Race');
   const hb = json(new URL('hajabarala/index.json', BOOKS));
   assert.ok(hb.chapters.length >= 5);
+  // chapter names line up with the text, even where a heading had nothing under it
+  const acres = json(new URL('acres-of-diamonds/index.json', BOOKS)).chapters.map((c) => c.title);
+  assert.equal(acres[2], 'His Life: The Story of the Sword');
+  assert.equal(acres.at(-1), 'Fifty Years on the Lecture Platform');
+  assert.equal(new Set(acres).size, acres.length, 'no repeated chapter names');
 });
 
 // Owner's rule: no Tagore, and no books whose stories turn on Hindu religion.

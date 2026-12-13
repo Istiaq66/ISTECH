@@ -109,5 +109,17 @@
   "reading.page_of": "page {x} of {y}",
   "reading.load_failed": "This chapter didn't load. Check your connection.",
   "reading.retry": "Try again",
-  "reading.last_page": "The end"
+  "reading.last_page": "The end",
+  "reading.filter_label": "Show",
+  "reading.cat_all": "All",
+  "reading.cat_islamic": "Islamic",
+  "reading.cat_self-help": "Self-help",
+  "reading.cat_stories": "Stories",
+  "reading.cat_recommended": "Recommended",
+  "reading.cat_programming": "Programming",
+  "reading.cat_mobile": "Mobile apps",
+  "reading.cat_business": "Business",
+  "reading.rec_note": "Books we like that are still under copyright, so they can't be read here. Look for them at a library or a bookshop.",
+  "reading.find_book": "Find this book",
+  "reading.new_tab": "opens Open Library in a new tab"
 }

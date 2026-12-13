@@ -6,6 +6,7 @@
   "year": "1909",
   "lang": "en",
   "cat": "islamic",
+  "short": "Al-Ghazali",
   "chapters": 8,
   "spine": "#2f5e4a"
  },
@@ -16,6 +17,7 @@
   "year": "1903",
   "lang": "en",
   "cat": "self-help",
+  "short": "As a Man Thinketh",
   "chapters": 7,
   "spine": "#7a5a2e"
  },
@@ -26,6 +28,7 @@
   "year": "1908",
   "lang": "en",
   "cat": "self-help",
+  "short": "24 Hours a Day",
   "chapters": 12,
   "spine": "#35506b"
  },
@@ -36,6 +39,7 @@
   "year": "1859",
   "lang": "en",
   "cat": "self-help",
+  "short": "Self-Help",
   "chapters": 13,
   "spine": "#5a3a24"
  },
@@ -46,6 +50,7 @@
   "year": "1862",
   "lang": "en",
   "cat": "self-help",
+  "short": "Meditations",
   "chapters": 12,
   "spine": "#6b6b5a"
  },
@@ -56,6 +61,7 @@
   "year": "1791",
   "lang": "en",
   "cat": "self-help",
+  "short": "Franklin",
   "chapters": 19,
   "spine": "#4a5e2f"
  },
@@ -66,6 +72,7 @@
   "year": "1910",
   "lang": "en",
   "cat": "self-help",
+  "short": "The Art of War",
   "chapters": 13,
   "spine": "#7a2f2f"
  },
@@ -76,6 +83,7 @@
   "year": "1890",
   "lang": "en",
   "cat": "self-help",
+  "short": "Acres of Diamonds",
   "chapters": 12,
   "spine": "#2f6b6b"
  },
@@ -86,6 +94,7 @@
   "year": "১৯২১",
   "lang": "bn",
   "cat": "stories",
+  "short": "হ য ব র ল",
   "chapters": 9,
   "spine": "#3f6b3a"
  },
@@ -96,6 +105,7 @@
   "year": "1865",
   "lang": "en",
   "cat": "stories",
+  "short": "Alice",
   "chapters": 12,
   "spine": "#b5532f"
  },
@@ -106,6 +116,7 @@
   "year": "1908",
   "lang": "en",
   "cat": "stories",
+  "short": "The Willows",
   "chapters": 12,
   "spine": "#4d6b2f"
  },
@@ -116,6 +127,7 @@
   "year": "1911",
   "lang": "en",
   "cat": "stories",
+  "short": "Secret Garden",
   "chapters": 27,
   "spine": "#5e7f4f"
  },
@@ -126,6 +138,7 @@
   "year": "1883",
   "lang": "en",
   "cat": "stories",
+  "short": "Treasure Island",
   "chapters": 34,
   "spine": "#1f4f5a"
  },
@@ -136,6 +149,7 @@
   "year": "1892",
   "lang": "en",
   "cat": "stories",
+  "short": "Sherlock Holmes",
   "chapters": 12,
   "spine": "#2b2f3a"
  },
@@ -146,6 +160,7 @@
   "year": "1919",
   "lang": "en",
   "cat": "stories",
+  "short": "Aesop",
   "chapters": 15,
   "spine": "#a33b3b"
  }
