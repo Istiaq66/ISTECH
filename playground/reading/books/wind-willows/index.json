@@ -1,0 +1,57 @@
+{
+ "id": "wind-willows",
+ "title": "The Wind in the Willows",
+ "author": "Kenneth Grahame",
+ "year": "1908",
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The River Bank"
+  },
+  {
+   "n": 2,
+   "title": "The Open Road"
+  },
+  {
+   "n": 3,
+   "title": "The Wild Wood"
+  },
+  {
+   "n": 4,
+   "title": "Mr. Badger"
+  },
+  {
+   "n": 5,
+   "title": "Dulce Domum"
+  },
+  {
+   "n": 6,
+   "title": "Mr. Toad"
+  },
+  {
+   "n": 7,
+   "title": "The Piper at the Gates of Dawn"
+  },
+  {
+   "n": 8,
+   "title": "Toad’s Adventures"
+  },
+  {
+   "n": 9,
+   "title": "Wayfarers All"
+  },
+  {
+   "n": 10,
+   "title": "The Further Adventures of Toad"
+  },
+  {
+   "n": 11,
+   "title": "“Like Summer Tempests Came His Tears”"
+  },
+  {
+   "n": 12,
+   "title": "The Return of Ulysses"
+  }
+ ]
+}

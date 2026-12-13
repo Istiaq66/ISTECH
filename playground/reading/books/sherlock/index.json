@@ -1,0 +1,57 @@
+{
+ "id": "sherlock",
+ "title": "The Adventures of Sherlock Holmes",
+ "author": "Arthur Conan Doyle",
+ "year": "1892",
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "A Scandal in Bohemia"
+  },
+  {
+   "n": 2,
+   "title": "The Red-headed League"
+  },
+  {
+   "n": 3,
+   "title": "A Case of Identity"
+  },
+  {
+   "n": 4,
+   "title": "The Boscombe Valley Mystery"
+  },
+  {
+   "n": 5,
+   "title": "The Five Orange Pips"
+  },
+  {
+   "n": 6,
+   "title": "The Man with the Twisted Lip"
+  },
+  {
+   "n": 7,
+   "title": "The Adventure of the Blue Carbuncle"
+  },
+  {
+   "n": 8,
+   "title": "The Adventure of the Speckled Band"
+  },
+  {
+   "n": 9,
+   "title": "The Adventure of the Engineer’s Thumb"
+  },
+  {
+   "n": 10,
+   "title": "The Adventure of the Noble Bachelor"
+  },
+  {
+   "n": 11,
+   "title": "The Adventure of the Beryl Coronet"
+  },
+  {
+   "n": 12,
+   "title": "The Adventure of the Copper Beeches"
+  }
+ ]
+}

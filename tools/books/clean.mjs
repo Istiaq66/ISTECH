@@ -72,3 +72,35 @@ export function sanitizeWikiHtml(html) {
   }
   return out;
 }
+
+// Remove every element whose class list contains `cls`, with its content.
+function removeByClass(html, cls) {
+  const open = new RegExp(`<([a-zA-Z][a-zA-Z0-9]*)\\b[^>]*\\bclass="[^"]*\\b${cls}\\b[^"]*"[^>]*>`, 'g');
+  let out = html;
+  for (let m = open.exec(out); m; m = open.exec(out)) {
+    const tag = m[1].toLowerCase();
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+    re.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let end = out.length;
+    for (let t = re.exec(out); t; t = re.exec(out)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = t.index + t[0].length; break; }
+    }
+    out = out.slice(0, m.index) + out.slice(end);
+    open.lastIndex = m.index;
+  }
+  return out;
+}
+
+const decode = (s) => s.replace(/&#160;|&nbsp;/g, ' ').replace(/&#8203;|​/g, '')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+
+// A Wikisource page (action=parse HTML) → clean paragraphs; the title line is dropped.
+export function extractWikiParagraphs(html, title) {
+  const body = removeByClass(html.replace(/<style[\s\S]*?<\/style>/gi, ''), 'ws-noexport');
+  const paras = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((m) => sanitizeWikiHtml(decode(m[1])).replace(/\s+/g, ' ').trim())
+    .filter((p) => p.replace(/<[^>]+>/g, '').trim() && p.replace(/<[^>]+>/g, '').trim() !== title);
+  return paras.map((p) => `<p>${p}</p>`).join('');
+}

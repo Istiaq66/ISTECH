@@ -1,0 +1,57 @@
+{
+ "id": "alice",
+ "title": "Alice's Adventures in Wonderland",
+ "author": "Lewis Carroll",
+ "year": "1865",
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Down the Rabbit-Hole"
+  },
+  {
+   "n": 2,
+   "title": "The Pool of Tears"
+  },
+  {
+   "n": 3,
+   "title": "A Caucus-Race and a Long Tale"
+  },
+  {
+   "n": 4,
+   "title": "The Rabbit Sends in a Little Bill"
+  },
+  {
+   "n": 5,
+   "title": "Advice from a Caterpillar"
+  },
+  {
+   "n": 6,
+   "title": "Pig and Pepper"
+  },
+  {
+   "n": 7,
+   "title": "A Mad Tea-Party"
+  },
+  {
+   "n": 8,
+   "title": "The Queen’s Croquet-Ground"
+  },
+  {
+   "n": 9,
+   "title": "The Mock Turtle’s Story"
+  },
+  {
+   "n": 10,
+   "title": "The Lobster Quadrille"
+  },
+  {
+   "n": 11,
+   "title": "Who Stole the Tarts?"
+  },
+  {
+   "n": 12,
+   "title": "Alice’s Evidence"
+  }
+ ]
+}

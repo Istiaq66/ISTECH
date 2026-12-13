@@ -71,3 +71,14 @@ test('sanitizeWikiHtml keeps only safe text tags', () => {
   assert.equal(sanitizeWikiHtml('<h2 id="s">T</h2><p>x<br/>y <em>e</em> <style>p{}</style></p>'),
     '<h2>T</h2><p>x<br>y <em>e</em> </p>');
 });
+
+test('extractWikiParagraphs keeps the story paragraphs only', async () => {
+  const { extractWikiParagraphs } = await import('../tools/books/clean.mjs');
+  const html = '<div class="mw-parser-output"><p><style>x{}</style> </p>'
+    + '<div class="wikisource-header-template"><div id="headertemplate" class="ws-noexport notheme"><div><p>লেখক</p></div></div></div>'
+    + '<span class="pagenum ws-pagenum"><span class="pagenum-inner ws-noexport">&#8203;</span></span>'
+    + '<div class="wst-center"><p><span style="font-size:182%;"><b>কাবুলিওয়ালা</b></span></p></div>'
+    + '<p><span style="width:2em;">&#160;</span>আমার <i>মেয়ে</i> মিনি। </p><p>দ্বিতীয়<br/>লাইন</p>'
+    + '<div class="footertemplate ws-noexport"><p>← আগে</p></div></div>';
+  assert.equal(extractWikiParagraphs(html, 'কাবুলিওয়ালা'), '<p>আমার মেয়ে মিনি।</p><p>দ্বিতীয়<br>লাইন</p>');
+});

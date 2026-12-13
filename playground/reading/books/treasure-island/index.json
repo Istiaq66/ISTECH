@@ -1,0 +1,145 @@
+{
+ "id": "treasure-island",
+ "title": "Treasure Island",
+ "author": "Robert Louis Stevenson",
+ "year": "1883",
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The Old Sea-dog at the Admiral Benbow"
+  },
+  {
+   "n": 2,
+   "title": "Black Dog Appears and Disappears"
+  },
+  {
+   "n": 3,
+   "title": "The Black Spot"
+  },
+  {
+   "n": 4,
+   "title": "The Sea-chest"
+  },
+  {
+   "n": 5,
+   "title": "The Last of the Blind Man"
+  },
+  {
+   "n": 6,
+   "title": "The Captain’s Papers"
+  },
+  {
+   "n": 7,
+   "title": "I Go to Bristol"
+  },
+  {
+   "n": 8,
+   "title": "At the Sign of the Spy-glass"
+  },
+  {
+   "n": 9,
+   "title": "Powder and Arms"
+  },
+  {
+   "n": 10,
+   "title": "The Voyage"
+  },
+  {
+   "n": 11,
+   "title": "What I Heard in the Apple-Barrel"
+  },
+  {
+   "n": 12,
+   "title": "Council of War"
+  },
+  {
+   "n": 13,
+   "title": "How I Began My Shore Adventure"
+  },
+  {
+   "n": 14,
+   "title": "The First Blow"
+  },
+  {
+   "n": 15,
+   "title": "The Man of the Island"
+  },
+  {
+   "n": 16,
+   "title": "Narrative Continued by the Doctor: How the Ship Was Abandoned"
+  },
+  {
+   "n": 17,
+   "title": "Narrative Continued by the Doctor: The Jolly-boat’s Last Trip"
+  },
+  {
+   "n": 18,
+   "title": "Narrative Continued by the Doctor: End of the First Day’s Fighting"
+  },
+  {
+   "n": 19,
+   "title": "Narrative Resumed by Jim Hawkins: The Garrison in the Stockade"
+  },
+  {
+   "n": 20,
+   "title": "Silver’s Embassy"
+  },
+  {
+   "n": 21,
+   "title": "The Attack"
+  },
+  {
+   "n": 22,
+   "title": "How I Began My Sea Adventure"
+  },
+  {
+   "n": 23,
+   "title": "The Ebb-tide Runs"
+  },
+  {
+   "n": 24,
+   "title": "The Cruise of the Coracle"
+  },
+  {
+   "n": 25,
+   "title": "I Strike the Jolly Roger"
+  },
+  {
+   "n": 26,
+   "title": "Israel Hands"
+  },
+  {
+   "n": 27,
+   "title": "“Pieces of Eight”"
+  },
+  {
+   "n": 28,
+   "title": "In the Enemy’s Camp"
+  },
+  {
+   "n": 29,
+   "title": "The Black Spot Again"
+  },
+  {
+   "n": 30,
+   "title": "On Parole"
+  },
+  {
+   "n": 31,
+   "title": "The Treasure-hunt--Flint’s Pointer"
+  },
+  {
+   "n": 32,
+   "title": "The Treasure-hunt--The Voice Among the Trees"
+  },
+  {
+   "n": 33,
+   "title": "The Fall of a Chieftain"
+  },
+  {
+   "n": 34,
+   "title": "And Last"
+  }
+ ]
+}

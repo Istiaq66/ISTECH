@@ -1,0 +1,110 @@
+[
+ {
+  "id": "gitanjali",
+  "title": "Gitanjali",
+  "author": "Rabindranath Tagore",
+  "year": "1912",
+  "lang": "en",
+  "chapters": 12,
+  "spine": "#7a2e2e"
+ },
+ {
+  "id": "crescent-moon",
+  "title": "The Crescent Moon",
+  "author": "Rabindranath Tagore",
+  "year": "1913",
+  "lang": "en",
+  "chapters": 5,
+  "spine": "#2f4a6b"
+ },
+ {
+  "id": "galpaguchchha",
+  "title": "গল্পগুচ্ছ (নির্বাচিত)",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "year": "১৮৯১–১৮৯৩",
+  "lang": "bn",
+  "chapters": 6,
+  "spine": "#8a5a1e"
+ },
+ {
+  "id": "hajabarala",
+  "title": "হ য ব র ল",
+  "author": "সুকুমার রায়",
+  "year": "১৯২১",
+  "lang": "bn",
+  "chapters": 9,
+  "spine": "#3f6b3a"
+ },
+ {
+  "id": "alice",
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "year": "1865",
+  "lang": "en",
+  "chapters": 12,
+  "spine": "#b5532f"
+ },
+ {
+  "id": "wind-willows",
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "year": "1908",
+  "lang": "en",
+  "chapters": 12,
+  "spine": "#4d6b2f"
+ },
+ {
+  "id": "secret-garden",
+  "title": "The Secret Garden",
+  "author": "Frances Hodgson Burnett",
+  "year": "1911",
+  "lang": "en",
+  "chapters": 27,
+  "spine": "#5e7f4f"
+ },
+ {
+  "id": "jungle-book",
+  "title": "The Jungle Book",
+  "author": "Rudyard Kipling",
+  "year": "1894",
+  "lang": "en",
+  "chapters": 7,
+  "spine": "#9a6b2a"
+ },
+ {
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "year": "1883",
+  "lang": "en",
+  "chapters": 34,
+  "spine": "#1f4f5a"
+ },
+ {
+  "id": "eighty-days",
+  "title": "Around the World in Eighty Days",
+  "author": "Jules Verne",
+  "year": "1873",
+  "lang": "en",
+  "chapters": 37,
+  "spine": "#6b3f5e"
+ },
+ {
+  "id": "sherlock",
+  "title": "The Adventures of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "year": "1892",
+  "lang": "en",
+  "chapters": 12,
+  "spine": "#2b2f3a"
+ },
+ {
+  "id": "aesop",
+  "title": "The Aesop for Children",
+  "author": "Aesop · pictures by Milo Winter",
+  "year": "1919",
+  "lang": "en",
+  "chapters": 15,
+  "spine": "#a33b3b"
+ }
+]

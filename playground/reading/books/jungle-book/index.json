@@ -1,0 +1,37 @@
+{
+ "id": "jungle-book",
+ "title": "The Jungle Book",
+ "author": "Rudyard Kipling",
+ "year": "1894",
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Mowgli’s Brothers"
+  },
+  {
+   "n": 2,
+   "title": "Kaa’s Hunting"
+  },
+  {
+   "n": 3,
+   "title": "“Tiger! Tiger!”"
+  },
+  {
+   "n": 4,
+   "title": "The White Seal"
+  },
+  {
+   "n": 5,
+   "title": "“Rikki-Tikki-Tavi”"
+  },
+  {
+   "n": 6,
+   "title": "Toomai of the Elephants"
+  },
+  {
+   "n": 7,
+   "title": "Her Majesty’s Servants"
+  }
+ ]
+}
