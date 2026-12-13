@@ -1,4 +1,7 @@
 /* Live weather layer (weather-fx.js). Shared by the House, Reading Bar and Prayer Room. */
+
+/* While the page starts (early.js → world.js) nothing fades: the first sky is the real one. */
+.pg-boot *, .pg-boot *::before, .pg-boot *::after { transition: none !important; }
 .wx-layer { transition: opacity 1.6s ease; }
 .wx-drift { animation: wx-drift var(--t) linear var(--d) infinite; }
 @keyframes wx-drift { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }

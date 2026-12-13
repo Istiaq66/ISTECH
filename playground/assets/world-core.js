@@ -165,3 +165,13 @@ export function worldState({ ctx, saved, navLang, now, local }) {
     sky: c.sky,
   };
 }
+
+// The last /context this browser received, if it is under three hours old.
+const CTX_MAX_AGE = 3 * 60 * 60e3;
+export function cachedContext(raw, now) {
+  let c = null;
+  try { c = raw ? JSON.parse(raw) : null; } catch { return null; }
+  if (!c || typeof c.at !== 'number' || !c.ctx || typeof c.ctx !== 'object') return null;
+  const age = now - c.at;
+  return age >= 0 && age < CTX_MAX_AGE ? c.ctx : null;
+}

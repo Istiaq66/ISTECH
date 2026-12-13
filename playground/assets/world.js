@@ -2,12 +2,22 @@
 // the Worker, then sets <html data-phase data-season data-weather lang>
 // and fires `world:change`. All decisions live in world-core.js.
 import { WORKER_ORIGIN } from './config.js';
-import { worldState, tzFallback, cleanContext } from './world-core.js';
+import { worldState, tzFallback, cleanContext, cachedContext } from './world-core.js';
 import { loadLang } from './i18n.js';
 
 const MINUTE = 6e4;
 const REFETCH = 10 * MINUTE; // the weather moves on; the Worker caches the forecast
 const LANG_KEY = 'pg-lang';
+// Kept in this browser only, so the next visit starts with the right sky (early.js).
+const CTX_KEY = 'pg-ctx';
+const STATE_KEY = 'pg-state';
+
+function store(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
+}
+function stored(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
 
 let ctx = null;
 let fetchedAt = 0;
@@ -32,6 +42,7 @@ async function fetchContext() {
       const res = await fetch(`${WORKER_ORIGIN}/context`, { signal: AbortSignal.timeout(2500) });
       if (res.ok) {
         ctx = await res.json();
+        store(CTX_KEY, { at: Date.now(), ctx });
         return;
       }
     } catch { /* offline, blocked or slow: fall back below */ }
@@ -54,6 +65,7 @@ async function apply() {
   root.dataset.season = next.season;
   root.dataset.weather = next.weather;
   root.dataset.wx = next.sky?.detail ?? 'clear';
+  store(STATE_KEY, { at: Date.now(), phase: next.phase, season: next.season, weather: next.weather, wx: root.dataset.wx });
   if (!state || state.lang !== next.lang) {
     try { await loadLang(next.lang); } catch { /* keep the HTML's own text */ }
   }
@@ -78,11 +90,13 @@ export function getWorld() {
 }
 
 export async function initWorld() {
-  // Paint a best guess from the time zone at once, then refine from /context.
-  ctx = { ...tzFallback(browserTz()), weather: null };
+  // Paint the last known context (or a guess from the time zone) at once, then refine from /context.
+  ctx = cachedContext(stored(CTX_KEY), Date.now()) ?? { ...tzFallback(browserTz()), weather: null };
   await apply();
   await fetchContext();
   await apply();
+  // the real sky is on screen: fades are welcome again
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('pg-boot')));
 
   setInterval(refresh, MINUTE);
   document.addEventListener('visibilitychange', refresh);
