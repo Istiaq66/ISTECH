@@ -26,7 +26,8 @@ opened from another host.
 
 `playground/` is a small house (Prayer Room, Coffee Room, Reading Bar,
 Arcade, Lobby) whose sky, season, weather and language follow the
-visitor. The Prayer Room is open; the other rooms open in later stages.
+visitor. The Prayer Room and Reading Bar are open; the other rooms open in
+later stages.
 
 **Hidden for now:** not linked from the home page, not in the sitemap, and
 `noindex`. To launch: add `<a href="playground/">Playground</a>` back to the
@@ -66,6 +67,35 @@ Reciters: Mishary Rashid Alafasy (`ar.alafasy`), Mahmoud Khalil Al-Husary
 that `https://cdn.islamic.network/quran/audio/128/<edition>/1.mp3` returns
 200 (some editions, e.g. `ar.abdurrahmaansudais`, return 403), then add it
 to `RECITERS` in `prayer-core.js`.
+
+### Reading Bar
+
+`playground/reading/`: a cosy illustrated library with twelve public-domain
+books (ten English, two Bangla), read in a paged book with page turns.
+
+- `reading.js`: the room, shelf spines, book list, lamp switch.
+- `reader.js`: the book: CSS-column pages, page turns, contents, text size,
+  page colour, swipe/arrow keys. Place is saved per book in `localStorage`
+  (`pg-book:<id>`) as chapter + fraction, so it survives font and screen
+  changes. Settings in `pg-reading`.
+- Pure logic (settings, place, next/previous page across chapters) is in
+  `playground/assets/reading-core.js`, tested in `tests/`.
+- `books/<id>/<n>.html` (one chapter each), `books/<id>/index.json`,
+  `books/catalog.json`: generated, do not edit by hand.
+
+**Rebuilding the books:** `node tools/books/build.mjs`. It downloads the
+sources once into `tools/books/.cache/` (git-ignored), strips the source
+headers and footers, splits chapters and writes `playground/reading/books/`.
+Then run the tests.
+
+**Adding a book:** it must be public domain in both the US and Bangladesh
+(Bangladesh: the author died more than 60 years ago; US: first published
+in 1930 or earlier, as of 2026). Add an entry to
+`BOOKS` in `tools/books/books.mjs` (English: a plain-text source and a
+chapter-heading pattern; Bangla: Bengali Wikisource page titles), rebuild,
+update the expected counts in `tests/books.test.js`, and run the tests. No
+file under `playground/reading/` may mention the source site's name (a test
+checks this).
 
 ### Worker (Cloudflare)
 

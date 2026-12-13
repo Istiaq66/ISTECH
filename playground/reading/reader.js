@@ -82,7 +82,8 @@ export function initReader({ catalog, settings, saveSettings, getLang }) {
     for (const b of dlg.querySelectorAll('.r-swatch')) b.setAttribute('aria-pressed', String(b.dataset.theme === settings.theme));
   }
 
-  const num = (n) => (book?.lang === 'bn' ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
+  // footer and chapter line are interface text, so digits follow the page language
+  const num = (n) => (getLang() === 'bn' ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
 
   function renderWhere() {
     const c = index.chapters[chapter - 1];

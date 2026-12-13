@@ -70,6 +70,9 @@ function progress(b) {
   return { chapter: p.chapter, pct: Math.round(((p.chapter - 1 + p.fraction) / b.chapters) * 100) };
 }
 
+// interface numbers follow the page language
+const num = (n) => (lang === 'bn' ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
+
 export function renderBooks() {
   const list = document.getElementById('books');
   list.replaceChildren(...catalog.map((b) => {
@@ -90,7 +93,7 @@ export function renderBooks() {
     if (pr) {
       const p = document.createElement('span');
       p.className = 'p';
-      p.textContent = `${t['reading.chapter']} ${pr.chapter} · ${pr.pct}%`;
+      p.textContent = `${t['reading.chapter']} ${num(pr.chapter)} · ${num(pr.pct)}%`;
       const bar = document.createElement('span');
       bar.className = 'bar';
       bar.innerHTML = '<i></i>';
