@@ -1,0 +1,540 @@
+/* The House — IS-TECH Playground. Original art: CSS + inline SVG only.
+   World state arrives as <html data-phase data-season data-weather lang>. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy: #0a1f44;
+  --blue: #1e9be6;
+  --sky: #5bc0f0;
+  --ink: #0f1b2d;
+  --paper: #fffaf0;
+  --sky-top: #3d9be0;
+  --sky-bottom: #bfe6fb;
+  --ground: #7fae5a;
+  --ground-2: #5f8f45;
+  --light: 0.25;      /* how bright the room lamps look */
+  --glass: 0.92;      /* window glass brightness */
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:lang(bn) body { font-family: "Hind Siliguri", Inter, sans-serif; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: #fff;
+  background: var(--sky-top);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Day phase ---------- */
+[data-phase="dawn"]  { --sky-top: #33427a; --sky-bottom: #f7b38a; --light: 0.55; --glass: 0.95; }
+[data-phase="day"]   { --sky-top: #3d9be0; --sky-bottom: #bfe6fb; --light: 0.2;  --glass: 0.9; }
+[data-phase="dusk"]  { --sky-top: #2c2357; --sky-bottom: #f08a5d; --light: 0.75; --glass: 1; }
+[data-phase="night"] { --sky-top: #050b1f; --sky-bottom: #172a57; --light: 1;    --glass: 1.04; }
+
+/* ---------- Season (ground colour) ---------- */
+[data-season="grishmo"], [data-season="summer"] { --ground: #a9b85a; --ground-2: #8a9a3f; }
+[data-season="borsha"]   { --ground: #3f9a52; --ground-2: #2c7a3d; }
+[data-season="shorot"]   { --ground: #77b061; --ground-2: #5b9449; }
+[data-season="hemonto"]  { --ground: #d0aa45; --ground-2: #b08a2c; }
+[data-season="sheet"], [data-season="winter"] { --ground: #b9c9bf; --ground-2: #98ab9f; }
+[data-season="boshonto"], [data-season="spring"] { --ground: #86c063; --ground-2: #63a147; }
+[data-season="autumn"]   { --ground: #c98a3e; --ground-2: #a56a2a; }
+[data-weather="snow"]    { --ground: #eef3f7; --ground-2: #d4dee6; }
+
+/* ---------- Scene layers ---------- */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scene > * { position: absolute; pointer-events: none; }
+
+.sky {
+  inset: 0;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+  transition: background 2s ease;
+}
+[data-weather="cloudy"] .sky,
+[data-weather="rain"] .sky,
+[data-weather="fog"] .sky { filter: saturate(0.45) brightness(0.88); }
+[data-weather="thunder"] .sky { filter: saturate(0.35) brightness(0.62); }
+
+.stars {
+  inset: 0 0 40% 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 32%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 24%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 73% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 42%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 44%, #fff 50%, transparent 51%);
+}
+[data-phase="night"] .stars { opacity: 0.9; }
+[data-phase="dawn"] .stars, [data-phase="dusk"] .stars { opacity: 0.3; }
+[data-phase="night"][data-weather="cloudy"] .stars,
+[data-phase="night"][data-weather="rain"] .stars,
+[data-phase="night"][data-weather="thunder"] .stars,
+[data-phase="night"][data-weather="fog"] .stars { opacity: 0.15; }
+
+.sun, .moon {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  top: 9%; right: 12%;
+  opacity: 0;
+  transition: opacity 2s ease, top 2s ease;
+}
+.sun {
+  background: radial-gradient(circle, #fff6c8 0 40%, #ffd34d 41% 60%, rgba(255, 211, 77, 0) 70%);
+  box-shadow: 0 0 60px 20px rgba(255, 214, 92, 0.45);
+}
+[data-phase="day"] .sun { opacity: 1; }
+[data-phase="dawn"] .sun, [data-phase="dusk"] .sun { opacity: 0.85; top: 52%; }
+[data-phase="dawn"] .sun { right: auto; left: 10%; }
+[data-weather="cloudy"] .sun, [data-weather="rain"] .sun,
+[data-weather="thunder"] .sun, [data-weather="fog"] .sun { opacity: 0.25; }
+.moon {
+  width: 54px; height: 54px;
+  background: #f4f1e2;
+  box-shadow: inset -12px -6px 0 0 #d9d3b8, 0 0 40px 8px rgba(244, 241, 226, 0.25);
+}
+[data-phase="night"] .moon { opacity: 1; }
+
+/* Clouds: always present, denser when cloudy / rain. */
+.clouds { inset: 0 0 50% 0; opacity: 0.35; transition: opacity 2s ease; }
+.clouds span {
+  position: absolute;
+  width: 180px; height: 52px;
+  border-radius: 52px;
+  background: #fff;
+  filter: blur(2px);
+  animation: drift 90s linear infinite;
+}
+.clouds span::before, .clouds span::after {
+  content: ""; position: absolute; background: inherit; border-radius: 50%;
+}
+.clouds span::before { width: 80px; height: 80px; left: 26px; top: -38px; }
+.clouds span::after  { width: 100px; height: 100px; right: 22px; top: -54px; }
+.clouds span:nth-child(1) { top: 16%; left: -20%; }
+.clouds span:nth-child(2) { top: 30%; left: 30%; transform: scale(0.7); animation-duration: 120s; animation-delay: -40s; }
+.clouds span:nth-child(3) { top: 8%; left: 60%; transform: scale(0.85); animation-duration: 140s; animation-delay: -80s; }
+[data-phase="night"] .clouds span { background: #31406a; }
+[data-weather="cloudy"] .clouds, [data-weather="rain"] .clouds { opacity: 0.9; }
+[data-weather="thunder"] .clouds { opacity: 1; }
+[data-weather="thunder"] .clouds span { background: #4a5068; }
+@keyframes drift { to { translate: 140vw 0; } }
+
+.mist {
+  inset: 30% 0 0 0;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(235, 240, 245, 0), rgba(235, 240, 245, 0.75) 55%, rgba(235, 240, 245, 0.55));
+  transition: opacity 2s ease;
+}
+[data-weather="fog"] .mist { opacity: 1; }
+[data-season="sheet"] .mist, [data-season="winter"] .mist { opacity: 0.35; }
+[data-season="grishmo"] .mist, [data-season="summer"] .mist {
+  opacity: 0.3;
+  background: linear-gradient(to bottom, rgba(255, 220, 150, 0), rgba(255, 214, 140, 0.4));
+}
+[data-weather="fog"] .mist { opacity: 1; }
+
+.flash { inset: 0; background: #fff; opacity: 0; }
+[data-weather="thunder"] .flash { animation: flash 9s infinite; }
+@keyframes flash {
+  0%, 90%, 93%, 100% { opacity: 0; }
+  91% { opacity: 0.55; }
+  92% { opacity: 0.1; }
+  92.5% { opacity: 0.4; }
+}
+
+/* ---------- Particles (house.js adds <i> with --x --d --t --s) ---------- */
+.fx { inset: 0; }
+.fx i {
+  position: absolute;
+  top: -10%;
+  left: var(--x);
+  display: none;
+  animation: fall var(--t) linear var(--d) infinite;
+}
+@keyframes fall { to { transform: translate(var(--drift, 0), 115vh); } }
+
+[data-weather="rain"] .fx-weather i,
+[data-weather="thunder"] .fx-weather i {
+  display: block;
+  width: 2px; height: 26px;
+  background: linear-gradient(to bottom, rgba(220, 235, 255, 0), rgba(235, 244, 255, 0.95));
+  --drift: -6vh;
+  animation-duration: calc(var(--t) * 0.18);
+}
+[data-weather="snow"] .fx-weather i {
+  display: block;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+  --drift: 6vw;
+  animation-duration: calc(var(--t) * 1.4);
+}
+
+/* Seasonal falling things: spring blossoms, autumn leaves. */
+[data-season="boshonto"] .fx-season i,
+[data-season="spring"] .fx-season i {
+  display: block;
+  width: calc(var(--s) + 4px); height: calc(var(--s) + 2px);
+  border-radius: 80% 0 80% 0;
+  background: #ffc2d6;
+  --drift: 18vw;
+  animation-name: flutter;
+}
+[data-season="autumn"] .fx-season i,
+[data-season="hemonto"] .fx-season i {
+  display: block;
+  width: calc(var(--s) + 6px); height: calc(var(--s) + 3px);
+  border-radius: 0 90% 0 90%;
+  background: #d9732b;
+  --drift: -16vw;
+  animation-name: flutter;
+}
+[data-season="hemonto"] .fx-season i { background: #e0b23c; }
+[data-weather="rain"] .fx-season i, [data-weather="thunder"] .fx-season i,
+[data-weather="snow"] .fx-season i { display: none; }
+@keyframes flutter {
+  50% { transform: translate(calc(var(--drift) * -0.5), 55vh) rotate(200deg); }
+  to  { transform: translate(var(--drift), 115vh) rotate(400deg); }
+}
+
+/* ---------- Top and bottom bars ---------- */
+.topbar, .footbar, .stage { position: relative; z-index: 1; }
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.back, .lang, .footbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(10, 31, 68, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.lang { font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; min-height: 40px; }
+.back:hover, .lang:hover, .footbar a:hover { background: rgba(10, 31, 68, 0.7); }
+.title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+:focus-visible { outline: 3px solid var(--gold, #ffd24d); outline-offset: 3px; }
+
+.footbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 22px;
+  font-size: 0.85rem;
+  background: var(--ground-2);
+}
+.footbar .now { color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.footbar .credit[hidden] { display: none; }
+
+/* ---------- Stage + house ---------- */
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 12px 0;
+}
+.tagline {
+  margin: 0 0 18px;
+  text-align: center;
+  font-weight: 600;
+  max-width: 36ch;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.house {
+  width: min(100%, 560px);
+  background: #e9dcc3;
+  border: 6px solid #6b4a2f;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  padding: 10px;
+  display: grid;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.25);
+}
+[data-phase="night"] .house { background: #6f6556; }
+[data-phase="dusk"] .house, [data-phase="dawn"] .house { background: #cdbd9f; }
+
+.roof {
+  position: absolute;
+  left: -26px; right: -26px;
+  bottom: 100%;
+  height: 74px;
+  background: #8a3b2b;
+  clip-path: polygon(8% 100%, 50% 0, 92% 100%);
+  display: grid;
+  place-items: end center;
+  padding-bottom: 10px;
+}
+.house { margin-top: 74px; }
+.neon {
+  font-weight: 800;
+  font-size: clamp(0.7rem, 2.6vw, 0.95rem);
+  letter-spacing: 0.12em;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 2px solid #5bc0f0;
+  background: rgba(10, 31, 68, 0.85);
+  text-shadow: 0 0 calc(10px * var(--light)) #5bc0f0;
+  box-shadow: 0 0 calc(18px * var(--light)) rgba(91, 192, 240, 0.8);
+}
+
+.floor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.floor-top { grid-template-columns: 1fr; }
+
+/* Every room is a lit window into the House. */
+.room {
+  position: relative;
+  min-height: 132px;
+  border: 4px solid #6b4a2f;
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  filter: brightness(var(--glass));
+  transition: filter 2s ease, transform 0.2s ease;
+}
+button.room { cursor: pointer; }
+button.room:hover { transform: translateY(-2px); }
+button.room:active { transform: translateY(0); }
+.room::after { /* warm lamp light, stronger at night */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 10%, rgba(255, 214, 140, 0.9), rgba(255, 214, 140, 0) 70%);
+  opacity: var(--light);
+  transition: opacity 2s ease;
+}
+.room .art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.room .name {
+  font-weight: 800;
+  font-size: clamp(0.9rem, 3.4vw, 1.1rem);
+  background: rgba(255, 250, 240, 0.9);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.room .sub {
+  margin-top: 4px;
+  font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+  font-weight: 600;
+  background: rgba(255, 250, 240, 0.78);
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+/* Prayer Room: calm green and cream, no effects inside. */
+.room-prayer { background: linear-gradient(#f5efdc, #ece2c6); min-height: 120px; }
+.room-prayer .mat { fill: #2f7a55; }
+.room-prayer .mat-edge { fill: none; stroke: #e7c873; stroke-width: 1.5; }
+.room-prayer .mihrab { fill: #24603f; stroke: #e7c873; stroke-width: 1.5; }
+.room-prayer .lantern line { stroke: #8a6a3b; stroke-width: 1.2; }
+.room-prayer .lantern rect { fill: #f3c45a; opacity: calc(0.4 + var(--light) * 0.6); }
+
+/* Coffee Room */
+.room-coffee { background: linear-gradient(#e7c9a2, #c99b6b); }
+.room-coffee .table { stroke: #6b4a2f; stroke-width: 4; stroke-linecap: round; }
+.room-coffee .cup path { fill: #fff; stroke: #6b4a2f; stroke-width: 1.5; }
+.room-coffee .cup .handle { fill: none; }
+.room-coffee .steam { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2; stroke-linecap: round; animation: steam 3s ease-in-out infinite; }
+.room-coffee .pendant line { stroke: #3a2a1c; stroke-width: 1.2; }
+.room-coffee .pendant path { fill: #2d2d2d; }
+@keyframes steam { 50% { opacity: 0.3; transform: translateY(-3px); } }
+
+/* Reading Bar: a wall of book spines. */
+.room-reading { background: #5a3a24; color: var(--ink); }
+.room-reading .shelf {
+  position: absolute;
+  inset: 8px 8px 46% 8px;
+  z-index: -1;
+  border-radius: 2px;
+  background:
+    linear-gradient(#3e2716 0 0) 0 48% / 100% 4px no-repeat,
+    linear-gradient(#3e2716 0 0) 0 100% / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg,
+      #b33a3a 0 7px, #e0b04a 7px 11px, #2f6e8f 11px 19px, #6a8f3a 19px 24px,
+      #8c4a8a 24px 31px, #d9d2bf 31px 34px, #3d4f8a 34px 41px, #c06a2a 41px 46px);
+}
+.room-reading .lamp line { stroke: #d8b46a; stroke-width: 2; }
+.room-reading .lamp path { fill: #f3c45a; opacity: calc(0.5 + var(--light) * 0.5); }
+
+/* Arcade: dark room, neon cabinets. */
+.room-arcade { background: linear-gradient(#251a47, #120c2b); }
+.room-arcade .cabinet path { fill: #3a2d77; stroke: #ff4fd8; stroke-width: 1.5; }
+.room-arcade .cabinet.two path { stroke: #4ff0ff; }
+.room-arcade .cabinet rect { fill: #4ff0ff; }
+.room-arcade .cabinet .screen { fill: #7cf7c4; filter: drop-shadow(0 0 4px #7cf7c4); animation: screen 2.4s steps(2) infinite; }
+.room-arcade .cabinet.two .screen { fill: #ffd24d; animation-delay: -1.2s; }
+@keyframes screen { 50% { opacity: 0.7; } }
+
+/* Lobby: front door and the season sign. */
+.room-lobby { background: linear-gradient(#efe4cd, #e1d2b3); align-items: center; }
+.room-lobby .door {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 46%;
+  max-width: 76px;
+  translate: -50% 0;
+  z-index: -1;
+}
+.room-lobby .door .frame { fill: #6b4a2f; }
+.room-lobby .door .leaf { fill: #2b6b8f; }
+.room-lobby .door .knob { fill: #ffd24d; }
+.room-lobby .name { position: absolute; left: 10px; bottom: 10px; }
+.sign {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  min-width: 70%;
+  text-align: center;
+  background: #fffaf0;
+  border: 2px solid #6b4a2f;
+  border-radius: 6px;
+  padding: 3px 8px;
+  line-height: 1.25;
+  box-shadow: 0 2px 0 #6b4a2f;
+}
+.sign-main { display: block; font-weight: 800; font-size: clamp(0.85rem, 3.2vw, 1rem); }
+.sign-other { display: block; font-size: 0.72rem; color: #56667c; }
+.sign-other:empty { display: none; }
+
+/* ---------- Ground and season decorations ---------- */
+.ground {
+  width: 100vw;
+  height: 56px;
+  background: linear-gradient(var(--ground), var(--ground-2));
+  position: relative;
+  transition: background 2s ease;
+}
+.deco { position: absolute; inset: -26px 0 0 0; pointer-events: none; }
+.deco b { /* house.js adds a few; CSS decides what they look like */
+  position: absolute;
+  bottom: 26px;
+  left: var(--x);
+  display: none;
+  transform-origin: bottom center;
+}
+/* Shorot: white kash flowers swaying. */
+[data-season="shorot"] .deco b {
+  display: block;
+  width: 3px; height: 34px;
+  background: #8aa86a;
+  animation: sway 4s ease-in-out var(--d) infinite alternate;
+}
+[data-season="shorot"] .deco b::after {
+  content: "";
+  position: absolute;
+  left: -7px; top: -14px;
+  width: 16px; height: 22px;
+  border-radius: 60% 60% 40% 40%;
+  background: #f8f8f2;
+  filter: blur(0.6px);
+}
+/* Boshonto / spring: small flowers. */
+[data-season="boshonto"] .deco b, [data-season="spring"] .deco b {
+  display: block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd24d 0 30%, #ff7aa8 31%);
+}
+/* Borsha: puddles. */
+[data-season="borsha"] .deco b {
+  display: block;
+  bottom: 8px;
+  width: 46px; height: 8px;
+  border-radius: 50%;
+  background: rgba(190, 225, 255, 0.55);
+}
+/* Hemonto: golden paddy tufts. */
+[data-season="hemonto"] .deco b {
+  display: block;
+  width: 4px; height: 22px;
+  background: #b8901f;
+  box-shadow: 5px 3px 0 #c9a12d, -5px 4px 0 #a8811a;
+  animation: sway 5s ease-in-out var(--d) infinite alternate;
+}
+@keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 20px;
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(10, 31, 68, 0.92);
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; translate: -50% 0; }
+
+/* ---------- Pause when the tab is hidden, honour reduced motion ---------- */
+.is-hidden *, .is-hidden *::before, .is-hidden *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fx i { display: none !important; }
+  .flash { display: none; }
+}
+
+@media (min-width: 900px) {
+  .room { min-height: 150px; }
+  .room-prayer { min-height: 132px; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-phase="day" data-season="spring" data-weather="clear">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' http://localhost:8787 https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>The House — IS-TECH Playground</title>
+  <meta name="description" content="A small house on the IS-TECH site: a quiet prayer room, a coffee room, a reading bar and an arcade. It follows your own sky, season and weather.">
+  <link rel="canonical" href="https://istech.netlify.app/playground/">
+  <meta name="theme-color" content="#0a1f44">
+  <link rel="icon" href="../assets/istech-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IS-TECH">
+  <meta property="og:url" content="https://istech.netlify.app/playground/">
+  <meta property="og:title" content="The House — IS-TECH Playground">
+  <meta property="og:description" content="A quiet prayer room, a coffee room, a reading bar and an arcade, under your own sky.">
+  <meta property="og:image" content="https://istech.netlify.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://istech.netlify.app/assets/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/house.css">
+  <script type="module" src="assets/house.js"></script>
+</head>
+<body>
+  <!-- Background world: sky, sun/moon, weather and season. Decorative only. -->
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="clouds"><span></span><span></span><span></span></div>
+    <div class="mist"></div>
+    <div class="fx fx-weather"></div>
+    <div class="fx fx-season"></div>
+    <div class="flash"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="back" href="../">← IS-TECH</a>
+    <h1 class="title" data-i18n="title">The House</h1>
+    <button class="lang" type="button" data-lang-toggle data-i18n-label="lang_toggle_label" aria-label="Switch language">বাংলা</button>
+  </header>
+
+  <main class="stage">
+    <p class="tagline" data-i18n="tagline">A small place to rest, read, talk and play.</p>
+
+    <div class="house">
+      <div class="roof"><span class="neon">IS-TECH HOUSE</span></div>
+
+      <div class="floor floor-top">
+        <button class="room room-prayer" type="button" data-room="prayer">
+          <svg class="art" viewBox="0 0 200 80" aria-hidden="true">
+            <rect x="62" y="44" width="76" height="30" rx="2" class="mat"/>
+            <path d="M84 72 V58 Q100 44 116 58 V72" class="mihrab"/>
+            <rect x="66" y="48" width="68" height="22" rx="1" class="mat-edge"/>
+            <g class="lantern"><line x1="164" y1="0" x2="164" y2="14"/><rect x="158" y="14" width="12" height="16" rx="3"/></g>
+          </svg>
+          <span class="name" data-i18n="room.prayer">Prayer Room</span>
+          <span class="sub" data-i18n="room.prayer_sub">Private and quiet</span>
+        </button>
+      </div>
+
+      <div class="floor">
+        <button class="room room-coffee" type="button" data-room="coffee">
+          <svg class="art" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M14 62 H106" class="table"/>
+            <g class="cup"><path d="M44 46 H64 V58 Q64 62 60 62 H48 Q44 62 44 58 Z"/><path d="M64 49 Q71 50 64 56" class="handle"/></g>
+            <path d="M50 42 Q47 36 51 31 M57 42 Q54 35 58 29" class="steam"/>
+            <g class="pendant"><line x1="90" y1="0" x2="90" y2="18"/><path d="M82 26 Q90 14 98 26 Z"/></g>
+          </svg>
+          <span class="name" data-i18n="room.coffee">Coffee Room</span>
+          <span class="sub" data-i18n="room.coffee_sub">Sit and talk</span>
+        </button>
+        <button class="room room-reading" type="button" data-room="reading">
+          <span class="shelf" aria-hidden="true"></span>
+          <svg class="art" viewBox="0 0 120 80" aria-hidden="true">
+            <g class="lamp"><line x1="96" y1="74" x2="96" y2="40"/><path d="M86 40 L106 40 L100 28 L92 28 Z"/></g>
+          </svg>
+          <span class="name" data-i18n="room.reading">Reading Bar</span>
+          <span class="sub" data-i18n="room.reading_sub">Take a book from the shelf</span>
+        </button>
+      </div>
+
+      <div class="floor">
+        <button class="room room-arcade" type="button" data-room="arcade">
+          <svg class="art" viewBox="0 0 120 80" aria-hidden="true">
+            <g class="cabinet"><path d="M30 76 V20 Q30 12 38 12 H58 Q66 12 66 20 V76 Z"/><rect x="36" y="22" width="24" height="18" rx="2" class="screen"/><rect x="36" y="46" width="24" height="6" rx="1"/></g>
+            <g class="cabinet two"><path d="M74 76 V24 Q74 16 82 16 H98 Q106 16 106 24 V76 Z"/><rect x="79" y="26" width="22" height="16" rx="2" class="screen"/></g>
+          </svg>
+          <span class="name" data-i18n="room.arcade">Arcade</span>
+          <span class="sub" data-i18n="room.arcade_sub">Small games</span>
+        </button>
+        <div class="room room-lobby">
+          <div class="sign" aria-live="polite">
+            <span class="sign-main">Spring</span>
+            <span class="sign-other"></span>
+          </div>
+          <svg class="door" viewBox="0 0 60 80" aria-hidden="true">
+            <path d="M8 80 V18 Q8 4 30 4 Q52 4 52 18 V80 Z" class="frame"/>
+            <path d="M14 80 V20 Q14 10 30 10 Q46 10 46 20 V80 Z" class="leaf"/>
+            <circle cx="40" cy="48" r="2.2" class="knob"/>
+          </svg>
+          <span class="name" data-i18n="room.lobby">Lobby</span>
+        </div>
+      </div>
+    </div>
+    <div class="ground" aria-hidden="true"><div class="deco"></div></div>
+  </main>
+
+  <footer class="footbar">
+    <span class="now" aria-live="polite"></span>
+    <a class="credit" href="https://www.met.no/" target="_blank" rel="noopener" data-i18n="credit_met" hidden>Weather: MET Norway</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

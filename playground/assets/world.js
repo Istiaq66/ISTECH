@@ -56,7 +56,7 @@ async function apply() {
   if (!state || state.lang !== next.lang) {
     try { await loadLang(next.lang); } catch { /* keep the HTML's own text */ }
   }
-  state = next;
+  state = { ...next, liveWeather: Boolean(ctx && ctx.weather) };
   document.dispatchEvent(new CustomEvent('world:change', { detail: { ...state } }));
 }
 
@@ -71,6 +71,9 @@ export function getWorld() {
 }
 
 export async function initWorld() {
+  // Paint a best guess from the time zone at once, then refine from /context.
+  ctx = { ...tzFallback(browserTz()), weather: null };
+  await apply();
   await fetchContext();
   await apply();
 
