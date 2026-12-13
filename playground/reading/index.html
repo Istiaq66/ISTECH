@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-phase="day" data-season="spring" data-weather="clear">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Reading Bar — IS-TECH Playground</title>
+  <meta name="description" content="A warm reading room with twelve classic books in English and Bangla, from Tagore to Treasure Island.">
+  <!-- Hidden until the Playground launches. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://istech.netlify.app/playground/reading/">
+  <meta name="theme-color" content="#24150d">
+  <link rel="icon" href="../../assets/istech-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reading.css">
+  <script type="module" src="reading.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span data-i18n="reading.back">The House</span></a>
+    <h1 class="title" data-i18n="reading.title">Reading Bar</h1>
+    <button class="lang" type="button" data-lang-toggle data-i18n-label="lang_toggle_label" aria-label="Switch language">বাংলা</button>
+  </header>
+
+  <main class="room">
+    <div class="scene-col">
+      <!-- The room. Original illustration. Spines open books with a pointer;
+           the list beside it is the keyboard and screen-reader way in. -->
+      <div class="scene">
+        <svg class="scene-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="damask" width="40" height="56" patternUnits="userSpaceOnUse">
+              <rect width="40" height="56" fill="#5a2c22"/>
+              <path d="M20 6 C28 14 28 22 20 28 C12 22 12 14 20 6Z M20 30 C26 36 26 44 20 50 C14 44 14 36 20 30Z" fill="#62342a"/>
+              <circle cx="0" cy="28" r="2.2" fill="#6b3a2e"/><circle cx="40" cy="28" r="2.2" fill="#6b3a2e"/>
+            </pattern>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/>
+            </linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4a2a17"/><stop offset="0.5" stop-color="#5c3720"/><stop offset="1" stop-color="#44260f"/>
+            </linearGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b3b22"/><stop offset="1" stop-color="#3a2414"/>
+            </linearGradient>
+            <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f6a66"/><stop offset="1" stop-color="#1c4744"/>
+            </linearGradient>
+            <radialGradient id="lampglow">
+              <stop offset="0" class="lamp-stop" stop-opacity="0.75"/><stop offset="1" class="lamp-stop" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="sunglow">
+              <stop offset="0" stop-color="#fff7d6"/><stop offset="0.35" stop-color="#ffe9a8" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="win"><path d="M480 300 V140 Q480 60 580 52 Q680 60 680 140 V300 Z"/></clipPath>
+            <mask id="crescent"><rect x="600" y="80" width="80" height="80" fill="#000"/><circle cx="640" cy="118" r="20" fill="#fff"/><circle cx="650" cy="112" r="18" fill="#000"/></mask>
+          </defs>
+
+          <!-- Wall, cornice, wainscot -->
+          <rect width="800" height="430" fill="url(#damask)"/>
+          <rect width="800" height="18" fill="#3a1f12"/><rect y="18" width="800" height="6" fill="#7a4a2a"/>
+          <rect y="330" width="800" height="100" fill="#4b2b17"/>
+          <rect y="330" width="800" height="6" fill="#7a4a2a"/>
+          <g fill="none" stroke="#3a2010" stroke-width="3">
+            <rect x="420" y="348" width="70" height="66" rx="3"/><rect x="700" y="348" width="80" height="66" rx="3"/>
+          </g>
+
+          <!-- Window with the visitor's sky -->
+          <g class="window">
+            <path d="M470 308 V138 Q470 48 580 40 Q690 48 690 138 V308 Z" fill="#3a2010"/>
+            <g clip-path="url(#win)">
+              <rect x="470" y="40" width="220" height="270" fill="url(#sky)"/>
+              <circle cx="640" cy="110" r="70" fill="url(#sunglow)" class="sun"/>
+              <g class="stars" fill="#fff">
+                <circle cx="510" cy="90" r="1.4"/><circle cx="545" cy="70" r="1"/><circle cx="600" cy="150" r="1.2"/>
+                <circle cx="530" cy="180" r="1"/><circle cx="660" cy="200" r="1.3"/><circle cx="575" cy="110" r="0.9"/>
+              </g>
+              <rect x="600" y="80" width="80" height="80" class="moon" fill="#fff4cf" mask="url(#crescent)"/>
+              <path d="M470 270 Q520 240 560 262 T650 250 T700 262 V310 H470Z" class="hills" fill="#2f4a3a"/>
+              <g class="rain">
+                <path d="M490 60 l-8 24 M520 90 l-8 24 M550 50 l-8 24 M590 80 l-8 24 M620 55 l-8 24 M650 95 l-8 24 M500 150 l-8 24 M540 170 l-8 24 M600 160 l-8 24 M640 175 l-8 24 M560 120 l-8 24 M670 140 l-8 24"/>
+              </g>
+              <g class="snow" fill="#fff">
+                <circle cx="495" cy="70" r="2.2"/><circle cx="530" cy="110" r="1.8"/><circle cx="560" cy="60" r="2.4"/><circle cx="600" cy="100" r="2"/>
+                <circle cx="640" cy="70" r="2.2"/><circle cx="665" cy="130" r="1.8"/><circle cx="515" cy="170" r="2"/><circle cx="585" cy="190" r="2.3"/><circle cx="635" cy="210" r="1.9"/>
+              </g>
+            </g>
+            <g stroke="#3a2010" stroke-width="5" fill="none">
+              <path d="M580 44 V308 M474 190 H686"/>
+            </g>
+            <rect x="460" y="300" width="240" height="14" rx="3" fill="#7a4a2a"/>
+            <!-- curtains -->
+            <path d="M448 30 H486 Q474 120 490 210 Q470 260 484 330 H448Z" fill="#7a2733"/>
+            <path d="M712 30 H674 Q686 120 670 210 Q690 260 676 330 H712Z" fill="#7a2733"/>
+            <path d="M440 24 H720" stroke="#c49a52" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <polygon class="beam" points="484,300 676,300 760,560 380,560"/>
+
+          <!-- Floor and rug -->
+          <rect y="430" width="800" height="130" fill="url(#floor)"/>
+          <g stroke="#2e1c0f" stroke-width="2" opacity="0.6">
+            <path d="M0 470 H800 M0 512 H800"/>
+            <path d="M120 430 V470 M330 470 V512 M560 430 V470 M700 512 V560 M210 512 V560"/>
+          </g>
+          <ellipse cx="560" cy="505" rx="210" ry="42" fill="#7a2f2a"/>
+          <ellipse cx="560" cy="505" rx="190" ry="34" fill="none" stroke="#d9a75a" stroke-width="3" stroke-dasharray="10 6"/>
+          <ellipse cx="560" cy="505" rx="120" ry="20" fill="#5b2321"/>
+
+          <!-- Bookshelf -->
+          <g class="shelf">
+            <rect x="24" y="36" width="372" height="440" rx="4" fill="url(#wood)"/>
+            <rect x="38" y="50" width="344" height="414" fill="#24140b"/>
+            <g fill="#6b4024">
+              <rect x="38" y="150" width="344" height="12"/><rect x="38" y="260" width="344" height="12"/><rect x="38" y="370" width="344" height="12"/>
+            </g>
+            <g fill="#000" opacity="0.25"><rect x="38" y="162" width="344" height="8"/><rect x="38" y="272" width="344" height="8"/><rect x="38" y="382" width="344" height="8"/></g>
+            <rect x="18" y="28" width="384" height="14" rx="3" fill="#6b4024"/>
+          </g>
+          <!-- The twelve books (spines drawn by reading.js) -->
+          <g id="spines"></g>
+          <!-- Shelf 3: quiet filler books and a globe -->
+          <g class="filler">
+            <rect x="46" y="292" width="20" height="78" fill="#55402c"/><rect x="68" y="300" width="16" height="70" fill="#3f4f43"/>
+            <rect x="86" y="286" width="22" height="84" fill="#6a3b2d"/><rect x="110" y="296" width="14" height="74" fill="#4a3b5a"/>
+            <rect x="126" y="290" width="20" height="80" fill="#5a5238"/>
+            <g transform="rotate(14 160 370)"><rect x="150" y="300" width="18" height="70" fill="#3c4a5a"/></g>
+            <g class="globe"><circle cx="300" cy="320" r="34" fill="#2f5f78"/><path d="M276 306 q14 -10 30 0 t26 6 M272 328 q18 8 34 -2 t22 4" stroke="#7fae6f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M300 354 v14 M282 370 h36" stroke="#c49a52" stroke-width="5"/><circle cx="300" cy="320" r="38" fill="none" stroke="#c49a52" stroke-width="3"/></g>
+          </g>
+          <!-- Shelf 4: a stack and a plant -->
+          <g class="filler">
+            <rect x="52" y="448" width="110" height="14" fill="#5c3b2a"/><rect x="58" y="434" width="98" height="14" fill="#3f4f43"/><rect x="64" y="420" width="88" height="14" fill="#6a3b2d"/>
+            <path d="M300 462 h44 l-6 -40 h-32 z" fill="#a0532d"/>
+            <path d="M322 422 c-20 -30 -30 -20 -34 -34 c18 2 28 14 34 34 c2 -24 14 -32 24 -40 c-2 18 -12 30 -24 40" fill="#5f8a4f"/>
+          </g>
+
+          <!-- Side table with tea -->
+          <g class="table">
+            <ellipse cx="450" cy="392" rx="46" ry="10" fill="#6b4024"/>
+            <path d="M446 400 V466 M432 470 H468" stroke="#4a2a17" stroke-width="7" stroke-linecap="round"/>
+            <path d="M434 372 h28 v10 q0 10 -14 10 q-14 0 -14 -10z" fill="#f2e6cf"/>
+            <path d="M462 376 q9 2 0 10" stroke="#f2e6cf" stroke-width="3" fill="none"/>
+            <ellipse cx="448" cy="392" rx="22" ry="4" fill="#e8dcc2"/>
+            <g class="steam" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5">
+              <path d="M442 366 q-6 -10 0 -18 q6 -8 0 -16"/><path d="M452 366 q-6 -10 0 -18 q6 -8 0 -16"/>
+            </g>
+          </g>
+
+          <!-- Armchair -->
+          <g class="chair">
+            <path d="M540 470 V330 Q540 300 570 298 H690 Q720 300 720 330 V470Z" fill="url(#velvet)"/>
+            <g fill="#173b39"><circle cx="590" cy="340" r="3"/><circle cx="630" cy="340" r="3"/><circle cx="670" cy="340" r="3"/><circle cx="610" cy="372" r="3"/><circle cx="650" cy="372" r="3"/></g>
+            <rect x="528" y="400" width="204" height="56" rx="16" fill="#2a5e5a"/>
+            <rect x="514" y="378" width="40" height="92" rx="18" fill="#245553"/><rect x="706" y="378" width="40" height="92" rx="18" fill="#245553"/>
+            <path d="M540 470 v18 M720 470 v18" stroke="#2e1c0f" stroke-width="8" stroke-linecap="round"/>
+            <rect x="590" y="384" width="80" height="30" rx="10" fill="#c49a52" opacity="0.85"/>
+          </g>
+
+          <!-- Night falls on everything but the lamp -->
+          <rect width="800" height="560" class="shade"/>
+          <!-- Floor lamp: its own light, so it sits above the night shade -->
+          <g class="lamp">
+            <circle cx="766" cy="196" r="210" fill="url(#lampglow)" class="lamp-glow"/>
+            <ellipse cx="660" cy="440" rx="170" ry="60" fill="url(#lampglow)" class="lamp-glow pool"/>
+            <path d="M766 210 V478 M744 482 H788" stroke="#2b1a0e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M734 210 L798 210 L786 160 L746 160 Z" class="lamp-shade"/>
+          </g>
+
+        </svg>
+      </div>
+      <div class="under">
+        <div class="chalk" aria-hidden="true">
+          <span class="chalk-title" data-i18n="reading.menu_title">Today</span>
+          <span data-i18n="reading.coffee">Coffee</span><span data-i18n="reading.tea">Tea</span><span data-i18n="reading.juice">Juice</span>
+        </div>
+        <button class="lamp-switch" type="button" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 8H5z"/><path d="M12 11v8M8.5 21h7"/></svg>
+          <span class="lamp-label"></span>
+        </button>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="shelf-title">
+      <h2 class="panel-title" id="shelf-title" data-i18n="reading.shelf_hint">Take a book from the shelf</h2>
+      <ul class="books" id="books"></ul>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <a href="../privacy.html" data-i18n="privacy">Privacy</a>
+  </footer>
+</body>
+</html>
