@@ -71,8 +71,11 @@ const BISMILLAH = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَ
 
 // quran-uthmani puts the Bismillah inside ayah 1 of every surah but 1 and 9.
 export function splitBismillah(surah, text) {
-  const clean = text.replace(/^﻿/, '');
-  if (surah !== 1 && surah !== 9 && clean.startsWith(`${BISMILLAH} `)) {
+  const clean = text.replace(/^\ufeff/, '');
+  // Compare canonically: the API orders some marks differently (shadda/fatha).
+  const head = clean.slice(0, BISMILLAH.length);
+  if (surah !== 1 && surah !== 9 && clean[BISMILLAH.length] === ' '
+    && head.normalize('NFC') === BISMILLAH.normalize('NFC')) {
     return { bismillah: true, text: clean.slice(BISMILLAH.length + 1) };
   }
   return { bismillah: false, text: clean };
@@ -131,3 +134,20 @@ export const CITIES = [
   { id: 'toronto', en: 'Toronto', bn: 'টরন্টো', lat: 43.65, lon: -79.38, country: 'CA' },
   { id: 'sydney', en: 'Sydney', bn: 'সিডনি', lat: -33.87, lon: 151.21, country: 'AU' },
 ];
+
+// Loose spelling key: "Yasin", "Ya-Sin" and "Yaseen" all become "ysn".
+function spellKey(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]/g, '').replace(/[aeiou]/g, '').replace(/(.)\1+/g, '$1');
+}
+
+// Surah picker search: number, any name as typed, or a loose English spelling.
+export function surahMatches(surah, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  if (/^\d+$/.test(q)) return surah.n === Number(q);
+  const names = `${surah.en} ${surah.meaning} ${surah.bn} ${surah.ar}`.toLowerCase();
+  if (names.includes(q)) return true;
+  const key = spellKey(q);
+  return key.length > 0 && spellKey(`${surah.en} ${surah.meaning}`).includes(key);
+}

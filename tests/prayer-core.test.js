@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   qiblaBearing, needleAngle, prayerParams, parseTimings, nextPrayer, formatCountdown,
   tasbihTap, ayahAudioUrl, splitBismillah, mergeEditions, roundCoord,
-  RECITERS, TRANSLATIONS, CITIES, KAABA,
+  RECITERS, TRANSLATIONS, CITIES, KAABA, surahMatches,
 } from '../playground/assets/prayer-core.js';
 
 test('qibla bearings match known values', () => {
@@ -108,4 +108,21 @@ test('data tables', () => {
     assert.ok(c.id && c.en && c.bn && /^[A-Z]{2}$/.test(c.country), JSON.stringify(c));
     assert.ok(Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180);
   }
+});
+
+test('surah search forgives transliteration differences', () => {
+  const yaseen = { n: 36, en: 'Yaseen', meaning: 'Yaseen', bn: 'ইয়াসীন', ar: 'سورة يس' };
+  const fatiha = { n: 1, en: 'Al-Faatiha', meaning: 'The Opening', bn: 'আল-ফাতিহা', ar: 'سورة الفاتحة' };
+  for (const q of ['Yasin', 'ya-sin', 'YASEEN', '36', 'ইয়াসীন']) assert.ok(surahMatches(yaseen, q), q);
+  for (const q of ['fatiha', 'Al Fatihah', 'opening', 'ফাতিহা']) assert.ok(surahMatches(fatiha, q), q);
+  assert.equal(surahMatches(fatiha, 'kahf'), false);
+  assert.equal(surahMatches(fatiha, '3'), false);
+  assert.ok(surahMatches(fatiha, ''));
+});
+
+test('Bismillah split works with the API character order (shadda before fatha)', () => {
+  const cp = '628 650 633 652 645 650 20 671 644 644 651 64e 647 650 20 671 644 631 651 64e 62d 652 645 64e 670 646 650 20 671 644 631 651 64e 62d 650 64a 645 650';
+  const apiBis = String.fromCodePoint(...cp.split(' ').map((h) => parseInt(h, 16)));
+  assert.deepEqual(splitBismillah(2, `${apiBis} الٓمٓ`), { bismillah: true, text: 'الٓمٓ' });
+  assert.deepEqual(splitBismillah(1, `﻿${apiBis}`), { bismillah: false, text: apiBis });
 });

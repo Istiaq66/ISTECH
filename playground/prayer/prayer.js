@@ -35,6 +35,15 @@ try {
   if (saved && tabs.includes(saved)) select(saved, false);
 } catch { /* ignore */ }
 
+// The language button names the other language.
+document.addEventListener('world:change', (e) => {
+  const other = e.detail.lang === 'bn' ? 'en' : 'bn';
+  for (const b of document.querySelectorAll('[data-lang-toggle]')) {
+    b.textContent = other === 'bn' ? 'বাংলা' : 'EN';
+    b.lang = other;
+  }
+});
+
 await initWorld();
 const world = getWorld();
 initQuran(document.getElementById('tab-quran'), world);
