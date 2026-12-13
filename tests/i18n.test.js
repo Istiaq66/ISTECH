@@ -20,6 +20,13 @@ const REQUIRED = [
   ...SEASONS.map((s) => `season.${s}`),
   ...CONDITIONS.map((c) => `weather.${c}`),
   ...PHASES.map((p) => `phase.${p}`),
+  ...['title', 'back', 'tab_quran', 'tab_times', 'tab_qibla', 'tab_tasbih', 'pick_surah', 'search',
+    'ayahs_count', 'reciter', 'translation', 'play', 'pause', 'prev', 'next', 'repeat', 'loading',
+    'load_failed', 'retry', 'audio_failed', 'credits', 'next_prayer', 'in', 'tomorrow', 'your_area',
+    'use_precise', 'pick_city', 'method', 'asr_school', 'school_standard', 'school_hanafi',
+    'place_unknown', 'times_failed', 'qibla_from_north', 'use_compass', 'compass_unavailable',
+    'tasbih_tap', 'tasbih_reset', 'reset_confirm', 'tasbih_target', 'tasbih_total',
+    'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map((k) => `prayer.${k}`),
 ];
 
 test('en and bn have exactly the same keys', () => {

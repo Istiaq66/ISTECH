@@ -2,7 +2,7 @@
 // the Worker, then sets <html data-phase data-season data-weather lang>
 // and fires `world:change`. All decisions live in world-core.js.
 import { WORKER_ORIGIN } from './config.js';
-import { worldState, tzFallback } from './world-core.js';
+import { worldState, tzFallback, cleanContext } from './world-core.js';
 import { loadLang } from './i18n.js';
 
 const MINUTE = 6e4;
@@ -64,6 +64,12 @@ async function refresh() {
   if (document.hidden) return;
   if (Date.now() - fetchedAt >= REFETCH) await fetchContext();
   await apply();
+}
+
+// The visitor's approximate place (cleaned /context or time-zone guess); lat/lon may be null.
+export function getPlace() {
+  const { country, lat, lon } = cleanContext(ctx);
+  return { country, lat, lon };
 }
 
 export function getWorld() {
