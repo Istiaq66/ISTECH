@@ -1,0 +1,5 @@
+# Game pages live on each game's own website.
+/hex-stack-sort/privacy.html      https://hex-stack-sort.web.app/privacy.html      301!
+/hex-stack-sort/*                 https://hex-stack-sort.web.app/                  301!
+/last-seven-minutes/privacy.html  https://last-seven-minutes.web.app/privacy.html  301!
+/last-seven-minutes/*             https://last-seven-minutes.web.app/              301!
