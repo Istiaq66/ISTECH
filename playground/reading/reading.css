@@ -163,6 +163,115 @@ body {
 .book .bar i { display: block; height: 100%; background: var(--teal); }
 @media (max-width: 380px) { .books { grid-template-columns: 1fr 1fr; gap: 8px; } }
 
+/* ---------- Reader ---------- */
+.reader {
+  --page-bg: #f4ecd8; --page-ink: #3b2f22; --page-muted: #7a6a55; --page-line: #e2d5b8;
+  --fs: 1;
+  width: 100%; max-width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0; background: transparent; color: var(--page-ink);
+}
+.reader[data-theme="light"] { --page-bg: #fffdf8; --page-ink: #222; --page-muted: #6b6b6b; --page-line: #e8e3d8; }
+.reader[data-theme="dark"]  { --page-bg: #1d1a17; --page-ink: #ddd3c4; --page-muted: #a09482; --page-line: #3a332b; }
+.reader::backdrop { background: rgba(20, 10, 5, 0.72); backdrop-filter: blur(3px); }
+.reader-book {
+  position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 0 1fr auto;
+  background: var(--page-bg); color: var(--page-ink); transform-origin: top left;
+}
+/* fixed rows: the hidden contents list must not shift the page into an auto row */
+.r-head, .r-tools, .r-toc, .r-pages, .r-foot { grid-column: 1; }
+.r-head { grid-row: 1; } .r-tools { grid-row: 2; } .r-pages { grid-row: 4; } .r-foot { grid-row: 5; }
+/* the contents list lies over the page, so opening it never re-flows the chapter */
+.r-toc { grid-row: 4; align-self: start; z-index: 3; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+@media (min-width: 960px) {
+  .reader { width: min(1180px, 94vw); height: min(860px, 92vh); margin: auto; }
+  .reader-book {
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 10px #4a2a17, 0 0 0 12px #c49a52;
+  }
+  /* the spine down the middle of a two-page spread */
+  .r-pages::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; translate: -50% 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.08) 40%, rgba(0, 0, 0, 0.16) 50%, rgba(0, 0, 0, 0.08) 60%, transparent);
+  }
+}
+.r-btn {
+  font: inherit; font-weight: 700; color: var(--page-ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--page-line); border-radius: 999px; min-width: 44px; min-height: 44px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.r-btn:hover:not([disabled]) { background: color-mix(in srgb, var(--page-ink) 8%, transparent); }
+.r-btn[disabled] { opacity: 0.35; cursor: default; }
+.reader :focus-visible { outline: 3px solid #c49a52; outline-offset: 2px; }
+.r-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--page-line); }
+.r-titles { flex: 1; min-width: 0; text-align: center; }
+.r-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-chapter { margin: 2px 0 0; font-size: 0.8rem; color: var(--page-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-tools { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--page-line); font-size: 0.8rem; color: var(--page-muted); }
+.r-tool-label { margin-left: 6px; }
+@media (max-width: 420px) { .r-tool-label { display: none; } .r-tools { gap: 10px; } }
+.r-swatch { width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid var(--page-line); padding: 0; }
+.r-swatch[data-theme="light"] { background: #fffdf8; }
+.r-swatch[data-theme="sepia"] { background: #f4ecd8; }
+.r-swatch[data-theme="dark"]  { background: #1d1a17; }
+.r-swatch[aria-pressed="true"] { border-color: #c49a52; box-shadow: 0 0 0 2px #c49a52; }
+.r-toc { max-height: min(46vh, 100%); overflow-y: auto; border-bottom: 1px solid var(--page-line); background: color-mix(in srgb, var(--page-bg) 92%, #000); }
+.r-toc ol { margin: 0; padding: 6px 10px 10px 2.4em; }
+.r-toc button { font: inherit; color: var(--page-ink); background: none; border: 0; text-align: left; padding: 7px 6px; width: 100%; border-radius: 8px; cursor: pointer; }
+.r-toc button:hover, .r-toc button[aria-current="true"] { background: color-mix(in srgb, #c49a52 22%, transparent); font-weight: 700; }
+
+.r-pages { position: relative; overflow: hidden; margin: 22px 26px 8px; touch-action: pan-y; }
+@media (min-width: 960px) { .r-pages { margin: 34px 56px 12px; } }
+.r-flow {
+  height: 100%; column-fill: auto;
+  font-family: "Amiri", Georgia, serif; font-size: calc(1.12rem * var(--fs)); line-height: 1.62;
+  hyphens: auto; overflow-wrap: break-word;
+  transition: transform 0.01s;
+}
+.reader:lang(bn) .r-flow { font-family: "Hind Siliguri", sans-serif; font-size: calc(1.05rem * var(--fs)); line-height: 1.75; overflow-wrap: anywhere; }
+.r-flow p { margin: 0 0 0.6em; text-indent: 1.4em; text-align: justify; }
+@media (max-width: 480px) { .r-flow p { text-align: left; } }
+.r-flow .r-ch-title + p, .r-flow h2 + p, .r-flow h3 + p { text-indent: 0; }
+.r-flow .r-ch-title + p::first-letter { font-size: 2.6em; float: left; line-height: 0.9; padding: 0.06em 0.08em 0 0; color: #8a5a2a; font-family: "Amiri", serif; }
+.reader:lang(bn) .r-flow .r-ch-title + p::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; }
+.r-ch-title { font-family: var(--display); font-size: 1.5em; line-height: 1.25; text-align: center; margin: 0.4em 0 1em; color: #8a5a2a; break-after: avoid; }
+.r-ch-title::after { content: "❦"; display: block; font-size: 0.6em; margin-top: 0.4em; color: #c49a52; }
+.r-flow h2:not(.r-ch-title), .r-flow h3 { font-size: 1.1em; text-align: center; margin: 1em 0 0.6em; break-after: avoid; }
+.r-fail { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; color: var(--page-muted); background: var(--page-bg); }
+.r-fail p { margin: 0; max-width: 28ch; }
+.r-fail .r-btn { justify-self: center; padding: 0 20px; }
+
+.r-leaf {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2;
+  background: var(--page-bg); backface-visibility: hidden;
+}
+.r-leaf .r-flow { transition: none; }
+.r-leaf::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.r-leaf.fwd { transform-origin: left center; animation: leaf-fwd 0.5s cubic-bezier(.45,.05,.55,.95) forwards; }
+.r-leaf.back { transform-origin: right center; animation: leaf-back 0.5s cubic-bezier(.45,.05,.55,.95) forwards; }
+.r-leaf.fwd::after { background: linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.25)); animation: leaf-shade 0.5s forwards; }
+.r-leaf.back::after { background: linear-gradient(270deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.25)); animation: leaf-shade 0.5s forwards; }
+@keyframes leaf-fwd { from { transform: perspective(1800px) rotateY(0); } to { transform: perspective(1800px) rotateY(-95deg); } }
+@keyframes leaf-back { from { transform: perspective(1800px) rotateY(0); } to { transform: perspective(1800px) rotateY(95deg); } }
+@keyframes leaf-shade { from { opacity: 0; } to { opacity: 1; } }
+
+.r-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 12px; }
+.r-where { margin: 0; font-size: 0.85rem; color: var(--page-muted); font-variant-numeric: tabular-nums; text-align: center; }
+.r-prev, .r-next { min-width: 56px; }
+
+/* phone on its side: title and tools share one row so the page keeps its height */
+@media (max-height: 520px) and (max-width: 959px) {
+  .reader-book { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto; }
+  .r-head { grid-column: 1; padding: 4px 8px; border-bottom: 0; }
+  .r-tools { grid-column: 2; grid-row: 1; padding: 4px 8px; border-bottom: 0; flex-wrap: nowrap; }
+  .r-toc, .r-pages, .r-foot { grid-column: 1 / -1; }
+  .r-toc, .r-pages { grid-row: 3; } .r-foot { grid-row: 4; }
+  .r-head, .r-tools { box-shadow: inset 0 -1px 0 var(--page-line); }
+  .r-chapter, .r-tool-label { display: none; }
+  .r-toc { max-height: 100%; }
+  .r-pages { margin: 10px 24px 2px; }
+  .r-foot { padding: 2px 8px 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
