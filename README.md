@@ -28,6 +28,11 @@ opened from another host.
 Arcade, Lobby) whose sky, season, weather and language follow the
 visitor. Rooms open in later stages; for now they show "opening soon".
 
+**Hidden for now:** not linked from the home page, not in the sitemap, and
+`noindex`. To launch: add `<a href="playground/">Playground</a>` back to the
+home page's main and footer navs, re-add `/playground/` to `sitemap.xml`,
+and delete the `noindex` meta in `playground/index.html`.
+
 - `playground/assets/world-core.js`: pure logic (season, sunrise/sunset,
   language, fallbacks), tested in `tests/`.
 - `playground/assets/world.js`: asks the Worker for `/context`, sets
