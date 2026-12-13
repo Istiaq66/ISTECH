@@ -3,3 +3,8 @@
 /hex-stack-sort/*                 https://hex-stack-sort.web.app/                  301!
 /last-seven-minutes/privacy.html  https://last-seven-minutes.web.app/privacy.html  301!
 /last-seven-minutes/*             https://last-seven-minutes.web.app/              301!
+
+# Repo-only folders are not part of the website.
+/docs/*    /404.html  404!
+/worker/*  /404.html  404!
+/tests/*   /404.html  404!

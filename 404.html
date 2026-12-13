@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Page not found — IS-TECH</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a1f44">
+  <link rel="icon" href="/assets/istech-mark.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/theme-init.js"></script>
+  <style>
+    .lost { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 48px 0; }
+    .lost h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 12px; }
+    .lost p { color: var(--muted); margin: 0 0 28px; }
+    .lost .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="IS-TECH home">
+        <img src="/assets/istech-mark.svg" alt="" width="38" height="35">
+        <span class="wordmark"><span class="is">IS-</span><span class="tech">TECH</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap lost">
+    <div>
+      <h1>Page not found</h1>
+      <p>This page doesn't exist or has moved.</p>
+      <div class="actions">
+        <a class="btn" href="/">Go to the home page</a>
+        <a class="btn secondary" href="/playground/">Visit the Playground</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

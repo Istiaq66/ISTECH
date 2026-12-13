@@ -63,7 +63,7 @@
         setOpen(false);
       }
     });
-    window.matchMedia("(min-width: 821px)").addEventListener?.("change", (e) => {
+    window.matchMedia("(min-width: 1041px)").addEventListener?.("change", (e) => {
       if (e.matches) setOpen(false);
     });
   }

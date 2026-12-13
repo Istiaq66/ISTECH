@@ -1,11 +1,12 @@
 # Netlify response headers (https://docs.netlify.com/routing/headers/).
-# The home page also sets a Content-Security-Policy <meta> tag; game pages
-# have none, so a site-wide CSP here would need their inline scripts allowed.
+# Each page sets its own Content-Security-Policy <meta> tag.
+# geolocation=(self): the Playground may later ask (opt-in) for a precise
+# location for prayer times; no other origin may.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /app-ads.txt
