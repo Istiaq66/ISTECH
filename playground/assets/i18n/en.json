@@ -216,5 +216,19 @@
   "arcade.rickshaw_controls": "Sides: change lane · Middle: hop",
   "arcade.tap_start": "Tap to start",
   "arcade.coins": "Coins",
-  "arcade.close_call": "Close call!"
+  "arcade.close_call": "Close call!",
+  "arcade.carrom": "Carrom",
+  "arcade.carrom_desc": "A board of white and black pieces and one red queen. Flick the striker and beat the computer.",
+  "arcade.carrom_how": "Slide the striker along your line, then pull back anywhere on the board and let go. Pocket white to go again; the queen is worth 3.",
+  "arcade.carrom_result": "{n} points",
+  "arcade.carrom_won": "You won!",
+  "arcade.carrom_lost": "The computer won",
+  "arcade.carrom_controls": "Slide the striker · pull back and let go",
+  "arcade.you": "You",
+  "arcade.computer": "Computer",
+  "arcade.queen": "Queen!",
+  "arcade.foul": "Foul: the striker went in",
+  "arcade.your_turn": "Your turn",
+  "arcade.thinking": "Computer's turn…",
+  "arcade.again_turn": "Pocketed! Shoot again"
 }

@@ -216,5 +216,19 @@
   "arcade.rickshaw_controls": "পাশে: লেন বদল · মাঝে: লাফ",
   "arcade.tap_start": "শুরু করতে ছুঁয়ে দিন",
   "arcade.coins": "কয়েন",
-  "arcade.close_call": "অল্পের জন্য!"
+  "arcade.close_call": "অল্পের জন্য!",
+  "arcade.carrom": "ক্যারম",
+  "arcade.carrom_desc": "সাদা-কালো গুটি আর একটা লাল রানি। স্ট্রাইকার মেরে কম্পিউটারকে হারান।",
+  "arcade.carrom_how": "স্ট্রাইকার আপনার দাগ বরাবর সরান, তারপর বোর্ডের যেকোনো জায়গায় পেছনে টেনে ছেড়ে দিন। সাদা গুটি ফেললে আবার খেলবেন; রানির দাম ৩।",
+  "arcade.carrom_result": "{n} পয়েন্ট",
+  "arcade.carrom_won": "আপনি জিতেছেন!",
+  "arcade.carrom_lost": "কম্পিউটার জিতেছে",
+  "arcade.carrom_controls": "স্ট্রাইকার সরান · পেছনে টেনে ছাড়ুন",
+  "arcade.you": "আপনি",
+  "arcade.computer": "কম্পিউটার",
+  "arcade.queen": "রানি!",
+  "arcade.foul": "ফাউল: স্ট্রাইকার পড়ে গেছে",
+  "arcade.your_turn": "আপনার পালা",
+  "arcade.thinking": "কম্পিউটারের পালা…",
+  "arcade.again_turn": "পড়েছে! আবার মারুন"
 }
