@@ -1,7 +1,8 @@
-// Hall of Fame UI: the "Hall of Fame" tab of the scoreboard dialog. Not joined: a nickname
-// form (Cloudflare Turnstile is loaded only when this form is first shown). Joined: nine
-// boards (collectors, tickets this week, one per game this week), your rank, last week's
-// top three, and a way to leave. All talking to the server goes through `hall.call`.
+// Hall of Fame UI: the "Hall of Fame" tab of the scoreboard dialog. Everyone sees the nine
+// boards (collectors, tickets this week, one per game this week) and last week's top three.
+// Not joined: a nickname form above them (Cloudflare Turnstile loads only when Join is
+// tapped). Joined: your name, your rank, and a way to leave. All talking to the server goes
+// through `hall.call`.
 import { GAMES } from './core/economy.js';
 
 const TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -15,7 +16,8 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
   const youPanel = $('.you-panel', dialog);
   const panel = $('.hall-panel', dialog);
   const out = $('.hall-out', panel);
-  const inn = $('.hall-in', panel);
+  const meLine = $('.hall-me', panel);
+  const bye = $('.hall-bye', panel);
   const form = $('.hall-form', panel);
   const nick = $('#hall-nick', panel);
   const err = $('.hall-err', panel);
@@ -153,7 +155,7 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
 
   async function load() {
     const id = ++loadId;
-    const r = await hall.call.board(tab, true);
+    const r = await hall.call.board(tab, hall.joined());
     if (id !== loadId || !showing) return;
     hall.apply(r?.offline ? r : {});
     if (r?.gone) { render(); return; }
@@ -213,10 +215,10 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
     if (!enabled || !showing) return;
     const joined = hall.joined();
     out.hidden = joined;
-    inn.hidden = !joined;
+    meLine.hidden = !joined;
+    bye.hidden = !joined;
     leaveYes.hidden = true;
-    if (!joined) { ensureWidget().catch(() => {}); return; }
-    $('.hall-me', panel).textContent = tpl(s('arcade.hall_joined_as'), { name: getSave().hall.nick });
+    meLine.textContent = joined ? tpl(s('arcade.hall_joined_as'), { name: getSave().hall.nick }) : '';
     renderChips();
     load();
   }
@@ -232,5 +234,5 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
     return best ? tpl(s('arcade.hall_led'), { n: fmt(best.r), tab: tabName(best.t) }) : '';
   }
 
-  return { render, ledText, refresh: () => { if (showing && hall.joined()) load(); } };
+  return { render, ledText };
 }

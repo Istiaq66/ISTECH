@@ -342,5 +342,6 @@
   "arcade.hall_err_error": "কিছু একটা গোলমাল হয়েছে। আবার চেষ্টা করুন।",
   "arcade.hall_empty": "এখনো কেউ নেই। প্রথম হোন!",
   "arcade.hall_joined_as": "আপনি আছেন {name} নামে।",
-  "arcade.hall_led": "#{n} · {tab}"
+  "arcade.hall_led": "#{n} · {tab}",
+  "arcade.hall_capped": "+{n} টিকিট · আজকের টিকিটের সীমা শেষ; স্কোর তবুও গোনা হয়েছে"
 }

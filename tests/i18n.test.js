@@ -28,6 +28,7 @@ const REQUIRED = [
   'arcade.hall_resting',
   'arcade.hall_offline_round',
   'arcade.hall_not_counted',
+  'arcade.hall_capped',
   'arcade.hall_back_soon',
   'arcade.hall_need',
   'arcade.hall_tab_collectors',

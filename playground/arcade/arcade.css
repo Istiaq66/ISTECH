@@ -448,8 +448,8 @@ dialog.sheet::backdrop { background: rgba(6, 4, 20, 0.78); }
   font: inherit; font-weight: 800; cursor: pointer;
 }
 .board-tabs [role="tab"][aria-selected="true"] { background: var(--sun); color: #120c2b; }
-.you-panel, .hall-panel, .hall-out, .hall-in { display: grid; gap: 10px; }
-.you-panel[hidden], .hall-panel[hidden], .hall-out[hidden], .hall-in[hidden] { display: none; }
+.you-panel, .hall-panel, .hall-out, .hall-boards { display: grid; gap: 10px; }
+.you-panel[hidden], .hall-panel[hidden], .hall-out[hidden], .hall-me[hidden], .hall-bye[hidden] { display: none; }
 .hall-pitch, .hall-me, .hall-counts, .hall-err, .hall-msg, .hall-you { margin: 0; }
 .hall-pitch { font-weight: 700; }
 .hall-counts { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }

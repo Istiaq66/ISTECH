@@ -164,6 +164,10 @@ async function finishJoined(result, ticket, g) {
   if (r?.ok) {
     if (r.daily) commit({ ...save, daily: { date: key, done: true } });
     showPay(r.tickets, r.daily);
+    if (r.capped) {
+      $('.g-tix').textContent = tpl(s('arcade.hall_capped'), { n: fmt(r.tickets) });
+      $('.g-tix').hidden = false;
+    }
     hall.sync();
     return;
   }

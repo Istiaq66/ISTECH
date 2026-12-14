@@ -342,5 +342,6 @@
   "arcade.hall_err_error": "Something went wrong. Try again.",
   "arcade.hall_empty": "Nobody here yet. Be the first!",
   "arcade.hall_joined_as": "You're in as {name}.",
-  "arcade.hall_led": "#{n} · {tab}"
+  "arcade.hall_led": "#{n} · {tab}",
+  "arcade.hall_capped": "+{n} tickets · today's ticket limit reached; your score still counts"
 }

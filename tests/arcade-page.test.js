@@ -102,6 +102,10 @@ test('joined players play on the server wallet; others exactly as before', () =>
   assert.match(room, /kind: 'bonus'/);
 });
 
+test('a joined round past the daily ticket limit says so instead of showing nothing', () => {
+  assert.match(read('arcade/arcade.js'), /r\.capped[\s\S]{0,200}arcade\.hall_capped/);
+});
+
 test('the Arcade CSP lets Turnstile load, only from Cloudflare', () => {
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   assert.match(csp, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/);
@@ -117,6 +121,24 @@ test('the scoreboard has a You / Hall of Fame tab pair, the Hall panel hidden un
   assert.match(board, /<input[^>]*id="hall-nick"[^>]*maxlength="16"/);
   assert.match(html, /class="led-r"/);
   assert.match(read('arcade/arcade.js'), /TURNSTILE_SITEKEY/);
+});
+
+test('Turnstile loads only when Join is tapped, not when the Hall tab opens', () => {
+  const hallJs = read('arcade/hall.js');
+  assert.equal((hallJs.match(/ensureWidget\(/g) || []).length, 2); // defined once, called only by token()
+  assert.match(hallJs, /async function token\(\) \{\s*try \{\s*const ts = await ensureWidget\(\)/);
+});
+
+test('visitors who have not joined see the boards too; only the board request differs', () => {
+  const board = html.slice(html.indexOf('<div class="hall-panel"'), html.indexOf('</dialog>', html.indexOf('<div class="hall-panel"')));
+  assert.doesNotMatch(board, /class="hall-in"/);
+  assert.match(board, /<div class="hall-boards">/); // never hidden
+  for (const c of ['hall-chips', 'hall-list', 'hall-last']) assert.ok(board.indexOf(c) > board.indexOf('hall-boards'), c);
+  assert.match(board, /class="hall-me" hidden/);
+  assert.match(board, /class="hall-bye" hidden/);
+  assert.match(read('arcade/hall.js'), /call\.board\(tab, hall\.joined\(\)\)/);
+  assert.match(privacy, /only downloads the public boards/);
+  assert.match(privacy, /শুধু সবার বোর্ড/);
 });
 
 test('the privacy page explains the Hall of Fame, Turnstile and the 24-hour IP code, in both languages', () => {
