@@ -14,10 +14,14 @@ test('the House door opens the Arcade; only the Coffee Room is still to come', (
   assert.match(house, /<button class="room room-coffee" type="button" data-room="coffee">/);
 });
 
-test('the Arcade page has its CSP, three cabinets, a game dialog and a window', () => {
+const GAMES = ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite'];
+
+test('the Arcade page has its CSP, seven cabinets, a game dialog and a window', () => {
   assert.match(html, /http-equiv="Content-Security-Policy"/);
   const games = [...html.matchAll(/<button class="cabinet"[^>]*data-game="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(games, ['bug', 'memory', 'hex']);
+  assert.deepEqual(games, GAMES);
+  const cards = [...html.matchAll(/<li class="game-card" data-game="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(cards, GAMES);
   assert.match(html, /<dialog class="game"/);
   assert.match(html, /id="wx-window"/);
   assert.match(html, /href="https:\/\/hex-stack-sort\.web\.app\/"/);
@@ -33,4 +37,41 @@ test('the privacy note says Arcade scores stay in the browser, in both languages
   assert.doesNotMatch(privacy, /খেলাঘর চালু হলে/);
   assert.match(privacy, /best Arcade scores/);
   assert.match(privacy, /খেলাঘরে আপনার সেরা স্কোর/);
+});
+
+const OBJECTS = ['prizes', 'claw', 'board', 'sign', 'poster-a', 'poster-b', 'jukebox', 'tokens', 'light', 'cat'];
+
+test('every room object is a real, labelled button', () => {
+  const objs = [...html.matchAll(/<button class="obj[^"]*" type="button" data-obj="([\w-]+)" data-i18n-label="arcade\.obj_[\w]+"/g)].map((m) => m[1]);
+  assert.deepEqual(objs.sort(), [...OBJECTS].sort());
+});
+
+test('the panorama pans with two labelled arrow buttons', () => {
+  assert.match(html, /<button class="pan-btn pan-left" type="button" data-i18n-label="arcade\.pan_left"/);
+  assert.match(html, /<button class="pan-btn pan-right" type="button" data-i18n-label="arcade\.pan_right"/);
+  assert.match(html, /viewBox="0 0 1400 560"/);
+});
+
+test('the top bar shows tickets, and sound starts off', () => {
+  assert.match(html, /class="tix"[^>]*role="status"/);
+  assert.match(html, /<button class="snd" type="button" data-i18n-label="arcade\.sound" aria-pressed="false"/);
+});
+
+test('the prize counter and the scoreboard open their own dialogs', () => {
+  assert.match(html, /<dialog class="sheet prizes"/);
+  assert.match(html, /<dialog class="sheet board"/);
+});
+
+test('the page keeps its save through the economy module', () => {
+  const js = read('arcade/arcade.js');
+  assert.match(js, /from '\.\/core\/economy\.js'/);
+  assert.match(js, /record\(/);
+  assert.doesNotMatch(js, /readBest/);
+});
+
+test('the privacy note lists tickets, prizes, the daily challenge and the sound choice', () => {
+  assert.match(privacy, /tickets, prizes, the daily challenge/);
+  assert.match(privacy, /sound/);
+  assert.match(privacy, /টিকিট, পুরস্কার, দিনের চ্যালেঞ্জ/);
+  assert.match(privacy, /শব্দ/);
 });

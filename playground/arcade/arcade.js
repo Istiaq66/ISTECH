@@ -1,11 +1,13 @@
-// Arcade page: the living world, the cabinets, the game dialog and best scores.
+// Arcade page: the living world, the cabinets, the game dialog and the save (bests, tickets,
+// prizes, the daily challenge). The room's objects live in room.js.
 import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
-import { readBest, better } from '../assets/arcade-core.js';
+import { readSave, record, dateKey, DAILY_BONUS } from './core/economy.js';
 import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 import { sfx } from './sound.js';
+import { initRoom } from './room.js';
 
-const BEST = 'pg-arcade';
+const SAVE = 'pg-arcade';
 const MODULES = {
   bug: './games/bug-squash.js', memory: './games/memory.js', hex: './games/hex-mini.js',
   firewall: './games/firewall.js', rickshaw: './games/rickshaw.js', carrom: './games/carrom.js', kite: './games/kite.js',
@@ -14,8 +16,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 let lang = 'en';
 let t = {};
-let best = (() => { try { return readBest(localStorage.getItem(BEST)); } catch { return readBest(null); } })();
-const saveBest = () => { try { localStorage.setItem(BEST, JSON.stringify(best)); } catch { /* ignore */ } };
+let save = (() => { try { return readSave(localStorage.getItem(SAVE)); } catch { return readSave(null); } })();
+let room = null;
+// every change to the save goes through here: stored first, then drawn
+function commit(next, draw = true) {
+  save = next;
+  try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch { /* private mode: this visit only */ }
+  if (draw) { renderList(); room?.render(); }
+}
 
 const $ = (s, root = document) => root.querySelector(s);
 const dialog = $('dialog.game');
@@ -33,12 +41,13 @@ function fmtTime(ms) {
 const tpl = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 function bestText(game) {
+  const v = save.best[game];
   if (game === 'memory') {
-    return best.memory ? tpl(s('arcade.memory_result'), { moves: fmt(best.memory.moves), time: fmtTime(best.memory.ms) }) : s('arcade.no_best');
+    return v ? tpl(s('arcade.memory_result'), { moves: fmt(v.moves), time: fmtTime(v.ms) }) : s('arcade.no_best');
   }
-  const v = best[game];
   if (!v) return s('arcade.no_best');
-  return game === 'bug' ? tpl(s('arcade.bug_result'), { n: fmt(v) }) : tpl(s('arcade.hex_result'), { n: fmt(v) });
+  const key = { bug: 'arcade.bug_result', hex: 'arcade.hex_result', kite: 'arcade.best_cuts' }[game] ?? 'arcade.best_points';
+  return tpl(s(key), { n: fmt(v) });
 }
 
 function renderList() {
@@ -68,6 +77,7 @@ function hud(items) {
 // ---------- game dialog ----------
 let game = null; // which game is open
 let run = null; // the running round: { stop, pause?, resume? }
+let round = 0; // each round may pay out once; a stale end() is ignored
 let opener = null;
 
 function showHeader() {
@@ -84,22 +94,29 @@ async function startRound() {
   stage.hidden = false;
   $('.g-how').hidden = false;
   stage.replaceChildren();
+  const id = ++round;
   const mod = await import(MODULES[game]);
-  if (!dialog.open) return;
+  if (!dialog.open || id !== round) return;
+  const playing = game;
   run = mod.start(stage, {
     s, fmt, fmtTime, tpl, hud, sfx, rand: Math.random, sky: () => getWorld()?.sky ?? null,
     reduced: reduced.matches,
-    best: () => best[game],
-    end: finish,
+    best: () => save.best[playing],
+    end: (result) => { if (id === round && game === playing) { round += 1; finish(result); } },
   });
 }
 
 function finish(result) {
   run = null;
-  const isNew = better(game, best[game], result.value);
-  if (isNew) { best[game] = result.value; saveBest(); renderList(); }
+  const r = record(save, game, result.value, dateKey(new Date()));
+  commit(r.save);
+  if (r.tickets > 0) sfx('ticket');
   $('.g-result').textContent = result.text;
-  $('.g-newbest').hidden = !isNew;
+  $('.g-newbest').hidden = !r.isBest;
+  $('.g-tix').textContent = tpl(s('arcade.earned'), { n: fmt(r.tickets) });
+  $('.g-tix').hidden = r.tickets === 0;
+  $('.g-daily').textContent = tpl(s('arcade.daily_bonus'), { n: fmt(DAILY_BONUS) });
+  $('.g-daily').hidden = !r.daily;
   $('.g-full').hidden = game !== 'hex';
   $('.g-how').hidden = true;
   stage.hidden = !result.keepStage;
@@ -119,6 +136,7 @@ function openGame(name, from) {
 dialog.addEventListener('close', () => {
   run?.stop();
   run = null;
+  round += 1;
   stage.replaceChildren();
   hudEl.replaceChildren();
   hudCache = '';
@@ -141,7 +159,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- the world ----------
-const windowSky = mountWeather(document.getElementById('wx-window'), { box: { x: 634, y: 44, w: 132, h: 142 }, room: 'reading' });
+const windowSky = mountWeather(document.getElementById('wx-window'), { box: { x: 1088, y: 48, w: 124, h: 134 }, room: 'reading' });
 
 document.addEventListener('world:change', async (e) => {
   windowSky.set(e.detail.sky, e.detail.phase);
@@ -154,6 +172,7 @@ document.addEventListener('world:change', async (e) => {
     lang = e.detail.lang;
     try { t = await getStrings(lang); } catch { /* keep what we have */ }
     renderList();
+    room?.render();
     showHeader();
     hudCache = '';
     run?.relabel?.();
@@ -165,6 +184,7 @@ await initWorld();
 lang = getWorld().lang;
 try { t = await getStrings(lang); } catch { /* HTML defaults stay */ }
 renderList();
+room = initRoom({ getSave: () => save, commit, s, fmt, tpl, bestText, reduced: () => reduced.matches });
 // a link like /playground/arcade/#kite opens that game
 const linked = location.hash.slice(1);
 if (MODULES[linked]) openGame(linked, null);
