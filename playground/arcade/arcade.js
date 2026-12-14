@@ -3,9 +3,13 @@ import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
 import { readBest, better } from '../assets/arcade-core.js';
 import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
+import { sfx } from './sound.js';
 
 const BEST = 'pg-arcade';
-const MODULES = { bug: './games/bug-squash.js', memory: './games/memory.js', hex: './games/hex-mini.js' };
+const MODULES = {
+  bug: './games/bug-squash.js', memory: './games/memory.js', hex: './games/hex-mini.js',
+  firewall: './games/firewall.js', rickshaw: './games/rickshaw.js', carrom: './games/carrom.js', kite: './games/kite.js',
+};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 let lang = 'en';
@@ -83,7 +87,7 @@ async function startRound() {
   const mod = await import(MODULES[game]);
   if (!dialog.open) return;
   run = mod.start(stage, {
-    s, fmt, fmtTime, tpl, hud, rand: Math.random,
+    s, fmt, fmtTime, tpl, hud, sfx, rand: Math.random, sky: () => getWorld()?.sky ?? null,
     reduced: reduced.matches,
     best: () => best[game],
     end: finish,
@@ -161,3 +165,6 @@ await initWorld();
 lang = getWorld().lang;
 try { t = await getStrings(lang); } catch { /* HTML defaults stay */ }
 renderList();
+// a link like /playground/arcade/#kite opens that game
+const linked = location.hash.slice(1);
+if (MODULES[linked]) openGame(linked, null);

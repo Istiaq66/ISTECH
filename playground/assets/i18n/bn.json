@@ -198,5 +198,15 @@
   "arcade.c_mint": "পুদিনা",
   "arcade.c_sky": "আকাশি",
   "arcade.c_sun": "হলুদ",
-  "arcade.c_plum": "বেগুনি"
+  "arcade.c_plum": "বেগুনি",
+  "arcade.firewall": "ফায়ারওয়াল",
+  "arcade.firewall_desc": "দেয়াল ধরে রাখুন: প্যাকেট বল ফিরিয়ে ম্যালওয়্যারের ব্লক ভাঙুন।",
+  "arcade.firewall_how": "আঙুল টেনে ফায়ারওয়াল সরান (বা তীর-চাবি)। ছুঁয়ে বল ছাড়ুন। পাওয়ার-আপ ধরুন; বল যেন না পড়ে।",
+  "arcade.firewall_result": "{n} পয়েন্ট · লেভেল {level} পর্যন্ত",
+  "arcade.level": "লেভেল",
+  "arcade.lives": "জীবন",
+  "arcade.tap_launch": "ছুঁয়ে বল ছাড়ুন",
+  "arcade.fw_multi": "অনেক বল!",
+  "arcade.fw_wide": "চওড়া দেয়াল!",
+  "arcade.fw_slow": "ধীরগতি!"
 }

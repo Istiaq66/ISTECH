@@ -259,3 +259,11 @@ dialog.game[data-game="hex"] { --neon: var(--sun); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Canvas games ---------- */
+.cv-field { display: block; height: auto; border-radius: 12px; touch-action: none; outline: none; }
+.cv-field:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+dialog.game[data-game="firewall"] { --neon: var(--cyan); }
+dialog.game[data-game="rickshaw"] { --neon: #ff9a5a; }
+dialog.game[data-game="carrom"] { --neon: #e8b46a; }
+dialog.game[data-game="kite"] { --neon: #ff6b9a; }

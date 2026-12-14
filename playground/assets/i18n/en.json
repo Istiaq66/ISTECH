@@ -198,5 +198,15 @@
   "arcade.c_mint": "mint",
   "arcade.c_sky": "sky blue",
   "arcade.c_sun": "yellow",
-  "arcade.c_plum": "plum"
+  "arcade.c_plum": "plum",
+  "arcade.firewall": "Firewall",
+  "arcade.firewall_desc": "Hold the line: bounce the packet and smash the malware blocks.",
+  "arcade.firewall_how": "Slide to move the firewall (or use the arrow keys). Tap to launch. Catch power-ups; don't drop the ball.",
+  "arcade.firewall_result": "{n} points · reached level {level}",
+  "arcade.level": "Level",
+  "arcade.lives": "Lives",
+  "arcade.tap_launch": "Tap to launch",
+  "arcade.fw_multi": "Multi-ball!",
+  "arcade.fw_wide": "Wide wall!",
+  "arcade.fw_slow": "Slow-mo!"
 }
