@@ -1,6 +1,8 @@
 // Pure helpers for the Playground Worker (no Cloudflare globals, so they
 // run under `node --test`).
 
+import { GAMES } from '../../playground/arcade/core/economy.js';
+
 const SITE = /^https:\/\/([a-z0-9-]+--)?istech\.netlify\.app$/;
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
@@ -133,4 +135,25 @@ export function cacheSeconds(expires, now = Date.now()) {
   const t = Date.parse(expires ?? '');
   if (!Number.isFinite(t)) return 1800;
   return Math.max(1800, Math.round((t - now) / 1000));
+}
+
+// ---------- Hall of Fame ----------
+export const TABS = ['collectors', 'tickets', ...GAMES];
+
+// "Authorization: Bearer <id>.<secret>" → { id, secret }, or null.
+export function parseAuth(header) {
+  if (typeof header !== 'string' || header.length > 200) return null;
+  const m = /^Bearer ([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(header);
+  return m ? { id: m[1], secret: m[2] } : null;
+}
+
+export function hallCors(origin) {
+  const h = { Vary: 'Origin' };
+  if (isAllowedOrigin(origin)) {
+    h['Access-Control-Allow-Origin'] = origin;
+    h['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS';
+    h['Access-Control-Allow-Headers'] = 'Content-Type, Authorization';
+    h['Access-Control-Max-Age'] = '86400';
+  }
+  return h;
 }
