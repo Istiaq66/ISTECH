@@ -230,5 +230,17 @@
   "arcade.foul": "Foul: the striker went in",
   "arcade.your_turn": "Your turn",
   "arcade.thinking": "Computer's turn…",
-  "arcade.again_turn": "Pocketed! Shoot again"
+  "arcade.again_turn": "Pocketed! Shoot again",
+  "arcade.kite": "Kite Fight",
+  "arcade.kite_desc": "Fly a kite from a Dhaka rooftop in today's real wind, and cut the rivals' strings.",
+  "arcade.kite_how": "Drag to fly your kite. When your string crosses a rival's you're tangled: saw your kite fast from side to side. Saw harder than them and their string snaps; hold still and yours does. You have three kites. The wind is today's real weather.",
+  "arcade.kite_result": "{n} kites cut · wave {w}",
+  "arcade.kite_controls": "Drag to fly · in a tangle, saw fast",
+  "arcade.cuts": "Cuts",
+  "arcade.kites": "Kites",
+  "arcade.saw": "Saw! ← →",
+  "arcade.kite_cut": "Cut!",
+  "arcade.kite_lost": "Your string snapped",
+  "arcade.wave": "Wave {n}",
+  "arcade.wind": "wind {n} m/s"
 }
