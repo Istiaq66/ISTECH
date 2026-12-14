@@ -125,7 +125,7 @@ button { font: inherit; }
 [data-phase="night"]:is([data-weather="rain"], [data-weather="thunder"], [data-weather="fog"], [data-weather="snow"]) :is(.stars, .moon) { opacity: 0.3; }
 :is([data-weather="rain"], [data-weather="thunder"], [data-weather="cloudy"], [data-weather="fog"]) .sun { opacity: 0.2; }
 .cone { opacity: var(--spot); transition: opacity 2s ease; }
-.shade { fill: #0a0620; mix-blend-mode: multiply; opacity: calc(var(--shade) * 1.4); transition: opacity 2s ease; }
+.shade { fill: #0a0620; mix-blend-mode: multiply; opacity: calc(var(--shade) * 0.5); transition: opacity 2s ease; }
 .pan { --sign-a: #4ff0ff; --sign-b: #ff4fd8; --sign-c: #ffd24d; --sign-d: #7cf7c4; }
 .pan[data-sign="1"] { --sign-a: #ff4fd8; --sign-b: #4ff0ff; --sign-c: #7cf7c4; --sign-d: #ffd24d; }
 .pan[data-sign="2"] { --sign-a: #ffd24d; --sign-b: #ff7a3d; --sign-c: #ff4fd8; --sign-d: #4ff0ff; }
@@ -161,11 +161,36 @@ button { font: inherit; }
 .pan.dark .lights-off { opacity: 0.78; }
 .pan.dark .cone { opacity: 0; }
 .pan.dark :is(.sign, .rail) { animation: none; }
-.cat .awake { display: none; }
-.pan.cat-awake .awake { display: inline; }
-.pan.cat-awake :is(.asleep, .zzz) { display: none; }
-.cat .head { transform-box: fill-box; transform-origin: 70% 80%; transition: transform 0.3s ease; }
-.pan.cat-awake .head { transform: translateY(-6px) rotate(-8deg); }
+/* the cat: one pose shows at a time; cat.js moves .kitty and sets data-pose */
+.cat-layer { filter: brightness(calc(1 - var(--shade) * 0.5)); transition: filter 0.4s ease; }
+.pan.dark .cat-layer { filter: brightness(0.3); }
+.kitty .pose { display: none; }
+.kitty[data-pose="curl"] .curl, .kitty[data-pose="stand"] .stand, .kitty[data-pose="stretch"] .stretch,
+.kitty:is([data-pose="sit"], [data-pose="groom"], [data-pose="look"], [data-pose="meow"], [data-pose="blink"]) .sit { display: inline; }
+.curl .awake { display: none; }
+.pan.cat-awake .curl .awake { display: inline; }
+.pan.cat-awake .curl :is(.asleep, .zzz) { display: none; }
+.curl .head { transform-box: fill-box; transform-origin: 70% 80%; transition: transform 0.3s ease; }
+.pan.cat-awake .curl .head { transform: translateY(-6px) rotate(-8deg); }
+.kitty .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.kitty.walking .leg.a { animation: pace 0.44s ease-in-out infinite; }
+.kitty.walking .leg.b { animation: pace 0.44s ease-in-out infinite reverse; }
+@keyframes pace { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+.kitty.leaping .leg.front { transform: rotate(38deg); }
+.kitty.leaping .leg.back { transform: rotate(-38deg); }
+.sit .head { transform-box: fill-box; transform-origin: 50% 80%; transition: transform 0.25s ease; }
+.sit .paw { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.25s ease; }
+.sit :is(.eyes-shut, .mouth) { display: none; }
+.kitty[data-pose="meow"] .sit .mouth { display: inline; }
+.kitty[data-pose="meow"] .sit .head { transform: rotate(-12deg); }
+.kitty[data-pose="look"] .sit .head { transform: rotate(-14deg) translateX(-2px); }
+.kitty[data-pose="groom"] .sit .head { transform: rotate(16deg); }
+.kitty[data-pose="groom"] .sit .paw { animation: lick 0.5s ease-in-out infinite alternate; }
+@keyframes lick { from { transform: rotate(150deg); } to { transform: rotate(166deg); } }
+.kitty[data-pose="blink"] .sit .eyes-open { animation: blink-open 2.4s ease-in-out both; }
+.kitty[data-pose="blink"] .sit .eyes-shut { display: inline; animation: blink-shut 2.4s ease-in-out both; }
+@keyframes blink-open { 25%, 70% { opacity: 0; } }
+@keyframes blink-shut { 0%, 20%, 75%, 100% { opacity: 0; } 25%, 70% { opacity: 1; } }
 .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tail 4s ease-in-out infinite; }
 @keyframes tail { 50% { transform: rotate(9deg); } }
 .zzz { animation: hum 3s ease-in-out infinite; }
@@ -181,6 +206,7 @@ button { font: inherit; }
 }
 .obj:hover { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 2px rgba(79, 240, 255, 0.35); }
 .obj:active { background: rgba(255, 255, 255, 0.1); }
+.obj[data-obj="cat"]:is(:hover, :active) { background: none; box-shadow: none; } /* it moves with the cat */
 .board-btn .led {
   position: absolute; inset: 9% 6%; display: grid; align-content: center; gap: 0.3cqw; text-align: center;
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: #ffb347; line-height: 1.12;

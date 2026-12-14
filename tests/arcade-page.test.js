@@ -154,3 +154,20 @@ test('the privacy page explains the Hall of Fame, Turnstile and the 24-hour IP c
   assert.match(privacy, /২৪ ঘণ্টা/);
   assert.match(privacy, /unless you join the Hall of Fame/);
 });
+
+test('with the lights on, night dims the room only a little; lights off is the dark mode', () => {
+  const night = Number(css.match(/\[data-phase="night"\][^}]*--shade: ([\d.]+)/)[1]);
+  const factor = Number(css.match(/\.shade \{[^}]*opacity: calc\(var\(--shade\) \* ([\d.]+)\)/)[1]);
+  assert.ok(night * factor <= 0.3, `night shade ${night * factor}`);
+  assert.ok(Number(css.match(/\.pan\.dark \.lights-off \{ opacity: ([\d.]+)/)[1]) >= 0.78);
+});
+
+test('the cat lives on its own layer above the cabinets, with every pose; the cushion stays in the room', () => {
+  const layer = html.indexOf('class="scene-svg cat-layer"');
+  assert.ok(layer > html.lastIndexOf('class="cabinet"'), 'drawn after the cabinets');
+  assert.ok(layer < html.indexOf('data-obj="prizes"'), 'below the tap targets');
+  for (const p of ['curl', 'stand', 'stretch', 'sit']) assert.match(html, new RegExp(`class="pose ${p}"`), p);
+  assert.match(html, /class="cushion"/);
+  assert.match(read('arcade/room.js'), /initCat\(/);
+  assert.match(css, /\.pan\.dark \.cat-layer/);
+});

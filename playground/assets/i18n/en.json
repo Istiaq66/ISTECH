@@ -343,5 +343,12 @@
   "arcade.hall_empty": "Nobody here yet. Be the first!",
   "arcade.hall_joined_as": "You're in as {name}.",
   "arcade.hall_led": "#{n} · {tab}",
-  "arcade.hall_capped": "+{n} tickets · today's ticket limit reached; your score still counts"
+  "arcade.hall_capped": "+{n} tickets · today's ticket limit reached; your score still counts",
+  "arcade.cat_meow": "Mrrp?",
+  "arcade.cat_stretch": "A long, slow stretch… and a yawn.",
+  "arcade.cat_walk": "Off for a stroll along the cabinets.",
+  "arcade.cat_groom": "Busy washing a paw.",
+  "arcade.cat_blink": "A slow blink. In cat, that means you're a friend.",
+  "arcade.cat_home": "Back to the cushion for a nap.",
+  "arcade.obj_cat_out": "The arcade cat, out on the cabinets"
 }

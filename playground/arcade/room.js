@@ -5,6 +5,7 @@
 import { PRIZES, PLUSHIES, BONUS, GAMES, buy, playClaw, claimBonus, applyWallet, dailyFor, dateKey } from './core/economy.js';
 import { sfx, soundOn, setSound, musicOn, setMusic } from './sound.js';
 import { initHall } from './hall.js';
+import { initCat } from './cat.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -178,7 +179,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, fmtTime, bestText, redu
 
   // ---------- the objects ----------
   let clawBusy = false;
-  let catT = 0;
+  const cat = initCat({ pan, btn: $('[data-obj="cat"]'), s, toast, sfx, reduced });
   const actions = {
     prizes(btn) {
       returnTo = btn;
@@ -240,13 +241,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, fmtTime, bestText, redu
       sfx('coin');
       toast(tpl(s('arcade.bonus_got'), { n: fmt(BONUS) }));
     },
-    cat() {
-      pan.classList.add('cat-awake');
-      sfx('purr');
-      toast(s('arcade.purr'));
-      clearTimeout(catT);
-      catT = setTimeout(() => pan.classList.remove('cat-awake'), 2600);
-    },
+    cat() { cat.tap(); },
     sign() {
       pan.dataset.sign = String((Number(pan.dataset.sign) + 1) % SIGNS);
       sfx('sign');
