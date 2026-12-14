@@ -18,16 +18,18 @@ export function nickKey(name) {
 // part of one (so "Scunthorpe", "Classic" and "Shital" stay fine). Keys are folded, so the
 // lists are written folded too (no double letters).
 const STEMS = [
-  'fuck', 'fuk', 'fck', 'bitch', 'biatch', 'motherf', 'nigr', 'niga', 'fagot', 'whore', 'pusy',
+  'fuck', 'fuk', 'fck', 'bitch', 'biatch', 'motherf', 'nigr', 'fagot', 'whore', 'pusy',
   'chudi', 'choda', 'chodna', 'madarchod', 'bokachod', 'khanki', 'harami', 'kuta', 'shuorer', 'gandu',
   'চোদ', 'চুদ', 'খানকি', 'মাগী', 'হারামি', 'হারামজাদা', 'শুয়োরের', 'বোকাচোদা',
 ];
 const WORDS = [
   'shit', 'cunt', 'dick', 'cock', 'cok', 'ass', 'asshole', 'bastard', 'slut', 'rape', 'sex', 'porn', 'penis', 'tits',
-  'chod', 'magi', 'bal', 'baal', 'boka', 'gu', 'luchi', 'kutar', 'sala', 'shala', 'haram',
+  'niga', 'nigaz', 'nigas', // whole words only: "Nigar" is a common name
+  'chod', 'magi', 'boka', 'gu', 'luchi', 'kutar', 'sala', 'shala', 'haram',
   'মাগি', 'বাল', 'শালা', 'কুত্তা', 'গু',
 ].map(nickKey);
-const RESERVED_ANY = ['istech', 'admin', 'moderator', 'official'].map(nickKey);
+// Reserved at the start or end of a name ("Admin99", "Rafi Admin"), not inside ("Badminton").
+const RESERVED_EDGE = ['istech', 'admin', 'moderator', 'official'].map(nickKey);
 const RESERVED_EXACT = ['mod', 'support', 'staff', 'owner', 'system'].map(nickKey);
 
 const ALLOWED = /^[A-Za-z0-9ঀ-৿ _.\-]+$/;
@@ -48,7 +50,7 @@ export function checkNickname(input) {
   if ((name.match(/\p{Nd}/gu) || []).length >= 7) return { ok: false, reason: 'phone' };
   const key = nickKey(name);
   if (key.length < 2) return { ok: false, reason: 'length' };
-  if (RESERVED_EXACT.includes(key) || RESERVED_ANY.some((r) => key.includes(r))) return { ok: false, reason: 'reserved' };
+  if (RESERVED_EXACT.includes(key) || RESERVED_EDGE.some((r) => key.startsWith(r) || key.endsWith(r))) return { ok: false, reason: 'reserved' };
   if (rude(name)) return { ok: false, reason: 'rude' };
   return { ok: true, name };
 }

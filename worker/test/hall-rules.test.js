@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   weekKey, validDate, LIMITS, ceiling, newPlayer, rollWeek, applyRound, applyBonus, applyBuy, applyClaw,
-  rateOk, collectValue, wallet,
+  rateOk, collectValue, wallet, ROUND_TICKETS_PER_DAY,
 } from '../src/hall-rules.js';
 import { ticketsFor, dailyFor, DAILY_BONUS, BONUS, GAMES } from '../../playground/arcade/core/economy.js';
 
@@ -67,6 +67,42 @@ test('too fast, too high, unknown game or bad date is not counted', () => {
   const ok = applyRound(p, { game: 'memory', value: { moves: 12, ms: 40_000 }, date: '2026-12-14' }, issued(), at);
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.p.weekBest.memory, { moves: 12, ms: 40_000 });
+});
+
+test('memory: a time too short for the taps is refused; the stored value is just moves and ms', () => {
+  const p = fresh();
+  const at = T0 + 61_000;
+  const round = (value) => applyRound(p, { game: 'memory', value, date: '2026-12-14' }, issued(), at);
+  assert.equal(round({ moves: 8, ms: 0 }).reason, 'value');
+  assert.equal(round({ moves: 8, ms: 1000 }).reason, 'value'); // 16 taps in a second
+  assert.equal(round({ moves: 8, ms: 2500.4 }).ok, true);
+  assert.equal(round({ moves: 1e9, ms: 50_000 }).reason, 'value');
+  const ok = round({ moves: 10, ms: 30_000.6, junk: 'x'.repeat(500) });
+  assert.deepEqual(ok.value, { moves: 10, ms: 30_001 });
+  assert.deepEqual(ok.p.weekBest.memory, { moves: 10, ms: 30_001 });
+  assert.equal(applyRound(p, { game: 'bug', value: 30, date: '2026-12-14' }, issued(), at).value, 30);
+});
+
+test('round tickets stop at the daily limit (Bangladesh day); scores still count; a new day pays again', () => {
+  assert.equal(ROUND_TICKETS_PER_DAY, 300);
+  let p = fresh();
+  let t = T0;
+  const play = (value) => {
+    const r = applyRound(p, { game: 'carrom', value, date: '2026-12-14' }, issued(t), t + 20_000);
+    t += 20_000;
+    p = r.p;
+    return r;
+  };
+  for (let i = 0; i < 29; i += 1) play(10); // 290 tickets
+  const edge = play(14);
+  assert.deepEqual([edge.ok, edge.tickets, edge.capped], [true, 10, true]);
+  const over = play(14);
+  assert.deepEqual([over.ok, over.tickets, over.capped], [true, 0, true]);
+  assert.equal(p.tickets, 300 + (p.daily.includes('2026-12-14') ? DAILY_BONUS : 0)); // the daily challenge sits outside the limit
+  assert.equal(p.weekBest.carrom, 14);
+  t = Date.UTC(2026, 11, 14, 18, 0); // midnight in Bangladesh
+  const next = applyRound(p, { game: 'carrom', value: 10, date: '2026-12-15' }, issued(t), t + 20_000);
+  assert.deepEqual([next.tickets, next.capped], [10, false]);
 });
 
 test('the daily bonus pays once per date key', () => {

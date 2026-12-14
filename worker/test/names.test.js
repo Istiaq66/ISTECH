@@ -37,4 +37,6 @@ test('bad names say why', () => {
 
 test('ordinary words that only look close are fine', () => {
   for (const n of ['Scunthorpe', 'Classic', 'Shital', 'Bashir']) assert.equal(checkNickname(n).ok, true, n);
+  for (const n of ['Nigar', 'Nigar Sultana', 'Badminton', 'Bal Raj', 'Iqbal']) assert.equal(checkNickname(n).ok, true, n);
+  for (const n of ['n1gga', 'Niggas', 'Admin99', 'Rafi Admin', 'istech fan']) assert.equal(checkNickname(n).ok, false, n);
 });

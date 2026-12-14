@@ -9,6 +9,7 @@ import { better } from '../../playground/assets/arcade-core.js';
 export const CARRY_MAX = 100;
 export const PLUSH_VALUE = 25;
 export const EVENTS_PER_HOUR = 120;
+export const ROUND_TICKETS_PER_DAY = 300;
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const BD = 6 * HOUR; // Bangladesh is UTC+6 all year
@@ -74,26 +75,36 @@ export function rollWeek(p, ms) {
 // Remember only the last few date keys: the ±14 h window never needs more.
 const keep = (list, key) => [...list.filter((k) => k !== key), key].slice(-4);
 
+// Memory: 8 pairs, so at least 8 moves (two taps each), and no faster than MIN_TAP_MS
+// between taps: the clock starts on the first tap, so 2 × moves − 1 gaps.
+export const MIN_TAP_MS = 150;
 function valueOk(game, value, elapsed) {
   if (game === 'memory') {
-    return Boolean(value) && Number.isInteger(value.moves) && value.moves >= 8
-      && Number.isFinite(value.ms) && value.ms >= 0 && value.ms <= elapsed + 2000;
+    return Boolean(value) && Number.isInteger(value.moves) && value.moves >= 8 && value.moves <= 999
+      && Number.isFinite(value.ms) && value.ms >= (2 * value.moves - 1) * MIN_TAP_MS && value.ms <= elapsed + 2000;
   }
   return Number.isInteger(value) && value >= 0;
 }
+// What gets stored and shown: never more than the fields the board needs.
+const clean = (game, value) => (game === 'memory' ? { moves: value.moves, ms: Math.round(value.ms) } : value);
 
-export function applyRound(p, { game, value, date }, round, ms) {
+export function applyRound(p, { game, value: sent, date }, round, ms) {
   const no = (reason) => ({ p, ok: false, reason, tickets: 0, daily: false, isBest: false });
   if (!GAMES.includes(game)) return no('game');
   if (!round || round.used) return no('used');
   if (!validDate(date, ms)) return no('date');
   const elapsed = ms - round.issuedAt;
   if (elapsed < LIMITS[game].minMs) return no('fast');
-  if (!valueOk(game, value, elapsed)) return no('value');
+  if (!valueOk(game, sent, elapsed)) return no('value');
+  const value = clean(game, sent);
   if (game !== 'memory' && value > ceiling(game, elapsed)) return no('high');
 
   const q = rollWeek(p, ms);
-  const tickets = ticketsFor(game, value);
+  // Round tickets stop at ROUND_TICKETS_PER_DAY per Bangladesh day; the score still counts.
+  const day = ymd(ms + BD);
+  const before = q.today?.day === day ? q.today.n : 0;
+  const due = ticketsFor(game, value);
+  const tickets = Math.min(due, Math.max(0, ROUND_TICKETS_PER_DAY - before));
   const paid = !q.daily.includes(date) && dailyMet(dailyFor(date), game, value);
   const isBest = better(game, q.weekBest[game], value);
   const earned = tickets + (paid ? DAILY_BONUS : 0);
@@ -104,8 +115,9 @@ export function applyRound(p, { game, value, date }, round, ms) {
       weekTickets: q.weekTickets + earned,
       weekBest: isBest ? { ...q.weekBest, [game]: value } : q.weekBest,
       daily: paid ? keep(q.daily, date) : q.daily,
+      today: { day, n: before + tickets },
     },
-    ok: true, tickets, daily: paid, isBest,
+    ok: true, tickets, capped: tickets < due, daily: paid, isBest, value,
   };
 }
 
