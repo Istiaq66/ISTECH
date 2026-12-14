@@ -101,3 +101,29 @@ test('joined players play on the server wallet; others exactly as before', () =>
   assert.match(room, /kind: 'buy'/);
   assert.match(room, /kind: 'bonus'/);
 });
+
+test('the Arcade CSP lets Turnstile load, only from Cloudflare', () => {
+  const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.match(csp, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com/);
+});
+
+test('the scoreboard has a You / Hall of Fame tab pair, the Hall panel hidden until switched on', () => {
+  const board = html.slice(html.indexOf('<dialog class="sheet board"'), html.indexOf('</dialog>', html.indexOf('<dialog class="sheet board"')));
+  assert.match(board, /role="tablist"/);
+  assert.equal((board.match(/role="tab"/g) || []).length, 2);
+  assert.match(board, /class="hall-panel"[^>]*hidden/);
+  assert.match(board, /<label[^>]*for="hall-nick"/);
+  assert.match(board, /<input[^>]*id="hall-nick"[^>]*maxlength="16"/);
+  assert.match(html, /class="led-r"/);
+  assert.match(read('arcade/arcade.js'), /TURNSTILE_SITEKEY/);
+});
+
+test('the privacy page explains the Hall of Fame, Turnstile and the 24-hour IP code, in both languages', () => {
+  assert.match(privacy, /Hall of Fame/);
+  assert.match(privacy, /Turnstile/);
+  assert.match(privacy, /24 hours/);
+  assert.match(privacy, /হল অব ফেম/);
+  assert.match(privacy, /২৪ ঘণ্টা/);
+  assert.match(privacy, /unless you join the Hall of Fame/);
+});

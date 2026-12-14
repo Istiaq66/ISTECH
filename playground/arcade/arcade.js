@@ -7,7 +7,7 @@ import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 import { sfx } from './sound.js';
 import { initRoom } from './room.js';
 import { createHall } from './hall-api.js';
-import { WORKER_ORIGIN } from '../assets/config.js';
+import { WORKER_ORIGIN, TURNSTILE_SITEKEY } from '../assets/config.js';
 
 const SAVE = 'pg-arcade';
 const MODULES = {
@@ -41,9 +41,11 @@ const hall = {
   joined: () => Boolean(save.hall),
   online: () => online,
   // note whether the server answered, and take its wallet if it sent one
+  ranks: null, // the player's place on each board, from /arcade/me
   apply(r) {
     const was = online;
     online = !r?.offline;
+    if (r?.ranks) hall.ranks = r.ranks;
     if (r?.wallet && save.hall) commit(applyWallet(save, r.wallet));
     else if (was !== online) room?.render();
     return r;
@@ -159,7 +161,12 @@ async function finishJoined(result, ticket, g) {
   const r = t?.round
     ? hall.apply(await api.event({ kind: 'round', round: t.round, game: g, value: result.value, date: key }))
     : hall.apply(t);
-  if (r?.ok) { showPay(r.tickets, r.daily); return; }
+  if (r?.ok) {
+    if (r.daily) commit({ ...save, daily: { date: key, done: true } });
+    showPay(r.tickets, r.daily);
+    hall.sync();
+    return;
+  }
   $('.g-tix').textContent = s(r?.offline ? 'arcade.hall_offline_round' : 'arcade.hall_not_counted');
 }
 
@@ -240,7 +247,10 @@ await initWorld();
 lang = getWorld().lang;
 try { t = await getStrings(lang); } catch { /* HTML defaults stay */ }
 renderList();
-room = initRoom({ getSave: () => save, commit, s, fmt, tpl, bestText, reduced: () => reduced.matches, hall });
+addEventListener('online', () => hall.sync());
+room = initRoom({
+  getSave: () => save, commit, s, fmt, tpl, fmtTime, bestText, reduced: () => reduced.matches, hall, sitekey: TURNSTILE_SITEKEY,
+});
 hall.sync();
 // a link like /playground/arcade/#kite opens that game
 const linked = location.hash.slice(1);

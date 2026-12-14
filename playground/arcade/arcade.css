@@ -190,6 +190,8 @@ button { font: inherit; }
 .led-l { font-size: 0.78cqw; letter-spacing: 0.12em; text-transform: uppercase; color: #ff7a3d; }
 .led-g { font-size: 1.15cqw; font-weight: 700; color: var(--mint); text-shadow: 0 0 6px rgba(124, 247, 196, 0.7); }
 .led-c { font-size: 1cqw; }
+.led-r { font-size: 0.85cqw; color: var(--cyan); text-shadow: 0 0 6px rgba(79, 240, 255, 0.6); }
+.led-r:empty { display: none; }
 .poster { perspective: 600px; }
 .poster .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.45s ease; }
 .poster.flipped .flip { transform: rotateY(180deg); }
@@ -437,3 +439,60 @@ dialog.sheet::backdrop { background: rgba(6, 4, 20, 0.78); }
 .best-list div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; background: #1c1540; }
 .best-list dt { font-weight: 700; }
 .best-list dd { margin: 0; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Hall of Fame (inside the scoreboard) ---------- */
+.board-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: #0a0716; border: 1px solid #3a2d77; }
+.board-tabs[hidden] { display: none; }
+.board-tabs [role="tab"] {
+  min-height: 40px; border: 0; border-radius: 999px; background: none; color: var(--muted);
+  font: inherit; font-weight: 800; cursor: pointer;
+}
+.board-tabs [role="tab"][aria-selected="true"] { background: var(--sun); color: #120c2b; }
+.you-panel, .hall-panel, .hall-out, .hall-in { display: grid; gap: 10px; }
+.you-panel[hidden], .hall-panel[hidden], .hall-out[hidden], .hall-in[hidden] { display: none; }
+.hall-pitch, .hall-me, .hall-counts, .hall-err, .hall-msg, .hall-you { margin: 0; }
+.hall-pitch { font-weight: 700; }
+.hall-counts { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+.hall-form { display: grid; gap: 8px; }
+.hall-form label { font-weight: 800; }
+.hall-form input {
+  min-height: 46px; padding: 0 14px; border-radius: 12px; border: 2px solid #3a2d77;
+  background: #0a0716; color: var(--paper); font: inherit; font-size: 1rem;
+}
+.hall-form input:focus-visible { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(79, 240, 255, 0.3); }
+.hall-form input[aria-invalid="true"] { border-color: #ff6b6b; }
+.hall-err { min-height: 1.2em; color: #ff8a8a; font-weight: 700; }
+.hall-err:empty { min-height: 0; }
+.hall-join, .hall-leave, .hall-leave-yes {
+  min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--sun); color: #120c2b; font: inherit; font-weight: 800;
+}
+.hall-join:disabled { background: #2c2266; color: var(--muted); cursor: default; }
+.hall-bye { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.hall-leave { background: none; color: var(--muted); border: 1px solid #3a2d77; }
+.hall-leave-yes { background: #ff6b6b; }
+.hall-me { color: var(--mint); font-weight: 700; }
+.hall-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: #3a2d77 transparent; }
+.hall-chips button {
+  flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #3a2d77;
+  background: #1c1540; color: var(--paper); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.hall-chips button[aria-pressed="true"] { background: var(--cyan); color: #120c2b; border-color: var(--cyan); }
+.hall-msg { color: var(--muted); }
+.hall-msg:empty { display: none; }
+.hall-list, .hall-last { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hall-list[hidden], .hall-last[hidden], .hall-lw[hidden] { display: none; }
+.hall-list li, .hall-last li {
+  display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 10px; background: #1c1540; font-variant-numeric: tabular-nums;
+}
+.hall-list li.mine { background: #2a1f63; box-shadow: inset 0 0 0 2px var(--mint); }
+.h-rank { font-weight: 800; color: var(--sun); }
+.hall-list li:nth-child(1) .h-rank { color: #ffd24d; }
+.hall-list li:nth-child(2) .h-rank { color: #d9d6ea; }
+.hall-list li:nth-child(3) .h-rank { color: #e8a86a; }
+.h-nick { font-weight: 700; overflow-wrap: anywhere; }
+.h-val { color: var(--muted); text-align: right; }
+.hall-you { color: var(--mint); font-weight: 800; }
+.hall-you:empty { display: none; }
+.hall-ts:empty { display: none; }

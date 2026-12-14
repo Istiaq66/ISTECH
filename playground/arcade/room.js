@@ -4,20 +4,24 @@
 // arcade.js to commit changes.
 import { PRIZES, PLUSHIES, BONUS, GAMES, buy, playClaw, claimBonus, applyWallet, dailyFor, dateKey } from './core/economy.js';
 import { sfx, soundOn, setSound, musicOn, setMusic } from './sound.js';
+import { initHall } from './hall.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const SIGNS = 5;
 
-export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall }) {
+export function initRoom({ getSave, commit, s, fmt, tpl, fmtTime, bestText, reduced, hall, sitekey }) {
   const pan = $('.pan');
   const view = $('.pan-view');
   const toastEl = $('.scene .toast');
   const prizeDlg = $('dialog.prizes');
   const boardDlg = $('dialog.board');
+  const hallUi = initHall({ dialog: boardDlg, hall, s, fmt, tpl, fmtTime, getSave, commit, sitekey });
   let shown = null; // tickets on screen, for the little bump
   // a joined player spends on the server; while it can't be reached the shops wait
   const waiting = () => hall.joined() && !hall.online();
+  // locked while offline: ask the server again before saying "back soon"
+  const stillWaiting = async () => { if (waiting()) await hall.sync(); return waiting(); };
 
   // ---------- toast ----------
   let toastT = 0;
@@ -69,6 +73,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall
     $('.led-tix', pan).textContent = `${s('arcade.tickets')} ${fmt(n)}`;
     $('.led-g', pan).textContent = s(`arcade.${ch.game}`);
     $('.led-c', pan).textContent = `${tpl(s(`arcade.ch_${ch.game}`), { n: fmt(ch.target) })}${done ? ' ✓' : ''}`;
+    $('.led-r', pan).textContent = hallUi.ledText();
     pan.classList.toggle('bonus-ready', save.bonus !== today());
 
     const music = musicOn() && soundOn();
@@ -134,7 +139,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall
       btn.disabled = true;
       btn.textContent = '…';
       const r = hall.apply(await hall.call.event({ kind: 'buy', id }));
-      if (r?.ok) { bought(id); return; }
+      if (r?.ok) { bought(id); hall.sync(); return; }
       renderPrizes();
       $('.sheet-status', prizeDlg).textContent = r?.offline ? s('arcade.hall_back_soon') : r?.reason === 'tickets' ? s('arcade.hall_need') : '';
       return;
@@ -175,14 +180,20 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall
   let clawBusy = false;
   let catT = 0;
   const actions = {
-    prizes(btn) { returnTo = btn; $('.sheet-status', prizeDlg).textContent = ''; renderPrizes(); prizeDlg.showModal(); },
+    prizes(btn) {
+      returnTo = btn;
+      $('.sheet-status', prizeDlg).textContent = waiting() ? s('arcade.hall_back_soon') : '';
+      renderPrizes();
+      prizeDlg.showModal();
+      if (waiting()) hall.sync().then(() => { if (!waiting()) $('.sheet-status', prizeDlg).textContent = ''; });
+    },
     board(btn) { returnTo = btn; renderBoard(); boardDlg.showModal(); },
     async claw() {
       if (clawBusy) return;
       let res;
       if (hall.joined()) {
-        if (waiting()) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
         clawBusy = true;
+        if (await stillWaiting()) { clawBusy = false; sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
         // the server rolls the claw for joined players
         const r = await hall.call.event({ kind: 'claw' });
         clawBusy = false;
@@ -201,7 +212,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall
         pan.classList.remove('claw-go');
         clawBusy = false;
         render();
-        if (res.won) { sfx('win'); toast(tpl(s('arcade.claw_win'), { name: s(`arcade.prize_${res.won}`) })); }
+        if (res.won) { sfx('win'); toast(tpl(s('arcade.claw_win'), { name: s(`arcade.prize_${res.won}`) })); if (res.wallet) hall.sync(); }
         else { sfx('miss'); toast(s('arcade.claw_miss')); }
       }, reduced() ? 200 : 1700);
     },
@@ -212,12 +223,15 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall
     },
     async tokens() {
       if (hall.joined()) {
-        if (waiting()) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        if (await stillWaiting()) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
         const r = hall.apply(await hall.call.event({ kind: 'bonus', date: today() }));
         if (r?.offline) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        // the server keeps the date; mirror it here so the machine stops glowing
+        if (r?.ok || r?.reason === 'done') commit({ ...getSave(), bonus: today() });
         if (!r?.ok) { sfx('miss'); toast(s('arcade.bonus_done')); return; }
         sfx('coin');
         toast(tpl(s('arcade.bonus_got'), { n: fmt(BONUS) }));
+        hall.sync();
         return;
       }
       const res = claimBonus(getSave(), today());

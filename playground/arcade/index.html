@@ -11,7 +11,7 @@
   </script>
   <script src="/playground/assets/early.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arcade — IS-TECH Playground</title>
   <meta name="description" content="Seven small original games in the IS-TECH Playground: Kite Fight, Carrom, Rickshaw Rush, Firewall, Bug Squash, Memory Match and Hex Mini. Win tickets, trade them for prizes.">
@@ -445,6 +445,7 @@
               <span class="led-l" data-i18n="arcade.today">Today's challenge</span>
               <span class="led-g"></span>
               <span class="led-c"></span>
+              <span class="led-r"></span>
             </span>
           </button>
           <button class="obj poster" type="button" data-obj="poster-b" data-i18n-label="arcade.obj_poster" aria-label="Poster: tap for a tip" aria-pressed="false" style="--x: 1252; --y: 34; --w: 94; --h: 118">
@@ -566,15 +567,47 @@
       <span class="sheet-tix"></span>
       <button class="g-close" type="button" data-i18n-label="arcade.close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="today-card">
-      <span class="today-l" data-i18n="arcade.today">Today's challenge</span>
-      <span class="today-g"></span>
-      <span class="today-c"></span>
-      <span class="today-s"></span>
+    <div class="board-tabs" role="tablist" hidden>
+      <button type="button" role="tab" id="tab-you" aria-controls="panel-you" aria-selected="true" data-i18n="arcade.hall_tab_you">You</button>
+      <button type="button" role="tab" id="tab-hall" aria-controls="panel-hall" aria-selected="false" tabindex="-1" data-i18n="arcade.hall_tab">Hall of Fame</button>
     </div>
-    <p class="g-how" data-i18n="arcade.board_hint">A new challenge every day at midnight. Beat it once for bonus tickets.</p>
-    <h3 class="sheet-sub" data-i18n="arcade.bests">Your bests</h3>
-    <dl class="best-list"></dl>
+    <div class="you-panel" id="panel-you" role="tabpanel" aria-labelledby="tab-you">
+      <div class="today-card">
+        <span class="today-l" data-i18n="arcade.today">Today's challenge</span>
+        <span class="today-g"></span>
+        <span class="today-c"></span>
+        <span class="today-s"></span>
+      </div>
+      <p class="g-how" data-i18n="arcade.board_hint">A new challenge every day at midnight. Beat it once for bonus tickets.</p>
+      <h3 class="sheet-sub" data-i18n="arcade.bests">Your bests</h3>
+      <dl class="best-list"></dl>
+    </div>
+    <div class="hall-panel" id="panel-hall" role="tabpanel" aria-labelledby="tab-hall" hidden>
+      <div class="hall-out">
+        <p class="hall-pitch" data-i18n="arcade.hall_pitch">See the best players in the Arcade, and put your own name up there.</p>
+        <form class="hall-form" novalidate>
+          <label for="hall-nick" data-i18n="arcade.hall_nick">Your nickname</label>
+          <input id="hall-nick" name="nickname" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" aria-describedby="hall-err hall-counts">
+          <p class="hall-err" id="hall-err" role="alert"></p>
+          <p class="hall-counts" id="hall-counts" data-i18n="arcade.hall_counts">Counts start when you join.</p>
+          <div class="hall-ts"></div>
+          <button class="hall-join" type="submit" data-i18n="arcade.hall_join">Join the Hall of Fame</button>
+        </form>
+      </div>
+      <div class="hall-in" hidden>
+        <p class="hall-me"></p>
+        <div class="hall-chips" role="group" data-i18n-label="arcade.hall_title" aria-label="Hall of Fame"></div>
+        <p class="hall-msg" role="status" aria-live="polite"></p>
+        <ol class="hall-list"></ol>
+        <p class="hall-you"></p>
+        <h3 class="sheet-sub hall-lw" data-i18n="arcade.hall_last_week" hidden>Last week</h3>
+        <ol class="hall-last" hidden></ol>
+        <div class="hall-bye">
+          <button class="hall-leave" type="button" data-i18n="arcade.hall_leave">Leave the Hall of Fame</button>
+          <button class="hall-leave-yes" type="button" data-i18n="arcade.hall_leave_confirm" hidden>Yes, remove my name and scores</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <footer class="isfoot">
