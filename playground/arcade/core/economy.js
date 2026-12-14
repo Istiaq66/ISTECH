@@ -89,6 +89,19 @@ export function record(save, game, value, key) {
   };
 }
 
+// A joined player who is offline: the best still counts here, but no tickets and no daily bonus.
+export function recordOffline(save, game, value) {
+  const best = { ...save.best };
+  if (better(game, best[game], value)) best[game] = value;
+  return { ...save, best, prizes: [...save.prizes] };
+}
+
+// A joined player's tickets and prizes come from the Hall of Fame server.
+export function applyWallet(save, w) {
+  if (!w || !Number.isFinite(w.tickets) || !Array.isArray(w.prizes)) return save;
+  return { ...save, tickets: count(w.tickets), prizes: [...new Set(w.prizes.filter((p) => KNOWN.has(p)))] };
+}
+
 export function buy(save, id) {
   const p = PRIZES.find((x) => x.id === id);
   if (!p || save.prizes.includes(id) || save.tickets < p.price) return { save, ok: false };
