@@ -156,6 +156,16 @@ sign, light switch and posters can be tapped too (`room.js`). Everything is save
 only in the browser (`localStorage` key `pg-arcade`). Sound and music are
 synthesised in `sound.js`, off until the visitor turns them on (`pg-arcade-sound`).
 
+**Hall of Fame** (opt-in leaderboard, in the scoreboard dialog: `hall.js`,
+`hall-api.js`). Nothing is sent until a visitor taps "Join the Hall of Fame" and
+picks a nickname (checked by Cloudflare Turnstile once). From then on their
+tickets live on the Worker, which checks every round, prize, claw play and bonus
+with the same rules as `core/economy.js` (`worker/src/hall-rules.js`). Boards:
+Collectors (all-time), tickets this week, and the best round in each game this
+week (weeks start Monday 00:00 Bangladesh time). It stays hidden until
+`TURNSTILE_SITEKEY` is set in `playground/assets/config.js`. Spec:
+`docs/superpowers/specs/2026-12-14-arcade-hall-of-fame-design.md`.
+
 ### Worker (Cloudflare)
 
 `worker/` is the Playground's backend:
@@ -174,6 +184,24 @@ npx wrangler deploy
 If the Worker's address changes, update `playground/assets/config.js`
 and `connect-src` in `playground/index.html`'s CSP. Secrets for later
 stages go in Cloudflare (`npx wrangler secret put NAME`), never in the repo.
+
+`/arcade/*` is the Hall of Fame, kept in one SQLite Durable Object (`Hall`,
+`worker/src/hall.js`). It needs three secrets: `TURNSTILE_SECRET` (from the
+Turnstile widget), `IP_HASH_SALT` and `ADMIN_TOKEN` (long random strings). Until
+`TURNSTILE_SECRET` exists, joining answers `503 {"reason":"setup"}`.
+
+Remove a nickname (it also stays banned), or lift a ban:
+
+```sh
+curl -X DELETE -H "Authorization: Bearer $(cat ~/.istech/admin-token.txt)" \
+  "https://istech-playground.ahmedboby66.workers.dev/arcade/player?nick=Name"
+curl -X DELETE -H "Authorization: Bearer $(cat ~/.istech/admin-token.txt)" \
+  "https://istech-playground.ahmedboby66.workers.dev/arcade/ban?nick=Name"
+```
+
+Local test: copy `worker/.dev.vars.example` to `worker/.dev.vars`, run
+`npx wrangler dev --port 8787 --persist-to <empty folder>` in `worker/`, then
+`node worker/test/smoke-hall.mjs http://127.0.0.1:8787` (prints `smoke ok`).
 
 ### Tests
 
