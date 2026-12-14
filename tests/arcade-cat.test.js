@@ -46,8 +46,8 @@ test('coming home from anywhere on the ledge ends curled on the cushion', () => 
 });
 
 test('a tap never does the same thing twice in a row, and fits where the cat is', () => {
-  const home = new Set(['purr', 'meow', 'stretch', 'walk']);
-  const out = new Set(['meow', 'groom', 'blink', 'home']);
+  const home = new Set(['purr', 'meow', 'stretch', 'walk', 'dance']);
+  const out = new Set(['meow', 'groom', 'blink', 'dance', 'home']);
   for (const r of [0, 0.3, 0.6, 0.99]) {
     for (const last of [null, 'purr', 'meow', 'stretch', 'walk']) {
       const a = tapAction({ at: 'home', last, reduced: false }, seq(r));
@@ -69,4 +69,12 @@ test('with reduced motion the cat never goes for a walk', () => {
 test('the cat naps 30–70 seconds before it gets up on its own', () => {
   assert.equal(nextNap(() => 0), 30_000);
   assert.equal(nextNap(() => 0.999999), 69_999);
+});
+
+test('the La Calabaza dance: a tap can start it at home or out, and it sometimes dances on the cabinets by itself', () => {
+  const homeActs = new Set([0, 0.2, 0.4, 0.6, 0.8, 0.99].map((r) => tapAction({ at: 'home', last: null, reduced: false }, seq(r))));
+  const outActs = new Set([0, 0.2, 0.4, 0.6, 0.8, 0.99].map((r) => tapAction({ at: 'out', last: null, reduced: false }, seq(r))));
+  assert.ok(homeActs.has('dance') && outActs.has('dance'));
+  const idles = new Set([0, 0.34, 0.67, 0.99].map((r) => roamPlan(seq(r)).stay[1].pose));
+  assert.ok(idles.has('dance'), [...idles].join());
 });

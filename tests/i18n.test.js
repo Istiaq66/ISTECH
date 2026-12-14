@@ -35,6 +35,7 @@ const REQUIRED = [
   'arcade.cat_groom',
   'arcade.cat_blink',
   'arcade.cat_home',
+  'arcade.cat_dance',
   'arcade.obj_cat_out',
   'arcade.hall_back_soon',
   'arcade.hall_need',

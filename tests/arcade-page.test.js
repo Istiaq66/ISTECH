@@ -181,3 +181,9 @@ test('lights on: a warm wash lights the wall and floor behind the machines; the 
     assert.ok(Number(css.match(new RegExp(`\\[data-phase="${phase}"\\][^}]*--spot: ([\\d.]+)`))[1]) >= 0.2, phase);
   }
 });
+
+test('the dancing cat wears a hat and shades, with a pumpkin beside it, only while it dances', () => {
+  for (const c of ['hat', 'shades', 'pumpkin', 'bop']) assert.match(html, new RegExp(`class="${c}"`), c);
+  assert.match(css, /\.sit :is\(\.hat, \.shades, \.pumpkin\) \{ display: none; \}/);
+  assert.match(css, /\.kitty\[data-pose="dance"\] \.sit :is\(\.hat, \.shades, \.pumpkin\) \{ display: inline; \}/);
+});

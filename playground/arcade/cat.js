@@ -5,9 +5,10 @@ import { HOME, roamPlan, backFrom, tapAction, nextNap } from './core/cat.js';
 
 const TOASTS = {
   purr: 'arcade.purr', meow: 'arcade.cat_meow', stretch: 'arcade.cat_stretch', walk: 'arcade.cat_walk',
-  groom: 'arcade.cat_groom', blink: 'arcade.cat_blink', home: 'arcade.cat_home',
+  groom: 'arcade.cat_groom', blink: 'arcade.cat_blink', home: 'arcade.cat_home', dance: 'arcade.cat_dance',
 };
-const SOUNDS = { purr: 'purr', meow: 'meow', blink: 'purr' };
+const SOUNDS = { purr: 'purr', meow: 'meow', blink: 'purr', dance: 'dance' };
+const DANCE_MS = 3600;
 
 export function initCat({ pan, btn, s, toast, sfx, reduced }) {
   const kitty = pan.querySelector('.kitty');
@@ -113,6 +114,7 @@ export function initCat({ pan, btn, s, toast, sfx, reduced }) {
       return;
     }
     if (a === 'meow') { pose('meow'); if (await wait(1800, id)) pose('curl'); return; }
+    if (a === 'dance') { pose('dance'); if (await wait(DANCE_MS, id)) pose('curl'); return; }
     if (a === 'stretch' && (await play([{ kind: 'pose', pose: 'stand', ms: 300 }, { kind: 'pose', pose: 'stretch', ms: 1300 }, { kind: 'pose', pose: 'stand', ms: 300 }], id))) pose('curl');
   }
 
@@ -121,7 +123,7 @@ export function initCat({ pan, btn, s, toast, sfx, reduced }) {
     if (a === 'home') { goHome(); return; }
     const id = ++run;
     pose(a);
-    if (!(await wait(a === 'blink' ? 2400 : 2200, id))) return;
+    if (!(await wait({ blink: 2400, dance: DANCE_MS }[a] ?? 2200, id))) return;
     pose('sit');
     if (await wait(2500, id)) goHome();
   }

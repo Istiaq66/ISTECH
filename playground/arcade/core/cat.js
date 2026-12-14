@@ -31,7 +31,7 @@ export function roamPlan(rand) {
   ];
   const stay = [
     { kind: 'idle', pose: 'sit', ms: between(2500, 4500, rand) },
-    { kind: 'idle', pose: pick(['groom', 'look'], rand), ms: between(2200, 3200, rand) },
+    { kind: 'idle', pose: pick(['groom', 'look', 'dance'], rand), ms: between(2200, 3200, rand) },
     { kind: 'idle', pose: 'sit', ms: between(1500, 3000, rand) },
   ];
   return { go, stay, back: backFrom(x) };
@@ -48,8 +48,9 @@ export function backFrom(x) {
   ];
 }
 
-const AT_HOME = ['purr', 'meow', 'stretch', 'walk'];
-const OUT = ['meow', 'groom', 'blink', 'home'];
+// 'dance': the La Calabaza dance (hat, shades, a pumpkin, and a bop)
+const AT_HOME = ['purr', 'meow', 'stretch', 'dance', 'walk'];
+const OUT = ['meow', 'groom', 'blink', 'dance', 'home'];
 
 // What a tap does: something new each time, suited to where the cat is.
 export function tapAction({ at, last, reduced }, rand) {

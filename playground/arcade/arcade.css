@@ -168,7 +168,7 @@ button { font: inherit; }
 .pan.dark .cat-layer { filter: brightness(0.3); }
 .kitty .pose { display: none; }
 .kitty[data-pose="curl"] .curl, .kitty[data-pose="stand"] .stand, .kitty[data-pose="stretch"] .stretch,
-.kitty:is([data-pose="sit"], [data-pose="groom"], [data-pose="look"], [data-pose="meow"], [data-pose="blink"]) .sit { display: inline; }
+.kitty:is([data-pose="sit"], [data-pose="groom"], [data-pose="look"], [data-pose="meow"], [data-pose="blink"], [data-pose="dance"]) .sit { display: inline; }
 .curl .awake { display: none; }
 .pan.cat-awake .curl .awake { display: inline; }
 .pan.cat-awake .curl :is(.asleep, .zzz) { display: none; }
@@ -193,6 +193,17 @@ button { font: inherit; }
 .kitty[data-pose="blink"] .sit .eyes-open { animation: blink-open 2.4s ease-in-out both; }
 .kitty[data-pose="blink"] .sit .eyes-shut { display: inline; animation: blink-shut 2.4s ease-in-out both; }
 @keyframes blink-open { 25%, 70% { opacity: 0; } }
+/* the La Calabaza dance: hat, shades, a pumpkin, a bop and a wave */
+.sit :is(.hat, .shades, .pumpkin) { display: none; }
+.kitty[data-pose="dance"] .sit :is(.hat, .shades, .pumpkin) { display: inline; }
+.sit .bop { transform-box: fill-box; transform-origin: 50% 100%; }
+.kitty[data-pose="dance"] .sit .bop { animation: bop 0.3s ease-in-out infinite alternate; }
+.kitty[data-pose="dance"] .sit .head { animation: nod 0.3s ease-in-out infinite alternate; }
+.kitty[data-pose="dance"] .sit .paw { animation: wave 0.3s ease-in-out infinite alternate; }
+.kitty[data-pose="dance"] .sit .pumpkin { transform-box: fill-box; transform-origin: 50% 100%; animation: bop 0.3s ease-in-out infinite alternate-reverse; }
+@keyframes bop { from { transform: translateY(0) rotate(-7deg); } to { transform: translateY(-3px) rotate(7deg); } }
+@keyframes nod { from { transform: rotate(8deg); } to { transform: rotate(-8deg); } }
+@keyframes wave { from { transform: rotate(120deg); } to { transform: rotate(200deg); } }
 @keyframes blink-shut { 0%, 20%, 75%, 100% { opacity: 0; } 25%, 70% { opacity: 1; } }
 .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tail 4s ease-in-out infinite; }
 @keyframes tail { 50% { transform: rotate(9deg); } }
