@@ -2,13 +2,12 @@
 // along the line, then pull back anywhere on the board and let go to shoot. Pocket your own
 // piece to shoot again; the queen is worth three; pocketing the striker gives one back.
 import {
-  BOARD, POCKETS, BASE, rack, striker, shoot, step, moving, afterShot, aiShot, scoreFor,
+  BOARD, POCKETS, BASE, aimFromPull, rack, striker, shoot, step, moving, afterShot, aiShot, scoreFor,
 } from '../core/carrom.js';
 import { canvasGame, floaters } from './engine.js';
 
 const W = 360;
 const H = 450;
-const PULL = 140; // drag length for full power
 const SHOTS_MAX = 60;
 
 export function start(stage, { s, fmt, tpl, hud, rand, best, end, sfx }) {
@@ -90,7 +89,8 @@ export function start(stage, { s, fmt, tpl, hud, rand, best, end, sfx }) {
       if (keys.has('ArrowRight')) strk = striker(strk.x + 120 * dt, 'player');
       if (keys.has('ArrowUp') || keys.has('ArrowDown')) {
         const a = aim?.angle ?? -Math.PI / 2;
-        const na = Math.max(-Math.PI + 0.2, Math.min(-0.2, a + (keys.has('ArrowUp') ? -1.4 : 1.4) * dt));
+        // turns all the way round, so you can also play back at pieces behind your baseline
+        const na = a + (keys.has('ArrowUp') ? -1.4 : 1.4) * dt;
         aim = { angle: na, power: aim?.power ?? 0.6, ok: true };
       }
       if (keys.has(' ') && aim) aim = { ...aim, power: Math.min(1, aim.power + 0.9 * dt) };
@@ -191,9 +191,12 @@ export function start(stage, { s, fmt, tpl, hud, rand, best, end, sfx }) {
       const len = 40 + aim.power * 160;
       ctx.strokeStyle = aim.ok ? 'rgba(30,155,230,0.9)' : 'rgba(230,60,60,0.9)';
       ctx.lineWidth = 2.5;
+      ctx.save();
+      // keep the guide on the playing surface, even when aiming back down past the baseline
+      ctx.beginPath(); ctx.rect(BOARD.min, BOARD.min, BOARD.max - BOARD.min, BOARD.max - BOARD.min); ctx.clip();
       ctx.setLineDash([6, 6]);
       ctx.beginPath(); ctx.moveTo(strk.x, strk.y); ctx.lineTo(strk.x + Math.cos(aim.angle) * len, strk.y + Math.sin(aim.angle) * len); ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.restore();
     }
     disc(ctx, strk);
     pops.draw(ctx);
@@ -232,16 +235,13 @@ export function start(stage, { s, fmt, tpl, hud, rand, best, end, sfx }) {
           else { strk = striker(x, 'player'); return; }
         }
         // pull back like a slingshot: the shot goes the other way
-        const dx = drag.x - x, dy = drag.y - y;
-        const dist = Math.hypot(dx, dy);
-        const angle = Math.atan2(dy, dx);
-        aim = { angle, power: Math.min(1, dist / PULL), ok: Math.sin(angle) < -0.15 };
+        aim = aimFromPull(drag, { x, y });
         return;
       }
       if (type === 'up') {
         const a = aim;
         drag = null;
-        if (a && a.ok && a.power > 0.08) fire(a);
+        if (a && a.ok) fire(a);
         else aim = null;
       }
     },

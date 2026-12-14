@@ -33,6 +33,16 @@ export function striker(x, side) {
   return { x: Math.max(BASE.minX, Math.min(BASE.maxX, x)), y: BASE[side].y, vx: 0, vy: 0, r: 12, m: 1.6, kind: 'striker', in: false };
 }
 
+export const PULL = 140; // drag length for full power
+
+// Slingshot aim: drag from `from` to `to` and the striker goes the other way. Any direction is
+// fair, including back down at pieces behind your own baseline; only a tiny nudge is no shot.
+export function aimFromPull(from, to) {
+  const dx = from.x - to.x, dy = from.y - to.y;
+  const power = Math.min(1, Math.hypot(dx, dy) / PULL);
+  return { angle: Math.atan2(dy, dx), power, ok: power > 0.08 };
+}
+
 export function shoot(s, { angle, power }) {
   const p = Math.max(0.05, Math.min(1, power)) * MAXV;
   return { ...s, vx: Math.cos(angle) * p, vy: Math.sin(angle) * p };

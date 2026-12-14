@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BOARD, POCKETS, rack, striker, step, moving, settle, shoot, BASE, afterShot, aiShot, scoreFor,
+  BOARD, POCKETS, rack, striker, step, moving, settle, shoot, BASE, afterShot, aiShot, scoreFor, aimFromPull, PULL,
 } from '../playground/arcade/core/carrom.js';
 import { seeded } from '../playground/assets/arcade-core.js';
 
@@ -113,4 +113,28 @@ test('the computer picks a legal shot and often pockets something on an easy tab
   const after = settle([...bodies, shoot(striker(shot.x, 'ai'), shot)]);
   assert.equal(after[0].in, true, 'it sinks the easy one');
   assert.equal(after[1].in, false, 'without sinking its striker');
+});
+
+test('aim: pulling back shoots the other way, in any direction, even down behind your baseline', () => {
+  const at = { x: 150, y: BASE.player.y };
+  const up = aimFromPull(at, { x: 150, y: at.y + PULL / 2 });
+  assert.ok(Math.abs(up.angle + Math.PI / 2) < 1e-9);
+  assert.equal(up.power, 0.5);
+  assert.equal(up.ok, true);
+  const down = aimFromPull(at, { x: 150, y: at.y - PULL / 2 });
+  assert.ok(Math.abs(down.angle - Math.PI / 2) < 1e-9);
+  assert.equal(down.ok, true);
+  const backCut = aimFromPull(at, { x: at.x + 40, y: at.y - 40 });
+  assert.ok(Math.sin(backCut.angle) > 0 && Math.cos(backCut.angle) < 0);
+  assert.equal(backCut.ok, true);
+  assert.equal(aimFromPull(at, { x: 150, y: at.y + PULL * 3 }).power, 1);
+  assert.equal(aimFromPull(at, { x: 151, y: at.y + 2 }).ok, false); // a nudge is not a shot
+});
+
+test('a downward shot from the baseline stays on the board and comes to rest', () => {
+  let bodies = [shoot(striker(150, 'player'), { angle: Math.PI / 2, power: 1 })];
+  for (let i = 0; i < 2000 && moving(bodies); i++) bodies = step(bodies, 1 / 120);
+  const s = bodies[0];
+  assert.equal(moving(bodies), false);
+  assert.ok(s.in || (s.y >= BOARD.min && s.y <= BOARD.max));
 });
