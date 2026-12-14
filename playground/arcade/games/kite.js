@@ -147,11 +147,11 @@ export function start(stage, { s, fmt, tpl, hud, rand, reduced, best, end, sfx, 
       }
     } else {
       stepKite(me, me.tx, me.ty, 380, dt);
-      // sawing counts the finger's speed as well as the kite's, so quick strokes are never lost
+      // sawing is the hand's speed (finger or keys), never the kite drifting or re-launching
       const hand = Math.hypot(me.tx - me.px, me.ty - me.py) / dt;
       me.px = me.tx; me.py = me.ty;
-      const v = Math.max(Math.hypot(me.vx, me.vy), Math.min(hand, 600));
-      me.saw += (v - me.saw) * Math.min(1, dt * 8);
+      // pointer moves arrive at ~60 Hz against 120 Hz steps, so smooth first, then cap
+      me.saw = Math.min(600, me.saw + (hand - me.saw) * Math.min(1, dt * 8));
       safeT = Math.max(0, safeT - dt);
     }
 
@@ -357,6 +357,7 @@ export function start(stage, { s, fmt, tpl, hud, rand, reduced, best, end, sfx, 
       if (!held) return;
       me.tx = clamp(x, 14, W - 14);
       me.ty = clamp(y - 28, TOP, LOW);   // fly just above the finger so it stays visible
+      if (type === 'down') { me.px = me.tx; me.py = me.ty; } // a new touch is a jump, not a saw
     },
     key(type, k) {
       if (type !== 'down') return false;
