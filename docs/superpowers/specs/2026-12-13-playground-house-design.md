@@ -226,11 +226,15 @@ On load, `world.js`:
 - Original games, 1–3 minutes each, touch-first, best score in localStorage:
   - **Bug Squash**: bugs crawl over a code editor; tap them before the timer
     ends; faster each wave.
-  - **Memory Match**: 16 cards with tech logos/icons (Flutter, React…); time
-    and moves.
+  - **Memory Match**: 16 cards with tech icons; time and moves. *(Claude's
+    call, 2026-12-14: original drawn icons (phone, code, bug, cloud,
+    database, branch, rocket, gear) rather than brand logos, which come
+    with trademark rules.)*
   - **Hex Mini**: one small board of hex-tile stacking as a taste of Hex
     Stack Sort; ends with "Get the full game" → Play link. Must be a
-    simplified demo, not the full game.
+    simplified demo, not the full game. *(2026-12-14: the game is not on the
+    Play Store yet, so the link goes to https://hex-stack-sort.web.app/;
+    level: radius-2 board, 5 colours, clear 60 tiles.)*
 - Arcade-machine cabinets in the room; tap one to play.
 
 ### 7.4 Coffee Room (live, shared)

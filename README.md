@@ -26,8 +26,8 @@ opened from another host.
 
 `playground/` is a small house (Prayer Room, Coffee Room, Reading Bar,
 Arcade, Lobby) whose sky, season, weather and language follow the
-visitor. The Prayer Room and Reading Bar are open; the other rooms open in
-later stages.
+visitor. The Prayer Room, Reading Bar and Arcade are open; the Coffee Room
+opens in a later stage.
 
 **Part of the site:** "Playground" is in the home page's main menu and
 footer, and the Playground pages are in `sitemap.xml`. Every Playground page
@@ -120,6 +120,24 @@ chapter-heading pattern; Bangla: Bengali Wikisource page titles), a
 update the expected counts in `tests/books.test.js`, and run the tests. No
 file under `playground/reading/` may mention the source site's name (a test
 checks this).
+
+### Arcade
+
+`playground/arcade/`: a neon arcade room with three short original games, opened
+from cabinets in the picture or the list beside it:
+
+- **Bug Squash** (`games/bug-squash.js`): tap bugs crawling over a code editor;
+  one minute, faster every 15 seconds. With reduced motion the bugs sit still.
+- **Memory Match** (`games/memory.js`): sixteen cards, eight pairs of drawn
+  icons (not brand logos). Fewest moves wins, then time.
+- **Hex Mini** (`games/hex-mini.js`): a small taste of Hex Stack Sort. Neighbours
+  with the same top colour merge, ten of a colour clear; reach 60 before the
+  board fills. Ends with a link to https://hex-stack-sort.web.app/.
+
+The rules are pure functions in `playground/assets/arcade-core.js`, tested in
+`tests/arcade-core.test.js` (Hex Mini's level is checked for fairness by a
+simulated player). Best scores stay in the browser (`localStorage` key
+`pg-arcade`). No sound.
 
 ### Worker (Cloudflare)
 
