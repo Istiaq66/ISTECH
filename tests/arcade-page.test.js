@@ -171,3 +171,13 @@ test('the cat lives on its own layer above the cabinets, with every pose; the cu
   assert.match(read('arcade/room.js'), /initCat\(/);
   assert.match(css, /\.pan\.dark \.cat-layer/);
 });
+
+test('lights on: a warm wash lights the wall and floor behind the machines; the switch turns it off', () => {
+  const wash = html.indexOf('class="room-light"');
+  assert.ok(wash > html.indexOf('<!-- carpet and the glow under the machines -->') && wash < html.indexOf('<!-- prize shelves and counter -->'));
+  assert.ok(Number(css.match(/\.room-light \{[^}]*opacity: ([\d.]+)/)[1]) >= 0.3);
+  assert.match(css, /\.pan\.dark \.room-light \{ opacity: 0; \}/);
+  for (const phase of ['dawn', 'day', 'dusk', 'night']) {
+    assert.ok(Number(css.match(new RegExp(`\\[data-phase="${phase}"\\][^}]*--spot: ([\\d.]+)`))[1]) >= 0.2, phase);
+  }
+});

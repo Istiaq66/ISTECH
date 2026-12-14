@@ -106,6 +106,11 @@
                 <feGaussianBlur stdDeviation="3.2" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
+              <radialGradient id="roomlight" cx="0.5" cy="0" r="0.95" gradientTransform="translate(0.5 0) scale(0.75 1) translate(-0.5 0)">
+                <stop offset="0" stop-color="#fff1d6"/>
+                <stop offset="0.55" stop-color="#d9c4ff"/>
+                <stop offset="1" stop-color="#8f7ad6"/>
+              </radialGradient>
               <clipPath id="win"><rect x="1088" y="48" width="124" height="134" rx="6"/></clipPath>
               <clipPath id="glass"><rect x="234" y="206" width="98" height="190" rx="4"/></clipPath>
               <mask id="crescent"><rect x="1150" y="58" width="56" height="56" fill="#000"/><circle cx="1178" cy="84" r="14" fill="#fff"/><circle cx="1185" cy="79" r="12.5" fill="#000"/></mask>
@@ -135,6 +140,9 @@
             <ellipse cx="510" cy="526" rx="150" ry="30" fill="url(#pool2)"/>
             <ellipse cx="710" cy="526" rx="150" ry="30" fill="url(#pool)"/>
             <ellipse cx="910" cy="526" rx="150" ry="30" fill="url(#pool2)"/>
+
+            <!-- the room's own lights: a warm wash over wall and floor (off with the switch) -->
+            <rect width="1400" height="560" class="room-light" fill="url(#roomlight)"/>
 
             <!-- prize shelves and counter -->
             <g class="shelves">

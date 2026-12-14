@@ -20,12 +20,12 @@ html { background: #120c2b; }
   --sky-top: #4aa3e0;
   --sky-bottom: #cfeaf9;
   --shade: 0;
-  --spot: 0.1;
+  --spot: 0.2;
 }
-[data-phase="dawn"]  { --sky-top: #3b4a85; --sky-bottom: #f7b98f; --shade: 0.25; --spot: 0.14; }
-[data-phase="day"]   { --sky-top: #4aa3e0; --sky-bottom: #cfeaf9; --shade: 0;    --spot: 0.08; }
-[data-phase="dusk"]  { --sky-top: #2e2559; --sky-bottom: #f08d5e; --shade: 0.3;  --spot: 0.16; }
-[data-phase="night"] { --sky-top: #040a1c; --sky-bottom: #14264f; --shade: 0.5;  --spot: 0.2; }
+[data-phase="dawn"]  { --sky-top: #3b4a85; --sky-bottom: #f7b98f; --shade: 0.25; --spot: 0.24; }
+[data-phase="day"]   { --sky-top: #4aa3e0; --sky-bottom: #cfeaf9; --shade: 0;    --spot: 0.2; }
+[data-phase="dusk"]  { --sky-top: #2e2559; --sky-bottom: #f08d5e; --shade: 0.3;  --spot: 0.26; }
+[data-phase="night"] { --sky-top: #040a1c; --sky-bottom: #14264f; --shade: 0.5;  --spot: 0.3; }
 
 :lang(bn) body { font-family: "Hind Siliguri", Inter, sans-serif; }
 
@@ -125,6 +125,8 @@ button { font: inherit; }
 [data-phase="night"]:is([data-weather="rain"], [data-weather="thunder"], [data-weather="fog"], [data-weather="snow"]) :is(.stars, .moon) { opacity: 0.3; }
 :is([data-weather="rain"], [data-weather="thunder"], [data-weather="cloudy"], [data-weather="fog"]) .sun { opacity: 0.2; }
 .cone { opacity: var(--spot); transition: opacity 2s ease; }
+.room-light { mix-blend-mode: screen; opacity: 0.32; transition: opacity 0.4s ease; }
+.pan.dark .room-light { opacity: 0; }
 .shade { fill: #0a0620; mix-blend-mode: multiply; opacity: calc(var(--shade) * 0.5); transition: opacity 2s ease; }
 .pan { --sign-a: #4ff0ff; --sign-b: #ff4fd8; --sign-c: #ffd24d; --sign-d: #7cf7c4; }
 .pan[data-sign="1"] { --sign-a: #ff4fd8; --sign-b: #4ff0ff; --sign-c: #7cf7c4; --sign-d: #ffd24d; }
