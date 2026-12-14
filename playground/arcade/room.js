@@ -2,20 +2,22 @@
 // the jukebox, the token machine, the cat, the neon sign, the light switch, the posters and
 // the LED scoreboard. The save itself lives in arcade.js; this module reads it and asks
 // arcade.js to commit changes.
-import { PRIZES, PLUSHIES, BONUS, GAMES, buy, playClaw, claimBonus, dailyFor, dateKey } from './core/economy.js';
+import { PRIZES, PLUSHIES, BONUS, GAMES, buy, playClaw, claimBonus, applyWallet, dailyFor, dateKey } from './core/economy.js';
 import { sfx, soundOn, setSound, musicOn, setMusic } from './sound.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const SIGNS = 5;
 
-export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced }) {
+export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced, hall }) {
   const pan = $('.pan');
   const view = $('.pan-view');
   const toastEl = $('.scene .toast');
   const prizeDlg = $('dialog.prizes');
   const boardDlg = $('dialog.board');
   let shown = null; // tickets on screen, for the little bump
+  // a joined player spends on the server; while it can't be reached the shops wait
+  const waiting = () => hall.joined() && !hall.online();
 
   // ---------- toast ----------
   let toastT = 0;
@@ -106,7 +108,7 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced }) {
         b.className = 'p-buy';
         b.dataset.buy = p.id;
         b.textContent = `${s('arcade.trade')} · ${tpl(s('arcade.price'), { n: fmt(p.price) })}`;
-        b.disabled = save.tickets < p.price;
+        b.disabled = save.tickets < p.price || waiting();
         li.append(b);
       }
       return li;
@@ -119,15 +121,28 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced }) {
     if (focused) ($(`[data-buy="${focused}"]`, list) ?? $('.g-close', prizeDlg)).focus();
   }
 
-  $('.prize-list', prizeDlg).addEventListener('click', (e) => {
-    const id = e.target.closest('[data-buy]')?.dataset.buy;
-    if (!id) return;
-    const res = buy(getSave(), id);
-    if (!res.ok) return;
-    commit(res.save);
+  const bought = (id) => {
     sfx('ticket');
     $('.sheet-status', prizeDlg).textContent = `${s(`arcade.prize_${id}`)}: ${s('arcade.owned')}`;
     $('.g-close', prizeDlg).focus();
+  };
+  $('.prize-list', prizeDlg).addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-buy]');
+    const id = btn?.dataset.buy;
+    if (!id) return;
+    if (hall.joined()) {
+      btn.disabled = true;
+      btn.textContent = '…';
+      const r = hall.apply(await hall.call.event({ kind: 'buy', id }));
+      if (r?.ok) { bought(id); return; }
+      renderPrizes();
+      $('.sheet-status', prizeDlg).textContent = r?.offline ? s('arcade.hall_back_soon') : r?.reason === 'tickets' ? s('arcade.hall_need') : '';
+      return;
+    }
+    const res = buy(getSave(), id);
+    if (!res.ok) return;
+    commit(res.save);
+    bought(id);
   });
 
   // ---------- scoreboard ----------
@@ -162,11 +177,23 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced }) {
   const actions = {
     prizes(btn) { returnTo = btn; $('.sheet-status', prizeDlg).textContent = ''; renderPrizes(); prizeDlg.showModal(); },
     board(btn) { returnTo = btn; renderBoard(); boardDlg.showModal(); },
-    claw() {
+    async claw() {
       if (clawBusy) return;
-      const res = playClaw(getSave(), Math.random);
+      let res;
+      if (hall.joined()) {
+        if (waiting()) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        clawBusy = true;
+        // the server rolls the claw for joined players
+        const r = await hall.call.event({ kind: 'claw' });
+        clawBusy = false;
+        if (r?.offline) { hall.apply(r); sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        res = { ok: Boolean(r?.ok), reason: r?.reason ?? r?.error, won: r?.won ?? null, wallet: r?.wallet };
+        if (!res.ok) hall.apply(r);
+      } else res = playClaw(getSave(), Math.random);
       if (!res.ok) { sfx('miss'); toast(s(res.reason === 'empty' ? 'arcade.claw_empty' : 'arcade.claw_need')); return; }
-      commit(res.save, false); // saved now; the room catches up when the claw comes back
+      // saved now; the room catches up when the claw comes back
+      if (res.wallet) commit(applyWallet(getSave(), res.wallet), false);
+      else commit(res.save, false);
       clawBusy = true;
       sfx('claw');
       pan.classList.add('claw-go');
@@ -183,7 +210,16 @@ export function initRoom({ getSave, commit, s, fmt, tpl, bestText, reduced }) {
       else { setSound(true); setMusic(true); sfx('coin'); toast(s('arcade.music_on')); }
       render();
     },
-    tokens() {
+    async tokens() {
+      if (hall.joined()) {
+        if (waiting()) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        const r = hall.apply(await hall.call.event({ kind: 'bonus', date: today() }));
+        if (r?.offline) { sfx('miss'); toast(s('arcade.hall_back_soon')); return; }
+        if (!r?.ok) { sfx('miss'); toast(s('arcade.bonus_done')); return; }
+        sfx('coin');
+        toast(tpl(s('arcade.bonus_got'), { n: fmt(BONUS) }));
+        return;
+      }
       const res = claimBonus(getSave(), today());
       if (!res.ok) { sfx('miss'); toast(s('arcade.bonus_done')); return; }
       commit(res.save);

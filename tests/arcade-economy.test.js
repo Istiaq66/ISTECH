@@ -164,3 +164,11 @@ test('applyWallet takes tickets and prizes from the server and keeps the rest', 
   assert.equal(next.best.bug, 12);
   assert.equal(applyWallet(save, null), save);
 });
+
+test('readSave keeps a Hall of Fame login only when it is well formed', () => {
+  const hall = { id: 'abc', secret: 'xyz', nick: 'Rafi' };
+  assert.deepEqual(readSave(JSON.stringify({ hall })).hall, hall);
+  assert.equal(readSave(JSON.stringify({ hall: { id: 3, secret: 'x', nick: 'R' } })).hall, null);
+  assert.equal(readSave(JSON.stringify({ hall: 'yes' })).hall, null);
+  assert.equal(readSave(null).hall, null);
+});

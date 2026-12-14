@@ -20,6 +20,9 @@ const KNOWN = new Set([...PRIZES.map((p) => p.id), ...PLUSHIES]);
 
 const count = (v) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
 const day = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+const str = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max;
+// the Hall of Fame login: { id, secret, nick } from the server, or null if never joined
+const login = (h) => (h && str(h.id, 64) && str(h.secret, 64) && str(h.nick, 32) ? { id: h.id, secret: h.secret, nick: h.nick } : null);
 
 export function readSave(raw) {
   let v = null;
@@ -38,6 +41,7 @@ export function readSave(raw) {
     prizes,
     daily: { date: day(d.date), done: day(d.date) ? d.done === true : false },
     bonus: day(v.bonus),
+    hall: login(v.hall),
   };
 }
 

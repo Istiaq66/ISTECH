@@ -87,3 +87,17 @@ test('the poster tip card does not share a class with the top bar back link', ()
   assert.equal((html.match(/class="face rear"/g) || []).length, 2);
   assert.doesNotMatch(html, /class="face back"/);
 });
+
+test('joined players play on the server wallet; others exactly as before', () => {
+  const arcade = read('arcade/arcade.js');
+  const room = read('arcade/room.js');
+  assert.match(arcade, /from '\.\/hall-api\.js'/);
+  assert.match(arcade, /recordOffline\(/);
+  assert.match(arcade, /applyWallet\(/);
+  assert.match(arcade, /record\(save,/); // the not-joined path is unchanged
+  assert.match(room, /hall\.joined\(\)/);
+  assert.match(room, /playClaw\(/);
+  assert.match(room, /kind: 'claw'/);
+  assert.match(room, /kind: 'buy'/);
+  assert.match(room, /kind: 'bonus'/);
+});
