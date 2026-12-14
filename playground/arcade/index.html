@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-phase="day" data-season="spring" data-weather="clear">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script src="/playground/assets/early.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Arcade — IS-TECH Playground</title>
+  <meta name="description" content="Three small original games in the IS-TECH Playground: Bug Squash, Memory Match and Hex Mini. A minute or two each, made for phones.">
+  <!-- Hidden until the Playground launches. -->
+  <link rel="canonical" href="https://istech.netlify.app/playground/arcade/">
+  <meta name="theme-color" content="#120c2b">
+  <link rel="icon" href="../../assets/istech-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="/playground/assets/weather.css">
+  <link rel="stylesheet" href="/playground/assets/site-bar.css">
+  <script type="module" src="/playground/assets/site-bar.js"></script>
+  <script type="module" src="arcade.js"></script>
+</head>
+<body>
+  <a class="is-skip" href="#main">Skip to content</a>
+  <header class="isbar">
+    <div class="isbar-in">
+      <a class="is-brand" href="/" aria-label="IS-TECH home">
+        <img src="/assets/istech-mark.svg" alt="" width="36" height="33">
+        <span class="is-wordmark"><span class="is">IS-</span><span class="tech">TECH</span></span>
+      </a>
+      <nav class="is-nav" id="is-nav" aria-label="Main" lang="en">
+        <a href="/#services">Services</a>
+        <a href="/#process">Process</a>
+        <a href="/#stack">Tech Stack</a>
+        <a href="/#products">Products</a>
+        <a href="/#contact">Contact</a>
+        <a href="/playground/" aria-current="true">Playground</a>
+      </nav>
+      <div class="is-actions">
+        <a class="is-cta" href="/#contact" lang="en">Free Consultation</a>
+        <button class="is-menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="is-nav"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bar-top" d="M4 7h16"/><path class="bar-mid" d="M4 12h16"/><path class="bar-bot" d="M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <header class="topbar">
+    <a class="back" href="../"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span data-i18n="arcade.back">The House</span></a>
+    <h1 class="title" data-i18n="arcade.title">Arcade</h1>
+    <button class="lang" type="button" data-lang-toggle data-i18n-label="lang_toggle_label" aria-label="Switch language">বাংলা</button>
+  </header>
+
+  <main class="room" id="main">
+    <div class="scene-col">
+      <!-- The room. Original illustration; the cabinets on top of it are real buttons. -->
+      <div class="scene">
+        <svg class="scene-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d1442"/><stop offset="1" stop-color="#2a1b5c"/>
+            </linearGradient>
+            <pattern id="carpet" width="64" height="64" patternUnits="userSpaceOnUse">
+              <rect width="64" height="64" fill="#0f0c2e"/>
+              <path d="M6 10 l7 -5 l3 8z" fill="#ff4fd8" opacity="0.75"/>
+              <path d="M36 8 q5 -6 10 0 t10 0" stroke="#4ff0ff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>
+              <circle cx="50" cy="40" r="3.2" fill="#ffd24d" opacity="0.8"/>
+              <path d="M14 44 h10 M19 39 v10" stroke="#7cf7c4" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+              <path d="M30 56 l6 -8 l6 8" stroke="#ff9a5a" stroke-width="2.2" fill="none" stroke-linejoin="round" opacity="0.7"/>
+              <circle cx="58" cy="18" r="1.6" fill="#fff" opacity="0.5"/><circle cx="26" cy="26" r="1.4" fill="#fff" opacity="0.4"/>
+            </pattern>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/>
+            </linearGradient>
+            <radialGradient id="pool">
+              <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.35"/><stop offset="1" stop-color="#ff4fd8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pool2">
+              <stop offset="0" stop-color="#4ff0ff" stop-opacity="0.3"/><stop offset="1" stop-color="#4ff0ff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="neon" x="-20%" y="-40%" width="140%" height="180%">
+              <feGaussianBlur stdDeviation="3.2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="win"><rect x="634" y="44" width="132" height="142" rx="6"/></clipPath>
+            <mask id="crescent"><rect x="700" y="56" width="56" height="56" fill="#000"/><circle cx="728" cy="82" r="14" fill="#fff"/><circle cx="735" cy="77" r="12.5" fill="#000"/></mask>
+          </defs>
+
+          <!-- Wall with ribbed panels and a neon rail -->
+          <rect width="800" height="420" fill="url(#wall)"/>
+          <g stroke="#160f36" stroke-width="2" opacity="0.8">
+            <path d="M100 0 V360 M200 0 V360 M300 0 V360 M400 0 V360 M500 0 V360 M600 0 V360 M700 0 V360"/>
+          </g>
+          <rect y="0" width="800" height="16" fill="#0c0824"/>
+          <rect y="360" width="800" height="60" fill="#160f36"/>
+          <g class="rail" filter="url(#neon)">
+            <path d="M0 362 H800" stroke="#ff4fd8" stroke-width="3"/>
+            <path d="M0 372 H800" stroke="#4ff0ff" stroke-width="2"/>
+          </g>
+
+          <!-- Track lights -->
+          <g class="spots">
+            <g fill="#3b2f70"><rect x="150" y="16" width="16" height="12" rx="3"/><rect x="390" y="16" width="16" height="12" rx="3"/><rect x="560" y="16" width="16" height="12" rx="3"/></g>
+            <g class="cone" fill="#fff4d6"><polygon points="152,28 164,28 250,360 70,360"/><polygon points="392,28 404,28 490,360 310,360"/><polygon points="562,28 574,28 650,360 480,360"/></g>
+          </g>
+
+          <!-- Neon sign (text follows the language) -->
+          <g class="sign" filter="url(#neon)">
+            <rect x="220" y="36" width="300" height="74" rx="14" fill="none" stroke="#4ff0ff" stroke-width="3"/>
+            <text class="sign-text" x="370" y="88" text-anchor="middle" data-i18n="arcade.title">Arcade</text>
+            <path d="M244 60 l10 -10 l10 10 l-10 10z" fill="none" stroke="#ffd24d" stroke-width="2.5"/>
+            <circle cx="494" cy="60" r="7" fill="none" stroke="#7cf7c4" stroke-width="2.5"/>
+          </g>
+
+          <!-- Poster: a rocket over a hex grid -->
+          <g class="poster">
+            <rect x="22" y="118" width="86" height="118" rx="4" fill="#0f0c2e" stroke="#c9b6ff" stroke-width="3"/>
+            <g fill="none" stroke="#3a2d77" stroke-width="2">
+              <path d="M36 214 l10 -6 l10 6 v12 l-10 6 l-10 -6z M56 214 l10 -6 l10 6 v12 l-10 6 l-10 -6z M76 214 l10 -6 l10 6 v12 l-10 6 l-10 -6z"/>
+            </g>
+            <path d="M65 134 q14 16 10 46 h-20 q-4 -30 10 -46z" fill="#ff4fd8"/>
+            <circle cx="65" cy="158" r="5" fill="#0f0c2e" stroke="#4ff0ff" stroke-width="2"/>
+            <path d="M55 172 l-9 12 h10z M75 172 l9 12 h-10z" fill="#4ff0ff"/>
+            <path d="M60 182 q5 18 10 0" fill="#ffd24d"/>
+          </g>
+
+          <!-- High window with the visitor's sky -->
+          <g class="window">
+            <rect x="626" y="36" width="148" height="158" rx="10" fill="#0c0824"/>
+            <g clip-path="url(#win)">
+              <rect x="634" y="44" width="132" height="142" fill="url(#sky)"/>
+              <circle cx="728" cy="84" r="44" class="sun" fill="#fff3c2" opacity="0.85"/>
+              <g class="stars" fill="#fff"><circle cx="652" cy="62" r="1.2"/><circle cx="680" cy="92" r="1"/><circle cx="756" cy="128" r="1.1"/><circle cx="668" cy="120" r="0.9"/></g>
+              <rect x="700" y="56" width="56" height="56" class="moon" fill="#fff4cf" mask="url(#crescent)"/>
+              <g class="city" fill="#1a1540">
+                <path d="M634 186 V150 h14 v-10 h12 v22 h10 v-30 h16 v38 h12 v-18 h14 v-14 h12 v28 h10 v-12 h12 V186z"/>
+              </g>
+              <g class="city-lights" fill="#ffd24d"><rect x="664" y="138" width="3" height="3"/><rect x="676" y="148" width="3" height="3"/><rect x="722" y="162" width="3" height="3"/><rect x="742" y="168" width="3" height="3"/></g>
+              <!-- live weather (weather-fx.js) -->
+              <g id="wx-window"></g>
+            </g>
+            <path d="M700 44 V186 M634 114 H766" stroke="#0c0824" stroke-width="4"/>
+          </g>
+
+          <!-- Token machine -->
+          <g class="tokens">
+            <rect x="690" y="250" width="84" height="200" rx="8" fill="#2c2266" stroke="#ffd24d" stroke-width="2"/>
+            <rect x="702" y="266" width="60" height="38" rx="4" fill="#0f0c2e"/>
+            <circle cx="732" cy="285" r="11" fill="none" stroke="#ffd24d" stroke-width="3"/>
+            <path d="M732 279 v12" stroke="#ffd24d" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="712" y="320" width="40" height="8" rx="4" fill="#0f0c2e"/>
+            <rect x="716" y="390" width="32" height="26" rx="4" fill="#0f0c2e" stroke="#4ff0ff" stroke-width="1.5"/>
+          </g>
+
+          <!-- Carpet and the glow under the cabinets -->
+          <rect y="420" width="800" height="140" fill="url(#carpet)"/>
+          <rect y="420" width="800" height="6" fill="#0a0820"/>
+          <ellipse cx="190" cy="500" rx="120" ry="34" fill="url(#pool2)"/>
+          <ellipse cx="370" cy="500" rx="120" ry="34" fill="url(#pool)"/>
+          <ellipse cx="550" cy="500" rx="120" ry="34" fill="url(#pool2)"/>
+
+          <!-- the room dims with the day; neon keeps its own light -->
+          <rect width="800" height="560" class="shade"/>
+        </svg>
+
+        <!-- Three cabinets: tap one to play -->
+        <div class="cabinets">
+          <button class="cabinet" type="button" data-game="bug" style="--neon: #7cf7c4">
+            <svg viewBox="0 0 100 200" aria-hidden="true">
+              <path class="body" d="M10 196 V70 L4 40 V14 Q4 6 12 6 H88 Q96 6 96 14 V40 L90 70 V196 Z"/>
+              <rect class="marquee" x="10" y="12" width="80" height="24" rx="3"/>
+              <rect class="bezel" x="14" y="44" width="72" height="58" rx="5"/>
+              <g class="screen-art">
+                <rect x="20" y="50" width="60" height="46" rx="2" fill="#0b1a2a"/>
+                <g fill="#2d7f6c"><rect x="24" y="55" width="26" height="3"/><rect x="28" y="62" width="34" height="3"/><rect x="28" y="69" width="20" height="3"/><rect x="24" y="76" width="30" height="3"/><rect x="28" y="83" width="38" height="3"/></g>
+                <g class="crawl" transform="translate(60 74)"><ellipse rx="6" ry="8" fill="#7cf7c4"/><circle cy="-9" r="3.5" fill="#7cf7c4"/><path d="M-6 -3 h-5 M-6 3 h-5 M6 -3 h5 M6 3 h5" stroke="#7cf7c4" stroke-width="1.6"/></g>
+              </g>
+              <path class="panel" d="M8 112 H92 L98 134 H2 Z"/>
+              <circle cx="28" cy="120" r="5" class="stick"/><path d="M28 120 v-9" class="stick-rod"/>
+              <circle cx="60" cy="123" r="4" class="btn-a"/><circle cx="74" cy="121" r="4" class="btn-b"/>
+              <rect class="door" x="36" y="150" width="28" height="30" rx="3"/><rect class="slot" x="46" y="158" width="8" height="2.5" rx="1"/>
+            </svg>
+            <span class="cab-name" data-i18n="arcade.bug">Bug Squash</span>
+          </button>
+          <button class="cabinet" type="button" data-game="memory" style="--neon: #ff4fd8">
+            <svg viewBox="0 0 100 200" aria-hidden="true">
+              <path class="body" d="M10 196 V70 L4 40 V14 Q4 6 12 6 H88 Q96 6 96 14 V40 L90 70 V196 Z"/>
+              <rect class="marquee" x="10" y="12" width="80" height="24" rx="3"/>
+              <rect class="bezel" x="14" y="44" width="72" height="58" rx="5"/>
+              <g class="screen-art">
+                <rect x="20" y="50" width="60" height="46" rx="2" fill="#1a0b2a"/>
+                <g fill="#5b2a7a"><rect x="24" y="54" width="14" height="18" rx="2"/><rect x="43" y="54" width="14" height="18" rx="2"/><rect x="24" y="75" width="14" height="18" rx="2"/><rect x="62" y="75" width="14" height="18" rx="2"/></g>
+                <g class="flip-a"><rect x="62" y="54" width="14" height="18" rx="2" fill="#ff4fd8"/><path d="M66 60 l3 3 l3 -3 M69 63 v5" stroke="#1a0b2a" stroke-width="1.6" fill="none"/></g>
+                <g class="flip-b"><rect x="43" y="75" width="14" height="18" rx="2" fill="#ff4fd8"/><path d="M47 81 l3 3 l3 -3 M50 84 v5" stroke="#1a0b2a" stroke-width="1.6" fill="none"/></g>
+              </g>
+              <path class="panel" d="M8 112 H92 L98 134 H2 Z"/>
+              <circle cx="28" cy="120" r="5" class="stick"/><path d="M28 120 v-9" class="stick-rod"/>
+              <circle cx="60" cy="123" r="4" class="btn-a"/><circle cx="74" cy="121" r="4" class="btn-b"/>
+              <rect class="door" x="36" y="150" width="28" height="30" rx="3"/><rect class="slot" x="46" y="158" width="8" height="2.5" rx="1"/>
+            </svg>
+            <span class="cab-name" data-i18n="arcade.memory">Memory Match</span>
+          </button>
+          <button class="cabinet" type="button" data-game="hex" style="--neon: #ffd24d">
+            <svg viewBox="0 0 100 200" aria-hidden="true">
+              <path class="body" d="M10 196 V70 L4 40 V14 Q4 6 12 6 H88 Q96 6 96 14 V40 L90 70 V196 Z"/>
+              <rect class="marquee" x="10" y="12" width="80" height="24" rx="3"/>
+              <rect class="bezel" x="14" y="44" width="72" height="58" rx="5"/>
+              <g class="screen-art">
+                <rect x="20" y="50" width="60" height="46" rx="2" fill="#1f1830"/>
+                <g stroke="#1f1830" stroke-width="1.2">
+                  <path d="M42 62 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#ff8a7a"/>
+                  <path d="M54 62 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#7cf7c4"/>
+                  <path d="M36 73 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#6fc3ff"/>
+                  <path d="M48 73 l6 -4 l6 4 v7 l-6 4 l-6 -4z" class="pulse" fill="#ffd24d"/>
+                  <path d="M60 73 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#ff8a7a"/>
+                  <path d="M42 84 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#c38bff"/>
+                  <path d="M54 84 l6 -4 l6 4 v7 l-6 4 l-6 -4z" fill="#6fc3ff"/>
+                </g>
+              </g>
+              <path class="panel" d="M8 112 H92 L98 134 H2 Z"/>
+              <circle cx="28" cy="120" r="5" class="stick"/><path d="M28 120 v-9" class="stick-rod"/>
+              <circle cx="60" cy="123" r="4" class="btn-a"/><circle cx="74" cy="121" r="4" class="btn-b"/>
+              <rect class="door" x="36" y="150" width="28" height="30" rx="3"/><rect class="slot" x="46" y="158" width="8" height="2.5" rx="1"/>
+            </svg>
+            <span class="cab-name" data-i18n="arcade.hex">Hex Mini</span>
+          </button>
+        </div>
+      </div>
+      <div class="under">
+        <p class="wx-tag" hidden><span class="wx-dot" aria-hidden="true"></span><span class="wx-text"></span></p>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="games-title">
+      <h2 class="panel-title" id="games-title" data-i18n="arcade.pick">Pick a cabinet</h2>
+      <ul class="games">
+        <li class="game-card" data-game="bug">
+          <span class="gc-name" data-i18n="arcade.bug">Bug Squash</span>
+          <span class="gc-desc" data-i18n="arcade.bug_desc">Bugs crawl over the code. Tap them before they get away.</span>
+          <span class="gc-best"><span class="gc-best-l" data-i18n="arcade.best">Best</span> <span class="gc-best-v"></span></span>
+          <button class="gc-play" type="button" data-game="bug" data-i18n="arcade.play">Play</button>
+        </li>
+        <li class="game-card" data-game="memory">
+          <span class="gc-name" data-i18n="arcade.memory">Memory Match</span>
+          <span class="gc-desc" data-i18n="arcade.memory_desc">Sixteen cards, eight pairs of things we build with.</span>
+          <span class="gc-best"><span class="gc-best-l" data-i18n="arcade.best">Best</span> <span class="gc-best-v"></span></span>
+          <button class="gc-play" type="button" data-game="memory" data-i18n="arcade.play">Play</button>
+        </li>
+        <li class="game-card" data-game="hex">
+          <span class="gc-name" data-i18n="arcade.hex">Hex Mini</span>
+          <span class="gc-desc" data-i18n="arcade.hex_desc">A small taste of Hex Stack Sort.</span>
+          <span class="gc-best"><span class="gc-best-l" data-i18n="arcade.best">Best</span> <span class="gc-best-v"></span></span>
+          <button class="gc-play" type="button" data-game="hex" data-i18n="arcade.play">Play</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog class="game" aria-labelledby="game-title">
+    <div class="g-head">
+      <h2 class="g-title" id="game-title"></h2>
+      <button class="g-close" type="button" data-i18n-label="arcade.close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <dl class="hud"></dl>
+    <p class="g-how"></p>
+    <div class="g-stage"></div>
+    <div class="g-end" hidden>
+      <p class="g-result" role="status"></p>
+      <p class="g-newbest" data-i18n="arcade.new_best" hidden>New best!</p>
+      <div class="g-full" hidden>
+        <a class="g-full-link" href="https://hex-stack-sort.web.app/" target="_blank" rel="noopener" data-i18n="arcade.full_game">Get the full game</a>
+        <span class="g-full-note" data-i18n="arcade.full_game_note">Hex Stack Sort by IS-TECH: more boards and new shapes, launching soon.</span>
+      </div>
+      <div class="g-actions">
+        <button class="g-again" type="button" data-i18n="arcade.again">Play again</button>
+        <button class="g-done" type="button" data-i18n="arcade.close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="isfoot">
+    <div class="isfoot-in">
+      <span lang="en">&copy; 2026 IS-TECH. App, Web &amp; Custom Software Development.</span>
+      <nav aria-label="Footer">
+        <a href="/" lang="en">IS-TECH home</a>
+        <a href="/#contact" lang="en">Contact</a>
+        <a href="../privacy.html" data-i18n="privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

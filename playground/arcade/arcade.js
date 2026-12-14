@@ -1,0 +1,163 @@
+// Arcade page: the living world, the cabinets, the game dialog and best scores.
+import { initWorld, getWorld } from '../assets/world.js';
+import { getStrings } from '../assets/i18n.js';
+import { readBest, better } from '../assets/arcade-core.js';
+import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
+
+const BEST = 'pg-arcade';
+const MODULES = { bug: './games/bug-squash.js', memory: './games/memory.js', hex: './games/hex-mini.js' };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+let lang = 'en';
+let t = {};
+let best = (() => { try { return readBest(localStorage.getItem(BEST)); } catch { return readBest(null); } })();
+const saveBest = () => { try { localStorage.setItem(BEST, JSON.stringify(best)); } catch { /* ignore */ } };
+
+const $ = (s, root = document) => root.querySelector(s);
+const dialog = $('dialog.game');
+const stage = $('.g-stage');
+const hudEl = $('.hud');
+const endEl = $('.g-end');
+
+// ---------- text helpers ----------
+const s = (key) => t[key] ?? key;
+const fmt = (n) => new Intl.NumberFormat(lang === 'bn' ? 'bn-BD' : 'en-US').format(n);
+function fmtTime(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  return `${fmt(Math.floor(sec / 60))}:${fmt(sec % 60).padStart(2, fmt(0))}`;
+}
+const tpl = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+function bestText(game) {
+  if (game === 'memory') {
+    return best.memory ? tpl(s('arcade.memory_result'), { moves: fmt(best.memory.moves), time: fmtTime(best.memory.ms) }) : s('arcade.no_best');
+  }
+  const v = best[game];
+  if (!v) return s('arcade.no_best');
+  return game === 'bug' ? tpl(s('arcade.bug_result'), { n: fmt(v) }) : tpl(s('arcade.hex_result'), { n: fmt(v) });
+}
+
+function renderList() {
+  for (const card of document.querySelectorAll('.game-card')) {
+    $('.gc-best-v', card).textContent = bestText(card.dataset.game);
+  }
+}
+
+// ---------- HUD: label/value pairs, only touched when something changed ----------
+let hudCache = '';
+function hud(items) {
+  const key = JSON.stringify(items);
+  if (key === hudCache) return;
+  hudCache = key;
+  const rows = items.map(([label, value]) => {
+    const div = document.createElement('div');
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = s(label);
+    dd.textContent = value;
+    div.append(dt, dd);
+    return div;
+  });
+  hudEl.replaceChildren(...rows);
+}
+
+// ---------- game dialog ----------
+let game = null; // which game is open
+let run = null; // the running round: { stop, pause?, resume? }
+let opener = null;
+
+function showHeader() {
+  if (!game) return;
+  $('.g-title').textContent = s(`arcade.${game}`);
+  $('.g-how').textContent = s(`arcade.${game}_how`);
+}
+
+async function startRound() {
+  run?.stop();
+  run = null;
+  hudCache = '';
+  endEl.hidden = true;
+  stage.hidden = false;
+  $('.g-how').hidden = false;
+  stage.replaceChildren();
+  const mod = await import(MODULES[game]);
+  if (!dialog.open) return;
+  run = mod.start(stage, {
+    s, fmt, fmtTime, tpl, hud, rand: Math.random,
+    reduced: reduced.matches,
+    best: () => best[game],
+    end: finish,
+  });
+}
+
+function finish(result) {
+  run = null;
+  const isNew = better(game, best[game], result.value);
+  if (isNew) { best[game] = result.value; saveBest(); renderList(); }
+  $('.g-result').textContent = result.text;
+  $('.g-newbest').hidden = !isNew;
+  $('.g-full').hidden = game !== 'hex';
+  $('.g-how').hidden = true;
+  stage.hidden = !result.keepStage;
+  endEl.hidden = false;
+  $('.g-again').focus();
+}
+
+function openGame(name, from) {
+  game = name;
+  opener = from;
+  dialog.dataset.game = name;
+  showHeader();
+  dialog.showModal();
+  startRound();
+}
+
+dialog.addEventListener('close', () => {
+  run?.stop();
+  run = null;
+  stage.replaceChildren();
+  hudEl.replaceChildren();
+  hudCache = '';
+  game = null;
+  opener?.focus({ preventScroll: true });
+});
+$('.g-close').addEventListener('click', () => dialog.close());
+$('.g-done').addEventListener('click', () => dialog.close());
+$('.g-again').addEventListener('click', () => startRound());
+// a tap on the dimmed backdrop closes too
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+for (const b of document.querySelectorAll('[data-game]:is(.cabinet, .gc-play)')) {
+  b.addEventListener('click', () => openGame(b.dataset.game, b));
+}
+
+// rounds pause while the tab is hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) run?.pause?.(); else run?.resume?.();
+});
+
+// ---------- the world ----------
+const windowSky = mountWeather(document.getElementById('wx-window'), { box: { x: 634, y: 44, w: 132, h: 142 }, room: 'reading' });
+
+document.addEventListener('world:change', async (e) => {
+  windowSky.set(e.detail.sky, e.detail.phase);
+  const other = e.detail.lang === 'bn' ? 'en' : 'bn';
+  for (const b of document.querySelectorAll('[data-lang-toggle]')) {
+    b.textContent = other === 'bn' ? 'বাংলা' : 'EN';
+    b.lang = other;
+  }
+  if (e.detail.lang !== lang || !Object.keys(t).length) {
+    lang = e.detail.lang;
+    try { t = await getStrings(lang); } catch { /* keep what we have */ }
+    renderList();
+    showHeader();
+    hudCache = '';
+    run?.relabel?.();
+  }
+  renderWeatherTag(document.querySelector('.wx-tag'), e.detail, t);
+});
+
+await initWorld();
+lang = getWorld().lang;
+try { t = await getStrings(lang); } catch { /* HTML defaults stay */ }
+renderList();
