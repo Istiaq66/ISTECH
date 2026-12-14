@@ -180,6 +180,7 @@ button { font: inherit; }
 @keyframes pace { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
 .kitty.leaping .leg.front { transform: rotate(38deg); }
 .kitty.leaping .leg.back { transform: rotate(-38deg); }
+.sit .tail { animation: none; } /* wrapped round its paws */
 .sit .head { transform-box: fill-box; transform-origin: 50% 80%; transition: transform 0.25s ease; }
 .sit .paw { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.25s ease; }
 .sit :is(.eyes-shut, .mouth) { display: none; }
@@ -188,7 +189,7 @@ button { font: inherit; }
 .kitty[data-pose="look"] .sit .head { transform: rotate(-14deg) translateX(-2px); }
 .kitty[data-pose="groom"] .sit .head { transform: rotate(16deg); }
 .kitty[data-pose="groom"] .sit .paw { animation: lick 0.5s ease-in-out infinite alternate; }
-@keyframes lick { from { transform: rotate(150deg); } to { transform: rotate(166deg); } }
+@keyframes lick { from { transform: rotate(158deg); } to { transform: rotate(174deg); } }
 .kitty[data-pose="blink"] .sit .eyes-open { animation: blink-open 2.4s ease-in-out both; }
 .kitty[data-pose="blink"] .sit .eyes-shut { display: inline; animation: blink-shut 2.4s ease-in-out both; }
 @keyframes blink-open { 25%, 70% { opacity: 0; } }

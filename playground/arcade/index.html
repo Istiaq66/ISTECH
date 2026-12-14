@@ -422,59 +422,76 @@
           <!-- the arcade cat: its own layer, so it can walk on the cabinet tops (cat.js moves it) -->
           <svg class="scene-svg cat-layer" viewBox="0 0 1400 560" preserveAspectRatio="none" aria-hidden="true">
             <defs>
+              <!-- the head, facing us; each pose adds its own eyes -->
               <g id="kh">
-                <path d="M-8 -6 l2 -13 l8 8 z M6 -9 l6 -11 l3 12 z" fill="#e8a25a"/>
-                <circle r="11" fill="#e8a25a"/>
-                <path d="M-2 5 l1.6 1.6 l1.6 -1.6" stroke="#b8325a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M-11 -3 L-10 -17 L-2 -10 Z M11 -3 L10 -17 L2 -10 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M-9.2 -6 L-8.8 -13.5 L-4 -9.5 Z M9.2 -6 L8.8 -13.5 L4 -9.5 Z" fill="#f2a3a8"/>
+                <path d="M-13 1 C-13 -8 -7 -12 0 -12 C7 -12 13 -8 13 1 C13 7 7 10.5 0 10.5 C-7 10.5 -13 7 -13 1 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M-3 -11.4 l1 4 M0 -12 v4.4 M3 -11.4 l-1 4" stroke="#b8692e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                <ellipse cy="4.6" rx="5.6" ry="4.2" fill="#fff4e6"/>
+                <path d="M-1.7 2 h3.4 l-1.7 1.9 z" fill="#e86b8a"/>
+                <path d="M0 3.9 v0.9 M0 4.8 q-1.5 1.5 -2.8 0.4 M0 4.8 q1.5 1.5 2.8 0.4" stroke="#4a2a14" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <path d="M-6 4.2 h-8 M-6 5.8 l-7 2.2 M6 4.2 h8 M6 5.8 l7 2.2" stroke="#fff4e6" stroke-width="0.6" opacity="0.85"/>
               </g>
+              <g id="ke-open">
+                <ellipse cx="-4.6" cy="-2" rx="2.5" ry="2.9" fill="#b9d65a" stroke="#4a2a14" stroke-width="0.7" stroke-linejoin="round"/>
+                <ellipse cx="4.6" cy="-2" rx="2.5" ry="2.9" fill="#b9d65a" stroke="#4a2a14" stroke-width="0.7" stroke-linejoin="round"/>
+                <ellipse cx="-4.6" cy="-2" rx="0.9" ry="2.2" fill="#2b1a0e"/><ellipse cx="4.6" cy="-2" rx="0.9" ry="2.2" fill="#2b1a0e"/>
+                <circle cx="-3.9" cy="-3.1" r="0.7" fill="#fff"/><circle cx="5.3" cy="-3.1" r="0.7" fill="#fff"/>
+              </g>
+              <path id="ke-shut" d="M-7.2 -2 q2.6 2.2 5.2 0 M2 -2 q2.6 2.2 5.2 0" stroke="#4a2a14" stroke-width="1.3" fill="none" stroke-linecap="round"/>
             </defs>
             <g class="kitty" data-pose="curl" style="transform: translate(1338px, 522px)">
               <g class="face">
-                <g class="pose curl" transform="translate(-1338 -522)">
-                  <path class="tail" d="M1368 516 q22 -4 14 -22 q-4 -8 -12 -4" stroke="#e8a25a" stroke-width="7" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="1342" cy="508" rx="34" ry="17" fill="#e8a25a"/>
-                  <path d="M1326 496 q8 6 4 18 M1344 492 q6 8 2 20 M1360 498 q4 6 0 14" stroke="#c97f3a" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <g class="head">
-                    <path d="M1300 492 l4 -14 l9 9 z M1318 488 l7 -12 l4 13 z" fill="#e8a25a"/>
-                    <circle cx="1314" cy="500" r="14" fill="#e8a25a"/>
-                    <g class="asleep" stroke="#3b2414" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M1305 499 q3 3 6 0 M1316 499 q3 3 6 0"/></g>
-                    <g class="awake" fill="#3b2414"><circle cx="1308" cy="498" r="2.2"/><circle cx="1320" cy="498" r="2.2"/></g>
-                    <path d="M1312 505 l2 2 l2 -2" stroke="#b8325a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <g class="pose curl">
+                  <path d="M-30 -2 C-34 -19 -14 -31 6 -31 C27 -31 37 -19 35 -6 C33 2 20 4 0 4 C-20 4 -28 3 -30 -2 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M-3 -30 q4 8 1 16 M9 -30 q4 8 1 16 M21 -26 q3 7 0 13" stroke="#b8692e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <g class="tail"><path d="M33 -6 C30 7 -8 9 -24 3" stroke="#4a2a14" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="M33 -6 C30 7 -8 9 -24 3" stroke="#e8a25a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M33 -6 C30 7 -8 9 -24 3" stroke="#b8692e" stroke-width="5" stroke-dasharray="3 6" fill="none" stroke-linecap="butt"/></g>
+                  <ellipse cx="-22" cy="1" rx="4.4" ry="2.6" fill="#fff4e6" stroke="#4a2a14" stroke-width="0.9" stroke-linejoin="round"/><ellipse cx="-13" cy="2" rx="4.4" ry="2.6" fill="#fff4e6" stroke="#4a2a14" stroke-width="0.9" stroke-linejoin="round"/>
+                  <g transform="translate(-24 -13)">
+                    <g class="head">
+                      <g transform="rotate(-10)"><use href="#kh"/><use class="asleep" href="#ke-shut"/><use class="awake" href="#ke-open"/></g>
+                    </g>
                   </g>
-                  <g class="zzz" fill="#c9b6ff"><text x="1292" y="470" font-size="14">z</text><text x="1280" y="454" font-size="11">z</text></g>
+                  <g class="zzz" fill="#c9b6ff"><text x="-36" y="-40" font-size="14">z</text><text x="-48" y="-54" font-size="11">z</text></g>
                 </g>
                 <g class="pose stand">
-                  <path class="tail" d="M24 -24 q14 -4 14 -22 q0 -8 6 -10" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <rect class="leg back b" x="15" y="-17" width="6" height="17" rx="3" fill="#cf8a48"/>
-                  <rect class="leg front a" x="-19" y="-17" width="6" height="17" rx="3" fill="#cf8a48"/>
-                  <ellipse cx="0" cy="-22" rx="27" ry="11" fill="#e8a25a"/>
-                  <path d="M-6 -31 q3 6 1 12 M4 -32 q3 6 1 13 M14 -30 q2 5 0 10" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  <rect class="leg back a" x="9" y="-17" width="6" height="17" rx="3" fill="#e8a25a"/>
-                  <rect class="leg front b" x="-25" y="-17" width="6" height="17" rx="3" fill="#e8a25a"/>
-                  <g transform="translate(-32 -36)"><use href="#kh"/><g fill="#3b2414"><circle cx="-5" cy="-1" r="1.9"/><circle cx="4" cy="-1" r="1.9"/></g></g>
+                  <g class="tail"><path d="M26 -26 C40 -30 43 -48 35 -57" stroke="#4a2a14" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M26 -26 C40 -30 43 -48 35 -57" stroke="#e8a25a" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M26 -26 C40 -30 43 -48 35 -57" stroke="#b8692e" stroke-width="4.4" stroke-dasharray="3 6" fill="none" stroke-linecap="butt"/></g>
+                  <g transform="translate(17 -17)"><g class="leg back b"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#cf8a48" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+                  <g transform="translate(-16 -17)"><g class="leg front a"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#cf8a48" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.6 11 h5.2 l-0.2 3 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#fff4e6"/></g></g>
+                  <path d="M-25 -24 C-25 -32 -14 -34 -2 -33 C10 -33 22 -34 27 -27 C31 -20 27 -13 18 -13 L-14 -13 C-22 -13 -26 -18 -25 -24 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M-6 -33 q2 6 0 10 M2 -33.4 q2 6 0 11 M10 -33.4 q2 6 0 10 M18 -32 q2 5 0 9" stroke="#b8692e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="-21" cy="-19" rx="4.6" ry="5.6" fill="#fff4e6"/>
+                  <g transform="translate(11 -17)"><g class="leg back a"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+                  <g transform="translate(-22 -17)"><g class="leg front b"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.6 11 h5.2 l-0.2 3 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#fff4e6"/></g></g>
+                  <path d="M5 -23 C5 -31 21 -33 24 -22 C26 -15 21 -11 15 -11 C9 -11 5 -15 5 -23 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M12 -27 q3 4 1 9 M18 -27 q3 4 1 8" stroke="#b8692e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <g transform="translate(-30 -37)"><use href="#kh"/><use href="#ke-open"/></g>
                 </g>
                 <g class="pose stretch">
-                  <path class="tail" d="M22 -32 q12 -10 8 -28" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <rect x="18" y="-26" width="6" height="26" rx="3" fill="#cf8a48"/>
-                  <ellipse cx="0" cy="-20" rx="28" ry="10" fill="#e8a25a" transform="rotate(-16 0 -20)"/>
-                  <path d="M-4 -26 q3 5 1 11 M8 -30 q3 5 1 11" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  <rect x="11" y="-24" width="6" height="24" rx="3" fill="#e8a25a"/>
-                  <path d="M-18 -9 L-44 -3 M-16 -6 L-40 -1" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <g transform="translate(-36 -15)"><use href="#kh"/><path d="M-7 -1 q2 2 4 0 M2 -1 q2 2 4 0" stroke="#3b2414" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cy="8" rx="3" ry="2.8" fill="#3b2414"/></g>
+                  <g class="tail"><path d="M24 -34 C34 -44 35 -58 28 -65" stroke="#4a2a14" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M24 -34 C34 -44 35 -58 28 -65" stroke="#e8a25a" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M24 -34 C34 -44 35 -58 28 -65" stroke="#b8692e" stroke-width="4.4" stroke-dasharray="3 6" fill="none" stroke-linecap="butt"/></g>
+                  <g transform="translate(20 -24)"><g class="leg"><path d="M-3 0 h6 l-0.6 21 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#cf8a48" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+                  <g transform="rotate(-15 0 -22)"><path d="M-25 -24 C-25 -32 -14 -34 -2 -33 C10 -33 22 -34 27 -27 C31 -20 27 -13 18 -13 L-14 -13 C-22 -13 -26 -18 -25 -24 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-4 -33 q2 6 0 10 M5 -33.4 q2 6 0 11 M14 -33 q2 5 0 10" stroke="#b8692e" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+                  <g transform="translate(13 -22)"><g class="leg"><path d="M-3 0 h6 l-0.6 19 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+                  <path d="M-18 -10 L-45 -3.5 M-15 -7.5 L-40 -1.5" stroke="#4a2a14" stroke-width="7.4" fill="none" stroke-linecap="round"/>
+                  <path d="M-18 -10 L-45 -3.5 M-15 -7.5 L-40 -1.5" stroke="#e8a25a" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="-45" cy="-3" rx="3.6" ry="2.4" fill="#fff4e6" stroke="#4a2a14" stroke-width="0.8" stroke-linejoin="round"/><ellipse cx="-40" cy="-1" rx="3.6" ry="2.4" fill="#fff4e6" stroke="#4a2a14" stroke-width="0.8" stroke-linejoin="round"/>
+                  <g transform="translate(-35 -16) rotate(12)"><use href="#kh"/><use href="#ke-shut"/><ellipse cy="6.6" rx="2.8" ry="3.2" fill="#7a2f3a"/><ellipse cy="8.2" rx="1.8" ry="1.3" fill="#e86b8a"/></g>
                 </g>
                 <g class="pose sit">
-                  <path class="tail" d="M18 -4 q-2 7 -26 5" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="6" cy="-14" rx="17" ry="14" fill="#e8a25a"/>
-                  <ellipse cx="-6" cy="-26" rx="11" ry="17" fill="#e8a25a"/>
-                  <path d="M6 -24 q4 6 2 12 M14 -20 q3 5 1 10" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  <rect x="-14" y="-18" width="6" height="18" rx="3" fill="#cf8a48"/>
-                  <rect class="paw" x="-6" y="-18" width="6" height="18" rx="3" fill="#e8a25a"/>
-                  <g transform="translate(-8 -46)">
+                  <path d="M-2 -2 C-5 -18 4 -31 14 -27 C25 -23 25 -6 19 0 H-2 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M10 -24 q3 5 1 10 M16 -20 q3 4 1 9" stroke="#b8692e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M-16 0 C-19 -14 -16 -30 -6 -36 C2 -39 9 -30 8 -18 C8 -8 6 -2 4 0 Z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M-12.5 -6 C-14 -16 -12 -27 -6.5 -31 C-2 -26 -2.5 -14 -4.5 -5 Z" fill="#fff4e6"/>
+                  <g transform="translate(-11 -17)"><g class="far"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#cf8a48" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.6 11 h5.2 l-0.2 3 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#fff4e6"/></g></g>
+                  <g transform="translate(-3 -17)"><g class="paw"><path d="M-3 0 h6 l-0.6 14 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#e8a25a" stroke="#4a2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.6 11 h5.2 l-0.2 3 q0 3 -2.4 3 q-2.4 0 -2.4 -3 z" fill="#fff4e6"/></g></g>
+                  <g class="tail"><path d="M18 -2 C13 6 -12 5 -21 0" stroke="#4a2a14" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="M18 -2 C13 6 -12 5 -21 0" stroke="#e8a25a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 -2 C13 6 -12 5 -21 0" stroke="#b8692e" stroke-width="5" stroke-dasharray="3 6" fill="none" stroke-linecap="butt"/></g>
+                  <g transform="translate(-6 -45)">
                     <g class="head">
                       <use href="#kh"/>
-                      <g class="eyes-open" fill="#3b2414"><circle cx="-5" cy="-1" r="1.9"/><circle cx="4" cy="-1" r="1.9"/></g>
-                      <path class="eyes-shut" d="M-7 -1 q2 2 4 0 M2 -1 q2 2 4 0" stroke="#3b2414" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                      <ellipse class="mouth" cy="8" rx="2.6" ry="2.4" fill="#3b2414"/>
+                      <use class="eyes-open" href="#ke-open"/>
+                      <use class="eyes-shut" href="#ke-shut"/>
+                      <g class="mouth"><ellipse cy="6.4" rx="2.6" ry="2.8" fill="#7a2f3a"/><ellipse cy="7.8" rx="1.6" ry="1.1" fill="#e86b8a"/></g>
                     </g>
                   </g>
                 </g>
