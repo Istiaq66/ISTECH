@@ -123,8 +123,9 @@ checks this).
 
 ### Arcade
 
-`playground/arcade/`: a neon arcade room with three short original games, opened
-from cabinets in the picture or the list beside it:
+`playground/arcade/`: a neon arcade room with seven short original games, opened
+from cabinets in the picture or the list under it. The room is a wide picture that
+pans sideways on phones (arrow buttons or a swipe):
 
 - **Bug Squash** (`games/bug-squash.js`): tap bugs crawling over a code editor;
   one minute, faster every 15 seconds. With reduced motion the bugs sit still.
@@ -133,11 +134,27 @@ from cabinets in the picture or the list beside it:
 - **Hex Mini** (`games/hex-mini.js`): a small taste of Hex Stack Sort. Neighbours
   with the same top colour merge, ten of a colour clear; reach 60 before the
   board fills. Ends with a link to https://hex-stack-sort.web.app/.
+- **Firewall** (`games/firewall.js`): a brick breaker; six hand-made levels, then
+  generated ones; multi-ball, wide-paddle and slow-ball power-ups; three lives.
+- **Rickshaw Rush** (`games/rickshaw.js`): three lanes, buses, cows, potholes and
+  taka coins; every row leaves a free lane; rain and night follow the real sky.
+- **Carrom** (`games/carrom.js`): white against the computer's black, plus the
+  queen; pull back to shoot. The computer simulates sampled shots and picks one.
+- **Kite Fight** (`games/kite.js`): fly from a Dhaka rooftop in the visitor's real
+  wind; cross a rival's string and saw fast to cut it. Three kites.
 
-The rules are pure functions in `playground/assets/arcade-core.js`, tested in
-`tests/arcade-core.test.js` (Hex Mini's level is checked for fairness by a
-simulated player). Best scores stay in the browser (`localStorage` key
-`pg-arcade`). No sound.
+The four action games draw on a canvas through `games/engine.js` (fixed-step loop,
+pause while hidden). Their rules are pure modules in `playground/arcade/core/`;
+the first three games' rules are in `playground/assets/arcade-core.js`. All are
+tested in `tests/arcade-*.test.js`.
+
+Every finished round pays **tickets** (`core/economy.js`). Tickets buy prizes at the
+prize counter (they then sit on its shelves), or a go on the claw machine for a
+plush. The LED scoreboard shows the bests and a daily challenge (bonus tickets once
+a day); the token machine gives free tickets once a day. The jukebox, cat, neon
+sign, light switch and posters can be tapped too (`room.js`). Everything is saved
+only in the browser (`localStorage` key `pg-arcade`). Sound and music are
+synthesised in `sound.js`, off until the visitor turns them on (`pg-arcade-sound`).
 
 ### Worker (Cloudflare)
 

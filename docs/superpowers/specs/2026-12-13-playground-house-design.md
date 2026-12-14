@@ -236,6 +236,14 @@ On load, `world.js`:
     Play Store yet, so the link goes to https://hex-stack-sort.web.app/;
     level: radius-2 board, 5 colours, clear 60 tiles.)*
 - Arcade-machine cabinets in the room; tap one to play.
+- *(Owner, 2026-12-14: the first three games were not engaging enough. Added
+  four: **Firewall** (brick breaker), **Rickshaw Rush**, **Carrom** against the
+  computer, and **Kite Fight** in the live wind; the three first games stay. The
+  room became interactive: tickets from every round, a prize counter and claw
+  machine, an LED scoreboard with a daily challenge, a token machine, and
+  tappable jukebox, cat, neon sign, light switch and posters. Optional synthesised
+  sound, off by default. Plan:
+  `docs/superpowers/plans/2026-12-14-playground-stage4b-arcade-plus.md`.)*
 
 ### 7.4 Coffee Room (live, shared)
 - Three rooms: **General**, **Bangla Adda**, **Dev Talk**; up to 30 people
