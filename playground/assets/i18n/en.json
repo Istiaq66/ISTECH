@@ -208,5 +208,13 @@
   "arcade.tap_launch": "Tap to launch",
   "arcade.fw_multi": "Multi-ball!",
   "arcade.fw_wide": "Wide wall!",
-  "arcade.fw_slow": "Slow-mo!"
+  "arcade.fw_slow": "Slow-mo!",
+  "arcade.rickshaw": "Rickshaw Rush",
+  "arcade.rickshaw_desc": "Pedal down a busy street: dodge buses, hop potholes, grab taka coins.",
+  "arcade.rickshaw_how": "Swipe or tap the sides to change lane. Swipe up or tap the middle to hop potholes and cows. Buses can't be hopped.",
+  "arcade.rickshaw_result": "{n} points · {m} m pedalled",
+  "arcade.rickshaw_controls": "Sides: change lane · Middle: hop",
+  "arcade.tap_start": "Tap to start",
+  "arcade.coins": "Coins",
+  "arcade.close_call": "Close call!"
 }

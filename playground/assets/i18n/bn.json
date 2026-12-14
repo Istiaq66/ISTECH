@@ -208,5 +208,13 @@
   "arcade.tap_launch": "ছুঁয়ে বল ছাড়ুন",
   "arcade.fw_multi": "অনেক বল!",
   "arcade.fw_wide": "চওড়া দেয়াল!",
-  "arcade.fw_slow": "ধীরগতি!"
+  "arcade.fw_slow": "ধীরগতি!",
+  "arcade.rickshaw": "রিকশা দৌড়",
+  "arcade.rickshaw_desc": "ব্যস্ত রাস্তায় প্যাডেল মারুন: বাস এড়ান, গর্ত লাফিয়ে পার হন, টাকার কয়েন কুড়ান।",
+  "arcade.rickshaw_how": "লেন বদলাতে পাশে সোয়াইপ করুন বা দুই পাশে ছুঁয়ে দিন। গর্ত আর গরু লাফিয়ে পার হতে ওপরে সোয়াইপ করুন বা মাঝখানে ছুঁয়ে দিন। বাস লাফিয়ে পার হওয়া যায় না।",
+  "arcade.rickshaw_result": "{n} পয়েন্ট · {m} মিটার পথ",
+  "arcade.rickshaw_controls": "পাশে: লেন বদল · মাঝে: লাফ",
+  "arcade.tap_start": "শুরু করতে ছুঁয়ে দিন",
+  "arcade.coins": "কয়েন",
+  "arcade.close_call": "অল্পের জন্য!"
 }
