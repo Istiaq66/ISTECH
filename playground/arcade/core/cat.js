@@ -6,9 +6,9 @@ export const HOME = { x: 1338, y: 522 }; // on the cushion
 export const SPOTS = {
   token: { x: 1230, y: 328 }, // top of the token machine
   juke: { x: 1126, y: 328 }, // top of the jukebox arch
-  ledge: { x: 1044, y: 362 }, // the east end of the cabinet tops
+  ledge: { x: 1044, y: 377 }, // the east end of the cabinet tops
 };
-export const LEDGE = { min: 380, max: 1044, y: 362 }; // the cabinet tops, end to end
+export const LEDGE = { min: 380, max: 1044, y: 377 }; // the cabinet tops, end to end
 export const WALK = 0.08; // scene units a millisecond (an unhurried cat)
 
 const pick = (list, rand) => list[Math.min(list.length - 1, Math.floor(rand() * list.length))];

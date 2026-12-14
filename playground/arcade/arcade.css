@@ -287,6 +287,8 @@ button { font: inherit; }
 .bounce { animation: bounce 1.6s ease-in-out infinite; }
 @keyframes bounce { 50% { transform: translate(10px, -18px); } }
 .weave { animation: weave 2.4s ease-in-out infinite; }
+.march { animation: march 2.2s linear infinite; }
+@keyframes march { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(26px, -22px); opacity: 0; } }
 @keyframes weave { 50% { transform: translateX(40px); } }
 .slide { animation: slide 2.2s ease-in-out infinite; }
 @keyframes slide { 50% { transform: translateX(14px); } }
@@ -314,6 +316,7 @@ button { font: inherit; }
 .game-card[data-game="rickshaw"] { --neon: #ff9a5a; }
 .game-card[data-game="carrom"] { --neon: #e8b46a; }
 .game-card[data-game="kite"] { --neon: #ff6b9a; }
+.game-card[data-game="dokhol"] { --neon: #9dff6b; }
 .gc-name { font-weight: 800; font-size: 1.05rem; }
 .gc-desc { grid-column: 1; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 .gc-best { grid-column: 1; font-size: 0.85rem; color: var(--paper); font-variant-numeric: tabular-nums; }
@@ -438,6 +441,7 @@ dialog.game[data-game="firewall"] { --neon: var(--cyan); }
 dialog.game[data-game="rickshaw"] { --neon: #ff9a5a; }
 dialog.game[data-game="carrom"] { --neon: #e8b46a; }
 dialog.game[data-game="kite"] { --neon: #ff6b9a; }
+dialog.game[data-game="dokhol"] { --neon: #9dff6b; }
 
 /* ---------- Prize counter and scoreboard ---------- */
 dialog.sheet {

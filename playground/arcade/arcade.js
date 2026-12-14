@@ -13,6 +13,7 @@ const SAVE = 'pg-arcade';
 const MODULES = {
   bug: './games/bug-squash.js', memory: './games/memory.js', hex: './games/hex-mini.js',
   firewall: './games/firewall.js', rickshaw: './games/rickshaw.js', carrom: './games/carrom.js', kite: './games/kite.js',
+  dokhol: './games/dokhol.js',
 };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -77,7 +78,7 @@ function bestText(game) {
     return v ? tpl(s('arcade.memory_result'), { moves: fmt(v.moves), time: fmtTime(v.ms) }) : s('arcade.no_best');
   }
   if (!v) return s('arcade.no_best');
-  const key = { bug: 'arcade.bug_result', hex: 'arcade.hex_result', kite: 'arcade.best_cuts' }[game] ?? 'arcade.best_points';
+  const key = { bug: 'arcade.bug_result', hex: 'arcade.hex_result', kite: 'arcade.best_cuts', dokhol: 'arcade.best_maps' }[game] ?? 'arcade.best_points';
   return tpl(s(key), { n: fmt(v) });
 }
 

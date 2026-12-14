@@ -37,6 +37,7 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
     if (t === 'memory' && v && typeof v === 'object') return tpl(s('arcade.memory_result'), { moves: fmt(v.moves), time: fmtTime(v.ms) });
     if (t === 'collectors' || t === 'tickets') return `${fmt(v)} ${s('arcade.tickets').toLowerCase()}`;
     if (t === 'kite') return tpl(s('arcade.best_cuts'), { n: fmt(v) });
+    if (t === 'dokhol') return tpl(s('arcade.best_maps'), { n: fmt(v) });
     return tpl(s('arcade.best_points'), { n: fmt(v) });
   };
 

@@ -164,8 +164,8 @@ test('hallCors allows the site to POST and DELETE with a token; others get nothi
   assert.equal(hallCors('https://evil.example')['Access-Control-Allow-Origin'], undefined);
 });
 
-test('the Hall of Fame has nine tabs: collectors, tickets, then the seven games', () => {
-  assert.equal(TABS.length, 9);
+test('the Hall of Fame has ten tabs: collectors, tickets, then the eight games', () => {
+  assert.equal(TABS.length, 10);
   assert.deepEqual(TABS.slice(0, 2), ['collectors', 'tickets']);
-  assert.ok(TABS.includes('kite') && TABS.includes('memory'));
+  assert.ok(TABS.includes('kite') && TABS.includes('memory') && TABS.includes('dokhol'));
 });
