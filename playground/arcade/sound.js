@@ -78,6 +78,8 @@ const SFX = {
   cut: () => { noise({ d: 0.12, v: 0.3, cutoff: 5000 }); tone({ f: 880, to: 1760, d: 0.18, type: 'triangle', v: 0.3 }); },
   snap: () => { noise({ d: 0.2, v: 0.45, cutoff: 1500 }); tone({ f: 400, to: 100, d: 0.3, type: 'sawtooth', v: 0.25 }); },
   claw: () => tone({ f: 200, to: 420, d: 0.6, type: 'sawtooth', v: 0.15 }),
+  meow: () => { tone({ f: 620, to: 940, d: 0.12, type: 'triangle', v: 0.22 }); tone({ f: 940, to: 520, t: 0.12, d: 0.26, type: 'triangle', v: 0.22 }); },
+  hop: () => noise({ d: 0.05, v: 0.2, cutoff: 500 }),
   purr: () => { for (let i = 0; i < 6; i++) noise({ t: i * 0.11, d: 0.09, v: 0.18, cutoff: 260 }); },
   sign: () => { tone({ f: 120, d: 0.12, type: 'sawtooth', v: 0.12 }); tone({ f: 1500, t: 0.02, d: 0.05, v: 0.08 }); },
   switch: () => { noise({ d: 0.03, v: 0.3, cutoff: 6000 }); },

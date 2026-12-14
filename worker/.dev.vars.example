@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npx wrangler dev`. These are Cloudflare's Turnstile test keys and
+# throwaway values; production secrets are set with `npx wrangler secret put <NAME>`.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+IP_HASH_SALT=dev-salt
+ADMIN_TOKEN=dev-admin

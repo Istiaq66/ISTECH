@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   GAMES, readSave, ticketsFor, record, dailyFor, dailyMet, DAILY_BONUS, PRIZES, PLUSHIES, buy,
-  CLAW_COST, playClaw, BONUS, claimBonus, dateKey,
+  CLAW_COST, playClaw, BONUS, claimBonus, dateKey, recordOffline, applyWallet,
 } from '../playground/arcade/core/economy.js';
 import { seeded } from '../playground/assets/arcade-core.js';
 
@@ -144,4 +144,31 @@ test('the token machine pays once a day', () => {
   assert.equal(claimBonus(r.save, '2026-12-14').ok, false);
   r = claimBonus(r.save, '2026-12-15');
   assert.equal(r.save.tickets, 2 * BONUS);
+});
+
+test('recordOffline keeps a new best but adds no tickets and pays no daily bonus', () => {
+  const save = { ...readSave(null), tickets: 7 };
+  const ch = dailyFor('2026-12-14');
+  const value = ch.game === 'memory' ? { moves: ch.target, ms: 30000 } : ch.target;
+  const next = recordOffline(save, ch.game, value, '2026-12-14');
+  assert.deepEqual(next.best[ch.game], value);
+  assert.equal(next.tickets, 7);
+  assert.deepEqual(next.daily, save.daily);
+});
+
+test('applyWallet takes tickets and prizes from the server and keeps the rest', () => {
+  const save = { ...readSave(null), tickets: 999, prizes: ['tea'], best: { ...readSave(null).best, bug: 12 } };
+  const next = applyWallet(save, { tickets: 40, prizes: ['rocket', 'tiger', 'junk'] });
+  assert.equal(next.tickets, 40);
+  assert.deepEqual(next.prizes, ['rocket', 'tiger']);
+  assert.equal(next.best.bug, 12);
+  assert.equal(applyWallet(save, null), save);
+});
+
+test('readSave keeps a Hall of Fame login only when it is well formed', () => {
+  const hall = { id: 'abc', secret: 'xyz', nick: 'Rafi' };
+  assert.deepEqual(readSave(JSON.stringify({ hall })).hall, hall);
+  assert.equal(readSave(JSON.stringify({ hall: { id: 3, secret: 'x', nick: 'R' } })).hall, null);
+  assert.equal(readSave(JSON.stringify({ hall: 'yes' })).hall, null);
+  assert.equal(readSave(null).hall, null);
 });

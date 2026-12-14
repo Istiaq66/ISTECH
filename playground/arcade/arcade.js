@@ -2,10 +2,12 @@
 // prizes, the daily challenge). The room's objects live in room.js.
 import { initWorld, getWorld } from '../assets/world.js';
 import { getStrings } from '../assets/i18n.js';
-import { readSave, record, dateKey, DAILY_BONUS } from './core/economy.js';
+import { readSave, record, recordOffline, applyWallet, dateKey, DAILY_BONUS } from './core/economy.js';
 import { mountWeather, renderWeatherTag } from '../assets/weather-fx.js';
 import { sfx } from './sound.js';
 import { initRoom } from './room.js';
+import { createHall } from './hall-api.js';
+import { WORKER_ORIGIN, TURNSTILE_SITEKEY } from '../assets/config.js';
 
 const SAVE = 'pg-arcade';
 const MODULES = {
@@ -24,6 +26,35 @@ function commit(next, draw = true) {
   try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch { /* private mode: this visit only */ }
   if (draw) { renderList(); room?.render(); }
 }
+
+// ---------- Hall of Fame (opt-in) ----------
+// A joined player's tickets and prizes live on the server: every reply carries the wallet,
+// which replaces the local copy. Players who never joined never talk to the server here.
+let online = true;
+const api = createHall({
+  base: WORKER_ORIGIN,
+  getAuth: () => save.hall,
+  onGone: () => commit({ ...save, hall: null }),
+});
+const hall = {
+  call: api,
+  joined: () => Boolean(save.hall),
+  online: () => online,
+  // note whether the server answered, and take its wallet if it sent one
+  ranks: null, // the player's place on each board, from /arcade/me
+  apply(r) {
+    const was = online;
+    online = !r?.offline;
+    if (r?.ranks) hall.ranks = r.ranks;
+    if (r?.wallet && save.hall) commit(applyWallet(save, r.wallet));
+    else if (was !== online) room?.render();
+    return r;
+  },
+  async sync() {
+    if (!save.hall) return null;
+    return hall.apply(await api.me());
+  },
+};
 
 const $ = (s, root = document) => root.querySelector(s);
 const dialog = $('dialog.game');
@@ -98,25 +129,61 @@ async function startRound() {
   const mod = await import(MODULES[game]);
   if (!dialog.open || id !== round) return;
   const playing = game;
+  // joined: ask for a round ticket now, so the result can be checked when it comes back
+  const ticket = hall.joined() ? api.round(playing) : null;
   run = mod.start(stage, {
     s, fmt, fmtTime, tpl, hud, sfx, rand: Math.random, sky: () => getWorld()?.sky ?? null,
     reduced: reduced.matches,
     best: () => save.best[playing],
-    end: (result) => { if (id === round && game === playing) { round += 1; finish(result); } },
+    end: (result) => { if (id === round && game === playing) { round += 1; finish(result, ticket); } },
   });
 }
 
-function finish(result) {
-  run = null;
-  const r = record(save, game, result.value, dateKey(new Date()));
-  commit(r.save);
-  if (r.tickets > 0) sfx('ticket');
-  $('.g-result').textContent = result.text;
-  $('.g-newbest').hidden = !r.isBest;
-  $('.g-tix').textContent = tpl(s('arcade.earned'), { n: fmt(r.tickets) });
-  $('.g-tix').hidden = r.tickets === 0;
+function showPay(tickets, daily) {
+  if (tickets > 0) sfx('ticket');
+  $('.g-tix').textContent = tpl(s('arcade.earned'), { n: fmt(tickets) });
+  $('.g-tix').hidden = tickets === 0;
   $('.g-daily').textContent = tpl(s('arcade.daily_bonus'), { n: fmt(DAILY_BONUS) });
-  $('.g-daily').hidden = !r.daily;
+  $('.g-daily').hidden = !daily;
+}
+
+// A joined player's round: the best is kept here, the tickets come from the server.
+async function finishJoined(result, ticket, g) {
+  const key = dateKey(new Date());
+  const next = recordOffline(save, g, result.value, key);
+  const isBest = next.best[g] !== save.best[g];
+  commit(next);
+  $('.g-newbest').hidden = !isBest;
+  $('.g-tix').textContent = '…';
+  $('.g-tix').hidden = false;
+  $('.g-daily').hidden = true;
+  const t = ticket ? await ticket : { offline: true };
+  const r = t?.round
+    ? hall.apply(await api.event({ kind: 'round', round: t.round, game: g, value: result.value, date: key }))
+    : hall.apply(t);
+  if (r?.ok) {
+    if (r.daily) commit({ ...save, daily: { date: key, done: true } });
+    showPay(r.tickets, r.daily);
+    if (r.capped) {
+      $('.g-tix').textContent = tpl(s('arcade.hall_capped'), { n: fmt(r.tickets) });
+      $('.g-tix').hidden = false;
+    }
+    hall.sync();
+    return;
+  }
+  $('.g-tix').textContent = s(r?.offline ? 'arcade.hall_offline_round' : 'arcade.hall_not_counted');
+}
+
+function finish(result, ticket) {
+  run = null;
+  $('.g-result').textContent = result.text;
+  if (ticket && save.hall) finishJoined(result, ticket, game);
+  else {
+    const r = record(save, game, result.value, dateKey(new Date()));
+    commit(r.save);
+    $('.g-newbest').hidden = !r.isBest;
+    showPay(r.tickets, r.daily);
+  }
   $('.g-full').hidden = game !== 'hex';
   $('.g-how').hidden = true;
   stage.hidden = !result.keepStage;
@@ -184,7 +251,11 @@ await initWorld();
 lang = getWorld().lang;
 try { t = await getStrings(lang); } catch { /* HTML defaults stay */ }
 renderList();
-room = initRoom({ getSave: () => save, commit, s, fmt, tpl, bestText, reduced: () => reduced.matches });
+addEventListener('online', () => hall.sync());
+room = initRoom({
+  getSave: () => save, commit, s, fmt, tpl, fmtTime, bestText, reduced: () => reduced.matches, hall, sitekey: TURNSTILE_SITEKEY,
+});
+hall.sync();
 // a link like /playground/arcade/#kite opens that game
 const linked = location.hash.slice(1);
 if (MODULES[linked]) openGame(linked, null);

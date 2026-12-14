@@ -11,7 +11,7 @@
   </script>
   <script src="/playground/assets/early.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arcade — IS-TECH Playground</title>
   <meta name="description" content="Seven small original games in the IS-TECH Playground: Kite Fight, Carrom, Rickshaw Rush, Firewall, Bug Squash, Memory Match and Hex Mini. Win tickets, trade them for prizes.">
@@ -106,6 +106,11 @@
                 <feGaussianBlur stdDeviation="3.2" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
+              <radialGradient id="roomlight" cx="0.5" cy="0" r="0.95" gradientTransform="translate(0.5 0) scale(0.75 1) translate(-0.5 0)">
+                <stop offset="0" stop-color="#fff1d6"/>
+                <stop offset="0.55" stop-color="#d9c4ff"/>
+                <stop offset="1" stop-color="#8f7ad6"/>
+              </radialGradient>
               <clipPath id="win"><rect x="1088" y="48" width="124" height="134" rx="6"/></clipPath>
               <clipPath id="glass"><rect x="234" y="206" width="98" height="190" rx="4"/></clipPath>
               <mask id="crescent"><rect x="1150" y="58" width="56" height="56" fill="#000"/><circle cx="1178" cy="84" r="14" fill="#fff"/><circle cx="1185" cy="79" r="12.5" fill="#000"/></mask>
@@ -135,6 +140,9 @@
             <ellipse cx="510" cy="526" rx="150" ry="30" fill="url(#pool2)"/>
             <ellipse cx="710" cy="526" rx="150" ry="30" fill="url(#pool)"/>
             <ellipse cx="910" cy="526" rx="150" ry="30" fill="url(#pool2)"/>
+
+            <!-- the room's own lights: a warm wash over wall and floor (off with the switch) -->
+            <rect width="1400" height="560" class="room-light" fill="url(#roomlight)"/>
 
             <!-- prize shelves and counter -->
             <g class="shelves">
@@ -263,21 +271,10 @@
               <rect x="1214" y="476" width="32" height="28" rx="4" fill="#0f0c2e" stroke="#4ff0ff" stroke-width="1.5"/>
             </g>
 
-            <!-- the arcade cat on its cushion -->
-            <g class="cat">
+            <!-- the cat's cushion (the cat itself is on its own layer, above the cabinets) -->
+            <g class="cushion">
               <ellipse cx="1338" cy="530" rx="52" ry="14" fill="#b8325a"/>
               <ellipse cx="1338" cy="524" rx="46" ry="9" fill="#d24a73"/>
-              <path class="tail" d="M1368 516 q22 -4 14 -22 q-4 -8 -12 -4" stroke="#e8a25a" stroke-width="7" fill="none" stroke-linecap="round"/>
-              <ellipse cx="1342" cy="508" rx="34" ry="17" fill="#e8a25a"/>
-              <path d="M1326 496 q8 6 4 18 M1344 492 q6 8 2 20 M1360 498 q4 6 0 14" stroke="#c97f3a" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <g class="head">
-                <path d="M1300 492 l4 -14 l9 9 z M1318 488 l7 -12 l4 13 z" fill="#e8a25a"/>
-                <circle cx="1314" cy="500" r="14" fill="#e8a25a"/>
-                <g class="asleep" stroke="#3b2414" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M1305 499 q3 3 6 0 M1316 499 q3 3 6 0"/></g>
-                <g class="awake" fill="#3b2414"><circle cx="1308" cy="498" r="2.2"/><circle cx="1320" cy="498" r="2.2"/></g>
-                <path d="M1312 505 l2 2 l2 -2" stroke="#b8325a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              </g>
-              <g class="zzz" fill="#c9b6ff"><text x="1292" y="470" font-size="14">z</text><text x="1280" y="454" font-size="11">z</text></g>
             </g>
 
             <!-- the room dims with the day; the machines keep their own light -->
@@ -422,6 +419,69 @@
             <span class="cab-name" data-i18n="arcade.kite">Kite Fight</span>
           </button>
 
+          <!-- the arcade cat: its own layer, so it can walk on the cabinet tops (cat.js moves it) -->
+          <svg class="scene-svg cat-layer" viewBox="0 0 1400 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <g id="kh">
+                <path d="M-8 -6 l2 -13 l8 8 z M6 -9 l6 -11 l3 12 z" fill="#e8a25a"/>
+                <circle r="11" fill="#e8a25a"/>
+                <path d="M-2 5 l1.6 1.6 l1.6 -1.6" stroke="#b8325a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <g class="kitty" data-pose="curl" style="transform: translate(1338px, 522px)">
+              <g class="face">
+                <g class="pose curl" transform="translate(-1338 -522)">
+                  <path class="tail" d="M1368 516 q22 -4 14 -22 q-4 -8 -12 -4" stroke="#e8a25a" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="1342" cy="508" rx="34" ry="17" fill="#e8a25a"/>
+                  <path d="M1326 496 q8 6 4 18 M1344 492 q6 8 2 20 M1360 498 q4 6 0 14" stroke="#c97f3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <g class="head">
+                    <path d="M1300 492 l4 -14 l9 9 z M1318 488 l7 -12 l4 13 z" fill="#e8a25a"/>
+                    <circle cx="1314" cy="500" r="14" fill="#e8a25a"/>
+                    <g class="asleep" stroke="#3b2414" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M1305 499 q3 3 6 0 M1316 499 q3 3 6 0"/></g>
+                    <g class="awake" fill="#3b2414"><circle cx="1308" cy="498" r="2.2"/><circle cx="1320" cy="498" r="2.2"/></g>
+                    <path d="M1312 505 l2 2 l2 -2" stroke="#b8325a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g class="zzz" fill="#c9b6ff"><text x="1292" y="470" font-size="14">z</text><text x="1280" y="454" font-size="11">z</text></g>
+                </g>
+                <g class="pose stand">
+                  <path class="tail" d="M24 -24 q14 -4 14 -22 q0 -8 6 -10" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <rect class="leg back b" x="15" y="-17" width="6" height="17" rx="3" fill="#cf8a48"/>
+                  <rect class="leg front a" x="-19" y="-17" width="6" height="17" rx="3" fill="#cf8a48"/>
+                  <ellipse cx="0" cy="-22" rx="27" ry="11" fill="#e8a25a"/>
+                  <path d="M-6 -31 q3 6 1 12 M4 -32 q3 6 1 13 M14 -30 q2 5 0 10" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <rect class="leg back a" x="9" y="-17" width="6" height="17" rx="3" fill="#e8a25a"/>
+                  <rect class="leg front b" x="-25" y="-17" width="6" height="17" rx="3" fill="#e8a25a"/>
+                  <g transform="translate(-32 -36)"><use href="#kh"/><g fill="#3b2414"><circle cx="-5" cy="-1" r="1.9"/><circle cx="4" cy="-1" r="1.9"/></g></g>
+                </g>
+                <g class="pose stretch">
+                  <path class="tail" d="M22 -32 q12 -10 8 -28" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <rect x="18" y="-26" width="6" height="26" rx="3" fill="#cf8a48"/>
+                  <ellipse cx="0" cy="-20" rx="28" ry="10" fill="#e8a25a" transform="rotate(-16 0 -20)"/>
+                  <path d="M-4 -26 q3 5 1 11 M8 -30 q3 5 1 11" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <rect x="11" y="-24" width="6" height="24" rx="3" fill="#e8a25a"/>
+                  <path d="M-18 -9 L-44 -3 M-16 -6 L-40 -1" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <g transform="translate(-36 -15)"><use href="#kh"/><path d="M-7 -1 q2 2 4 0 M2 -1 q2 2 4 0" stroke="#3b2414" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cy="8" rx="3" ry="2.8" fill="#3b2414"/></g>
+                </g>
+                <g class="pose sit">
+                  <path class="tail" d="M18 -4 q-2 7 -26 5" stroke="#e8a25a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="6" cy="-14" rx="17" ry="14" fill="#e8a25a"/>
+                  <ellipse cx="-6" cy="-26" rx="11" ry="17" fill="#e8a25a"/>
+                  <path d="M6 -24 q4 6 2 12 M14 -20 q3 5 1 10" stroke="#c97f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <rect x="-14" y="-18" width="6" height="18" rx="3" fill="#cf8a48"/>
+                  <rect class="paw" x="-6" y="-18" width="6" height="18" rx="3" fill="#e8a25a"/>
+                  <g transform="translate(-8 -46)">
+                    <g class="head">
+                      <use href="#kh"/>
+                      <g class="eyes-open" fill="#3b2414"><circle cx="-5" cy="-1" r="1.9"/><circle cx="4" cy="-1" r="1.9"/></g>
+                      <path class="eyes-shut" d="M-7 -1 q2 2 4 0 M2 -1 q2 2 4 0" stroke="#3b2414" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                      <ellipse class="mouth" cy="8" rx="2.6" ry="2.4" fill="#3b2414"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+
           <!-- the rest of the room -->
           <button class="obj" type="button" data-obj="prizes" data-i18n-label="arcade.obj_prizes" aria-label="Prize counter" style="--x: 10; --y: 30; --w: 200; --h: 515"></button>
           <button class="obj" type="button" data-obj="claw" data-i18n-label="arcade.obj_claw" aria-label="Claw machine, 3 tickets a go" style="--x: 222; --y: 166; --w: 122; --h: 379"></button>
@@ -435,7 +495,7 @@
                 <path d="M33 54 l-9 12 h10z M53 54 l9 12 h-10z" fill="#4ff0ff"/>
                 <path d="M38 64 q5 18 10 0" fill="#ffd24d"/>
               </svg>
-              <span class="face back" aria-hidden="true"><span class="tip" data-i18n="arcade.tip_a">Carrom: a gentle shot often pockets more than a hard one.</span></span>
+              <span class="face rear" aria-hidden="true"><span class="tip" data-i18n="arcade.tip_a">Carrom: a gentle shot often pockets more than a hard one.</span></span>
             </span>
           </button>
           <button class="obj sign-btn" type="button" data-obj="sign" data-i18n-label="arcade.obj_sign" aria-label="Neon sign: change its colour" style="--x: 430; --y: 28; --w: 320; --h: 96"></button>
@@ -445,6 +505,7 @@
               <span class="led-l" data-i18n="arcade.today">Today's challenge</span>
               <span class="led-g"></span>
               <span class="led-c"></span>
+              <span class="led-r"></span>
             </span>
           </button>
           <button class="obj poster" type="button" data-obj="poster-b" data-i18n-label="arcade.obj_poster" aria-label="Poster: tap for a tip" aria-pressed="false" style="--x: 1252; --y: 34; --w: 94; --h: 118">
@@ -457,7 +518,7 @@
                 <path d="M40 66 l-4 8 h8z" fill="#ff6b9a"/>
                 <path d="M2 116 V100 h14 v-6 h16 v6 h18 v-10 h14 v10 h20 V116z" fill="#3a2d77"/>
               </svg>
-              <span class="face back" aria-hidden="true"><span class="tip" data-i18n="arcade.tip_b">Kite Fight: cross a rival's string low, near their hand, then saw hard.</span></span>
+              <span class="face rear" aria-hidden="true"><span class="tip" data-i18n="arcade.tip_b">Kite Fight: cross a rival's string low, near their hand, then saw hard.</span></span>
             </span>
           </button>
           <button class="obj" type="button" data-obj="jukebox" data-i18n-label="arcade.obj_jukebox" aria-label="Jukebox: music on or off" aria-pressed="false" style="--x: 1072; --y: 324; --w: 108; --h: 222"></button>
@@ -566,15 +627,47 @@
       <span class="sheet-tix"></span>
       <button class="g-close" type="button" data-i18n-label="arcade.close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="today-card">
-      <span class="today-l" data-i18n="arcade.today">Today's challenge</span>
-      <span class="today-g"></span>
-      <span class="today-c"></span>
-      <span class="today-s"></span>
+    <div class="board-tabs" role="tablist" hidden>
+      <button type="button" role="tab" id="tab-you" aria-controls="panel-you" aria-selected="true" data-i18n="arcade.hall_tab_you">You</button>
+      <button type="button" role="tab" id="tab-hall" aria-controls="panel-hall" aria-selected="false" tabindex="-1" data-i18n="arcade.hall_tab">Hall of Fame</button>
     </div>
-    <p class="g-how" data-i18n="arcade.board_hint">A new challenge every day at midnight. Beat it once for bonus tickets.</p>
-    <h3 class="sheet-sub" data-i18n="arcade.bests">Your bests</h3>
-    <dl class="best-list"></dl>
+    <div class="you-panel" id="panel-you" role="tabpanel" aria-labelledby="tab-you">
+      <div class="today-card">
+        <span class="today-l" data-i18n="arcade.today">Today's challenge</span>
+        <span class="today-g"></span>
+        <span class="today-c"></span>
+        <span class="today-s"></span>
+      </div>
+      <p class="g-how" data-i18n="arcade.board_hint">A new challenge every day at midnight. Beat it once for bonus tickets.</p>
+      <h3 class="sheet-sub" data-i18n="arcade.bests">Your bests</h3>
+      <dl class="best-list"></dl>
+    </div>
+    <div class="hall-panel" id="panel-hall" role="tabpanel" aria-labelledby="tab-hall" hidden>
+      <div class="hall-out">
+        <p class="hall-pitch" data-i18n="arcade.hall_pitch">See the best players in the Arcade, and put your own name up there.</p>
+        <form class="hall-form" novalidate>
+          <label for="hall-nick" data-i18n="arcade.hall_nick">Your nickname</label>
+          <input id="hall-nick" name="nickname" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" aria-describedby="hall-err hall-counts">
+          <p class="hall-err" id="hall-err" role="alert"></p>
+          <p class="hall-counts" id="hall-counts" data-i18n="arcade.hall_counts">Counts start when you join.</p>
+          <div class="hall-ts"></div>
+          <button class="hall-join" type="submit" data-i18n="arcade.hall_join">Join the Hall of Fame</button>
+        </form>
+      </div>
+      <p class="hall-me" hidden></p>
+      <div class="hall-boards">
+        <div class="hall-chips" role="group" data-i18n-label="arcade.hall_title" aria-label="Hall of Fame"></div>
+        <p class="hall-msg" role="status" aria-live="polite"></p>
+        <ol class="hall-list"></ol>
+        <p class="hall-you"></p>
+        <h3 class="sheet-sub hall-lw" data-i18n="arcade.hall_last_week" hidden>Last week</h3>
+        <ol class="hall-last" hidden></ol>
+      </div>
+      <div class="hall-bye" hidden>
+        <button class="hall-leave" type="button" data-i18n="arcade.hall_leave">Leave the Hall of Fame</button>
+        <button class="hall-leave-yes" type="button" data-i18n="arcade.hall_leave_confirm" hidden>Yes, remove my name and scores</button>
+      </div>
+    </div>
   </dialog>
 
   <footer class="isfoot">

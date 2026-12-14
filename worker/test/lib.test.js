@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isAllowedOrigin, round, metCondition, metDetail, metIntensity, shapeContext, parseMet, trimMet, cacheSeconds,
+  parseAuth, hallCors, TABS,
 } from '../src/lib.js';
 
 test('isAllowedOrigin accepts the live site, its branch and preview deploys, and localhost', () => {
@@ -145,4 +146,26 @@ test('cacheSeconds honours Expires but never less than 30 minutes', () => {
   assert.equal(cacheSeconds('Sun, 13 Dec 2026 10:05:00 GMT', now), 1800);
   assert.equal(cacheSeconds(null, now), 1800);
   assert.equal(cacheSeconds('garbage', now), 1800);
+});
+
+test('parseAuth reads "Bearer id.secret" and nothing else', () => {
+  assert.deepEqual(parseAuth('Bearer abc.def'), { id: 'abc', secret: 'def' });
+  for (const h of [null, undefined, '', 'Basic abc.def', 'Bearer abcdef', 'Bearer .def', 'Bearer abc.', `Bearer ${'a'.repeat(120)}.${'b'.repeat(120)}`]) {
+    assert.equal(parseAuth(h), null, String(h));
+  }
+});
+
+test('hallCors allows the site to POST and DELETE with a token; others get nothing', () => {
+  const h = hallCors('https://istech.netlify.app');
+  assert.equal(h['Access-Control-Allow-Origin'], 'https://istech.netlify.app');
+  assert.match(h['Access-Control-Allow-Methods'], /POST/);
+  assert.match(h['Access-Control-Allow-Methods'], /DELETE/);
+  assert.match(h['Access-Control-Allow-Headers'], /Authorization/);
+  assert.equal(hallCors('https://evil.example')['Access-Control-Allow-Origin'], undefined);
+});
+
+test('the Hall of Fame has nine tabs: collectors, tickets, then the seven games', () => {
+  assert.equal(TABS.length, 9);
+  assert.deepEqual(TABS.slice(0, 2), ['collectors', 'tickets']);
+  assert.ok(TABS.includes('kite') && TABS.includes('memory'));
 });
