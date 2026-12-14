@@ -129,6 +129,11 @@ test('Turnstile loads only when Join is tapped, not when the Hall tab opens', ()
   assert.match(hallJs, /async function token\(\) \{\s*try \{\s*const ts = await ensureWidget\(\)/);
 });
 
+test('a visitor shown the Turnstile checkbox gets a minute to tap it', () => {
+  const m = read('arcade/hall.js').match(/resolve\(null\); \} \}, ([\d_]+)\)/);
+  assert.ok(m && Number(m[1].replace(/_/g, '')) >= 60_000, m?.[1]);
+});
+
 test('visitors who have not joined see the boards too; only the board request differs', () => {
   const board = html.slice(html.indexOf('<div class="hall-panel"'), html.indexOf('</dialog>', html.indexOf('<div class="hall-panel"')));
   assert.doesNotMatch(board, /class="hall-in"/);

@@ -76,7 +76,7 @@ export function initHall({ dialog, hall, s, fmt, tpl, fmtTime, getSave, commit, 
         pending = resolve;
         ts.reset(widget);
         ts.execute(widget);
-        setTimeout(() => { if (pending === resolve) { pending = null; resolve(null); } }, 20_000);
+        setTimeout(() => { if (pending === resolve) { pending = null; resolve(null); } }, 60_000);
       });
     } catch {
       return null;
