@@ -194,7 +194,13 @@ button { font: inherit; }
 .poster .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.45s ease; }
 .poster.flipped .flip { transform: rotateY(180deg); }
 .poster .face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.poster .back {
+/* Safari can ignore backface-visibility inside the scrolling room, so the faces also swap by
+   visibility at the half-turn: the tip card never shows through the art. */
+.poster .front { transition: visibility 0s linear 0.22s; }
+.poster.flipped .front { visibility: hidden; }
+.poster.flipped .rear { visibility: visible; }
+.poster .rear {
+  visibility: hidden; transition: visibility 0s linear 0.22s;
   transform: rotateY(180deg); display: grid; place-items: center; padding: 7%;
   background: var(--paper); color: #120c2b; border: 3px solid #c9b6ff; border-radius: 4px;
   font-size: max(9px, 0.78cqw); font-weight: 700; line-height: 1.25; text-align: center;

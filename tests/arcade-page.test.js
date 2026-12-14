@@ -75,3 +75,15 @@ test('the privacy note lists tickets, prizes, the daily challenge and the sound 
   assert.match(privacy, /টিকিট, পুরস্কার, দিনের চ্যালেঞ্জ/);
   assert.match(privacy, /শব্দ/);
 });
+
+test('a poster shows its art until tapped, without trusting backface-visibility (Safari ignores it here)', () => {
+  const rule = (sel) => (css.match(new RegExp(sel.replace(/[.]/g, '\\.') + '\\s*\\{([^}]*)\\}')) || [])[1] || '';
+  assert.match(rule('.poster .rear'), /visibility:\s*hidden/);
+  assert.match(rule('.poster.flipped .rear'), /visibility:\s*visible/);
+  assert.match(rule('.poster.flipped .front'), /visibility:\s*hidden/);
+});
+
+test('the poster tip card does not share a class with the top bar back link', () => {
+  assert.equal((html.match(/class="face rear"/g) || []).length, 2);
+  assert.doesNotMatch(html, /class="face back"/);
+});
