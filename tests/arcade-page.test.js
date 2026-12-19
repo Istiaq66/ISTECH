@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { LEDGE, SPOTS } from '../playground/arcade/core/cat.js';
 
 const read = (p) => readFileSync(new URL(`../playground/${p}`, import.meta.url), 'utf8');
 const house = read('index.html');
@@ -14,9 +15,9 @@ test('the House door opens the Arcade; only the Coffee Room is still to come', (
   assert.match(house, /<button class="room room-coffee" type="button" data-room="coffee">/);
 });
 
-const GAMES = ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite'];
+const GAMES = ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite', 'dokhol'];
 
-test('the Arcade page has its CSP, seven cabinets, a game dialog and a window', () => {
+test('the Arcade page has its CSP, eight cabinets, a game dialog and a window', () => {
   assert.match(html, /http-equiv="Content-Security-Policy"/);
   const games = [...html.matchAll(/<button class="cabinet"[^>]*data-game="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(games, GAMES);
@@ -25,6 +26,26 @@ test('the Arcade page has its CSP, seven cabinets, a game dialog and a window', 
   assert.match(html, /<dialog class="game"/);
   assert.match(html, /id="wx-window"/);
   assert.match(html, /href="https:\/\/hex-stack-sort\.web\.app\/"/);
+});
+
+// The cabinets stand in one row on the floor between the claw machine (ends at 344) and the
+// jukebox (starts at 1072), and the cat's ledge is their roof line.
+test('the cabinets fit between the claw machine and the jukebox, and the cat walks on their tops', () => {
+  const cabs = [...html.matchAll(/<button class="cabinet"[^>]*style="([^"]+)"/g)].map((m) => {
+    const v = (k) => Number(m[1].match(new RegExp(`--${k}: ([\\d.]+)`))[1]);
+    return { x: v('x'), y: v('y'), w: v('w'), h: v('h') };
+  });
+  assert.equal(cabs.length, GAMES.length);
+  assert.ok(cabs[0].x >= 344, 'clear of the claw machine');
+  assert.ok(cabs.at(-1).x + cabs.at(-1).w <= 1072, 'clear of the jukebox');
+  for (let i = 1; i < cabs.length; i++) assert.ok(cabs[i].x >= cabs[i - 1].x + cabs[i - 1].w, `cabinet ${i} overlaps`);
+  for (const c of cabs) {
+    assert.equal(c.y + c.h, 540, 'standing on the floor');
+    assert.equal(c.h, c.w * 2, 'the drawing is twice as tall as wide');
+    assert.equal(Math.round(c.y + (c.h * 6) / 200), LEDGE.y, 'the ledge is the cabinet roof');
+  }
+  assert.ok(LEDGE.min >= cabs[0].x && LEDGE.max <= cabs.at(-1).x + cabs.at(-1).w);
+  assert.equal(SPOTS.ledge.y, LEDGE.y);
 });
 
 // The night shade is drawn over the room; the cabinets sit above the picture as buttons.

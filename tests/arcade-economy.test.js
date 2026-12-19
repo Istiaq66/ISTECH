@@ -8,8 +8,8 @@ import { seeded } from '../playground/assets/arcade-core.js';
 
 const fresh = () => readSave(null);
 
-test('seven games, and a fresh save has nothing in it', () => {
-  assert.deepEqual(GAMES, ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite']);
+test('eight games, and a fresh save has nothing in it', () => {
+  assert.deepEqual(GAMES, ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite', 'dokhol']);
   const s = fresh();
   assert.equal(s.tickets, 0);
   assert.deepEqual(s.prizes, []);
@@ -44,7 +44,7 @@ test('broken or tampered saves are cleaned', () => {
 test('tickets grow with the score, never shrink, and are capped per round', () => {
   const samples = {
     bug: [0, 5, 20, 40, 200], hex: [0, 10, 60, 120], firewall: [0, 300, 1200, 99999],
-    rickshaw: [0, 200, 900, 99999], carrom: [0, 3, 9, 20], kite: [0, 1, 6, 50],
+    rickshaw: [0, 200, 900, 99999], carrom: [0, 3, 9, 20], kite: [0, 1, 6, 50], dokhol: [0, 1, 3, 12],
   };
   for (const [g, list] of Object.entries(samples)) {
     let prev = -1;

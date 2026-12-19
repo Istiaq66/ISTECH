@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Page not found — IS-TECH</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a1f44">
   <link rel="icon" href="/assets/istech-mark.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <script type="module" src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/theme-init.js"></script>
   <style>
@@ -36,5 +37,15 @@
       </div>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 IS-TECH · App, web &amp; software studio · Bangladesh</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

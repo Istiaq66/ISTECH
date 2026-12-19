@@ -351,5 +351,19 @@
   "arcade.cat_blink": "A slow blink. In cat, that means you're a friend.",
   "arcade.cat_home": "Back to the cushion for a nap.",
   "arcade.obj_cat_out": "The arcade cat, out on the cabinets",
-  "arcade.cat_dance": "La calabaza! A little pumpkin dance."
+  "arcade.cat_dance": "La calabaza! A little pumpkin dance.",
+  "arcade.dokhol": "Para Dokhol",
+  "arcade.dokhol_desc": "Send your crowd from rooftop to rooftop across a night-time Dhaka para, and take every roof the rival holds.",
+  "arcade.dokhol_how": "Every rooftop has a crowd, and it grows while someone holds it. Drag from one of your roofs (green) to another roof, or tap one and then the other, to send half the crowd. More of you than them takes the roof. Take every red roof to clear the map; each map is harder than the last.",
+  "arcade.dokhol_result": "{n} maps taken · lost on map {level}",
+  "arcade.dokhol_controls": "Drag from your roof to another · or tap, then tap",
+  "arcade.dokhol_map": "Map {n}",
+  "arcade.dokhol_taken": "Para taken!",
+  "arcade.dokhol_lost": "They took the para",
+  "arcade.dokhol_rival": "Rival",
+  "arcade.maps": "Maps",
+  "arcade.best_maps": "{n} maps taken",
+  "arcade.ch_dokhol": "Take {n} maps in one go",
+  "terms": "Terms",
+  "weather_credit": "Weather: MET Norway (CC BY 4.0)"
 }

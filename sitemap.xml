@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://istech.netlify.app/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -24,5 +24,15 @@
     <loc>https://istech.netlify.app/playground/arcade/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://istech.netlify.app/privacy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://istech.netlify.app/terms.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

@@ -9,6 +9,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+# Book chapters are fragments the Reading Bar loads; only the Reading Bar page is indexed.
+/playground/reading/books/*
+  X-Robots-Tag: noindex
+
 /app-ads.txt
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *

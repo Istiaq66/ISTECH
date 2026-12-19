@@ -2,7 +2,7 @@
 // Pure functions over a plain save object kept in localStorage ('pg-arcade').
 import { readBest, better } from '../../assets/arcade-core.js';
 
-export const GAMES = ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite'];
+export const GAMES = ['bug', 'memory', 'hex', 'firewall', 'rickshaw', 'carrom', 'kite', 'dokhol'];
 
 // Prizes on the counter (bought with tickets) and plushies (only from the claw machine).
 export const PRIZES = [
@@ -50,7 +50,7 @@ export function ticketsFor(game, value) {
   if (game === 'memory') t = value && Number.isInteger(value.moves) && value.moves > 0 ? Math.max(2, 22 - value.moves) : 0;
   else {
     const v = Number.isFinite(value) && value > 0 ? value : 0;
-    const per = { bug: 3, hex: 6, firewall: 100, rickshaw: 60, carrom: 1, kite: 0.5 }[game] ?? Infinity;
+    const per = { bug: 3, hex: 6, firewall: 100, rickshaw: 60, carrom: 1, kite: 0.5, dokhol: 0.25 }[game] ?? Infinity;
     t = Math.floor(v / per);
   }
   return Math.min(MAX_ROUND, t);
@@ -60,7 +60,7 @@ export function ticketsFor(game, value) {
 const CHALLENGES = [
   ['bug', 25], ['bug', 35], ['memory', 14], ['memory', 11], ['hex', 60],
   ['firewall', 800], ['firewall', 1500], ['rickshaw', 600], ['rickshaw', 1200],
-  ['carrom', 6], ['carrom', 10], ['kite', 4], ['kite', 8],
+  ['carrom', 6], ['carrom', 10], ['kite', 4], ['kite', 8], ['dokhol', 2], ['dokhol', 4],
 ];
 
 export const dateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

@@ -4,6 +4,7 @@
   --navy: #0a1f44;
   --navy-2: #0d2a57;
   --blue: #1e9be6;
+  --link: #0a6aad;    /* the blue for text: 4.5:1 or more on every light surface */
   --sky: #5bc0f0;
   --bg: #f3f6fa;
   --surface: #ffffff;
@@ -27,6 +28,7 @@
     --surface-2: #16233d;
     --text: #eef3fb;
     --muted: #98abc4;
+    --link: #5bc0f0;
     --line: rgba(255, 255, 255, 0.09);
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
@@ -39,6 +41,7 @@
   --surface-2: #16233d;
   --text: #eef3fb;
   --muted: #98abc4;
+  --link: #5bc0f0;
   --line: rgba(255, 255, 255, 0.09);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
@@ -58,7 +61,7 @@ body {
 /* height:auto so width/height attributes only reserve the aspect ratio
    (otherwise the attribute height wins and images get cropped). */
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--blue); text-decoration: none; }
+a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -80,7 +83,7 @@ a:hover { text-decoration: underline; }
 .brand img { width: 38px; height: auto; }
 .wordmark { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.02em; white-space: nowrap; }
 .wordmark .is { color: var(--navy); }
-.wordmark .tech { color: var(--blue); }
+.wordmark .tech { color: var(--link); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .wordmark .is { color: #eef3fb; }
 }
@@ -175,7 +178,7 @@ section[id] { scroll-margin-top: 76px; }
   border: 1px solid var(--line);
 }
 .btn.whatsapp {
-  background: #1ea851;
+  background: #15803d;
   box-shadow: 0 8px 22px rgba(37, 211, 102, 0.25);
 }
 .btn.game {
@@ -279,7 +282,7 @@ section { padding: 56px 0; }
 .section-head { margin-bottom: 28px; }
 .section-kicker {
   display: inline-block; font-size: 0.78rem; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 0.09em; color: var(--blue);
+  text-transform: uppercase; letter-spacing: 0.09em; color: var(--link);
   margin-bottom: 6px;
 }
 .section-title { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.18; }
@@ -309,7 +312,7 @@ section { padding: 56px 0; }
 .tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--blue) 40%, var(--line)); }
 .tile .ico {
   width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
-  font-size: 1.3rem; background: var(--surface-2); color: var(--blue); margin-bottom: 14px;
+  font-size: 1.3rem; background: var(--surface-2); color: var(--link); margin-bottom: 14px;
 }
 .tile .ico svg { width: 22px; height: 22px; }
 .tile h3, .tile h4 { margin: 0 0 6px; font-size: 1.08rem; }
@@ -462,7 +465,7 @@ section { padding: 56px 0; }
 }
 .contact-item .c-ico {
   width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-  background: var(--surface-2); color: var(--blue); flex-shrink: 0; font-size: 1.15rem;
+  background: var(--surface-2); color: var(--link); flex-shrink: 0; font-size: 1.15rem;
 }
 .contact-item .c-ico.wa { background: rgba(37, 211, 102, 0.14); color: #1ea851; }
 .contact-item small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
@@ -485,6 +488,8 @@ section { padding: 56px 0; }
   border-color: var(--blue);
 }
 .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.form-note { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.form-note a { text-decoration: underline; }
 
 /* ---------- Game page (preserved for /hex-stack-sort/) ---------- */
 .game-hero {
@@ -541,6 +546,17 @@ section { padding: 56px 0; }
 .site-footer { border-top: 1px solid var(--line); margin-top: 32px; padding: 28px 0 40px; color: var(--muted); font-size: 0.9rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
 .site-footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.site-footer .legal { flex-basis: 100%; margin: 0; font-size: 0.8rem; }
+
+/* Legal pages: privacy, terms */
+.policy { max-width: 760px; padding: 40px 20px 72px; }
+.policy h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0 0 6px; }
+.policy h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+.policy p, .policy li { color: var(--text); line-height: 1.65; }
+.policy .meta { color: var(--muted); margin: 0 0 24px; }
+.policy hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 8px; }
+.policy [lang="bn"] { font-family: "Hind Siliguri", Inter, sans-serif; }
+.policy a { text-decoration: underline; text-underline-offset: 2px; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--text); }
 

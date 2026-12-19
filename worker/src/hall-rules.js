@@ -44,6 +44,7 @@ export const LIMITS = {
   rickshaw: { minMs: 5_000, perSec: 160, cap: 60_000 }, // distance/10 ≤ 62 a second, plus coins and dodges
   carrom: { minMs: 15_000, perSec: Infinity, cap: 14 }, // 6 whites + queen 3 + win 5
   kite: { minMs: 8_000, perSec: 0.6, cap: 200 }, // kites cut
+  dokhol: { minMs: 8_000, perSec: 0.12, cap: 99 }, // maps taken: a map takes well over 8 seconds
 };
 
 export function ceiling(game, elapsedMs) {
