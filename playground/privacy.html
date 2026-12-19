@@ -2,33 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Playground privacy — IS-TECH</title>
   <meta name="description" content="What the IS-TECH Playground uses, what it keeps and what it never stores.">
   <link rel="canonical" href="https://istech.netlify.app/playground/privacy.html">
   <meta name="theme-color" content="#0a1f44">
   <link rel="icon" href="../assets/istech-mark.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <script type="module" src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/theme-init.js"></script>
-  <style>
-    .policy { max-width: 760px; padding: 40px 20px 72px; }
-    .policy h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0 0 6px; }
-    .policy h2 { font-size: 1.2rem; margin: 32px 0 8px; }
-    .policy p, .policy li { color: var(--text); line-height: 1.65; }
-    .policy .meta { color: var(--muted); margin: 0 0 24px; }
-    .policy hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 8px; }
-    .policy [lang="bn"] { font-family: "Hind Siliguri", Inter, sans-serif; }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -71,7 +56,7 @@
     <p>The Hall of Fame is the Arcade's public leaderboard, and joining it is up to you. Nothing about it is sent until you tap "Join the Hall of Fame"; opening the Hall of Fame tab only downloads the public boards. If you join, the nickname you pick is shown publicly, and from then on your Arcade rounds (game and score), the prizes you trade for, your claw plays and your daily bonus are sent to and kept on our Cloudflare server, which also keeps your tickets. The server gives this browser a random login it stores with your other Arcade data; there is no account, email or password. Before you join, Cloudflare Turnstile checks that you are a person (Cloudflare's <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile privacy notice</a> applies). To limit how many new names one place can make, your IP address is turned into a one-way code; the code is deleted after 24 hours and the address itself is never stored. You can leave at any time from the Hall of Fame tab, which deletes your name and scores. We may remove names that break the rules.</p>
 
     <h2>Analytics</h2>
-    <p>Like the rest of the IS-TECH site, the Playground uses Google Analytics through Google Tag Manager to count visits and see which pages are used. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to that data. Fonts load from Google Fonts.</p>
+    <p>Like the rest of the IS-TECH site, the Playground counts visits with Cloudflare Web Analytics. It sets no cookies, stores nothing in your browser and does not build a profile of you; the counts we see have no IP addresses in them. All fonts are served from this site. The <a href="../privacy.html">site privacy policy</a> has the details.</p>
 
     <h2>Chat</h2>
     <p>There is no chat yet. Before the Coffee Room opens, this page will explain how chat messages, moderation and reports work.</p>
@@ -109,7 +94,7 @@
       <p>হল অব ফেম হলো খেলাঘরের সবার জন্য খোলা লিডারবোর্ড, আর এতে যোগ দেবেন কি না তা আপনার ইচ্ছা। "হল অব ফেমে যোগ দিন" চাপার আগে এর কিছুই পাঠানো হয় না; হল অব ফেম ট্যাব খুললে শুধু সবার বোর্ড নামানো হয়। যোগ দিলে আপনার বেছে নেওয়া ডাকনাম সবাই দেখতে পাবে, আর তখন থেকে আপনার খেলাঘরের রাউন্ড (খেলা ও স্কোর), টিকিট দিয়ে নেওয়া পুরস্কার, ক্ল মেশিনের চাল আর দিনের বোনাস আমাদের Cloudflare সার্ভারে পাঠানো ও রাখা হয়; আপনার টিকিটও সেখানেই থাকে। সার্ভার এই ব্রাউজারকে একটি এলোমেলো লগইন দেয়, যা আপনার বাকি খেলাঘরের ডেটার সঙ্গে থাকে; কোনো অ্যাকাউন্ট, ইমেইল বা পাসওয়ার্ড নেই। যোগ দেওয়ার আগে Cloudflare Turnstile যাচাই করে যে আপনি মানুষ (Cloudflare-এর <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile গোপনীয়তা নোটিশ</a> প্রযোজ্য)। এক জায়গা থেকে কতগুলো নতুন নাম আসবে তা সীমিত রাখতে আপনার আইপি ঠিকানাকে একমুখী একটি কোডে বদলানো হয়; কোডটি ২৪ ঘণ্টা পরে মুছে ফেলা হয় এবং ঠিকানাটি কখনো রাখা হয় না। হল অব ফেম ট্যাব থেকে যেকোনো সময় বেরিয়ে যেতে পারেন; তাতে আপনার নাম ও স্কোর মুছে যায়। নিয়ম ভাঙা নাম আমরা সরিয়ে দিতে পারি।</p>
 
       <h2>অ্যানালিটিক্স</h2>
-      <p>IS-TECH সাইটের বাকি অংশের মতো প্লেগ্রাউন্ডেও ভিজিট গোনার জন্য Google Tag Manager-এর মাধ্যমে Google Analytics ব্যবহার করা হয়। সেই ডেটার ক্ষেত্রে Google-এর <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> প্রযোজ্য। ফন্ট লোড হয় Google Fonts থেকে।</p>
+      <p>IS-TECH সাইটের বাকি অংশের মতো প্লেগ্রাউন্ডেও ভিজিট গোনা হয় Cloudflare Web Analytics দিয়ে। এটি কোনো কুকি রাখে না, আপনার ব্রাউজারে কিছু সংরক্ষণ করে না এবং আপনার কোনো প্রোফাইল বানায় না; আমরা যে হিসাব দেখি তাতে কোনো আইপি ঠিকানা থাকে না। সব ফন্ট এই সাইট থেকেই আসে। বিস্তারিত <a href="../privacy.html">সাইটের গোপনীয়তা নীতিতে</a>।</p>
 
       <h2>চ্যাট</h2>
       <p>এখনো কোনো চ্যাট নেই। কফি রুম চালু হওয়ার আগে চ্যাটের বার্তা, মডারেশন ও রিপোর্ট কীভাবে কাজ করে তা এই পেজে যোগ করা হবে।</p>
@@ -118,5 +103,17 @@
       <p>প্রশ্ন বা অনুরোধ: <a href="mailto:ahmedboby66@gmail.com">ahmedboby66@gmail.com</a></p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 IS-TECH · App, web &amp; software studio · Bangladesh</span>
+      <nav aria-label="Footer">
+        <a href="../">IS-TECH home</a>
+        <a href="./">Playground</a>
+        <a href="../privacy.html">Site privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

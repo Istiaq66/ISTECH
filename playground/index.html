@@ -2,16 +2,9 @@
 <html lang="en" data-phase="day" data-season="spring" data-weather="clear">
 <head>
   <meta charset="utf-8">
-  <!-- Google tag (Analytics G-KQXVV63KVQ via GTM-MQBW2Q3X) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQBW2Q3X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <script src="/playground/assets/early.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://istech-playground.ahmedboby66.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>The House — IS-TECH Playground</title>
   <meta name="description" content="A small house on the IS-TECH site: a quiet prayer room, a coffee room, a reading bar and an arcade. It follows your own sky, season and weather.">
@@ -32,9 +25,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://istech.netlify.app/assets/og-image.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <script type="module" src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="assets/house.css">
   <link rel="stylesheet" href="assets/weather.css">
   <link rel="stylesheet" href="/playground/assets/site-bar.css">
@@ -43,7 +35,7 @@
 </head>
 <body>
   <a class="is-skip" href="#main">Skip to content</a>
-  <header class="isbar">
+  <div class="isbar" role="region" aria-label="IS-TECH">
     <div class="isbar-in">
       <a class="is-brand" href="/" aria-label="IS-TECH home">
         <img src="/assets/istech-mark.svg" alt="" width="36" height="33">
@@ -62,7 +54,7 @@
         <button class="is-menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="is-nav"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bar-top" d="M4 7h16"/><path class="bar-mid" d="M4 12h16"/><path class="bar-bot" d="M4 17h16"/></svg></button>
       </div>
     </div>
-  </header>
+  </div>
   <!-- Background world: sky, sun/moon, weather and season. Decorative only. -->
   <div class="scene" aria-hidden="true">
     <div class="sky"></div>
@@ -154,6 +146,8 @@
         <a href="/" lang="en">IS-TECH home</a>
         <a href="/#contact" lang="en">Contact</a>
         <a href="privacy.html" data-i18n="privacy">Privacy</a>
+        <a href="/terms.html" data-i18n="terms">Terms</a>
+        <a href="https://www.met.no/en" target="_blank" rel="noopener" data-i18n="weather_credit">Weather: MET Norway (CC BY 4.0)</a>
       </nav>
     </div>
   </footer>

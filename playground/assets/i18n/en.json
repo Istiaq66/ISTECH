@@ -363,5 +363,7 @@
   "arcade.dokhol_rival": "Rival",
   "arcade.maps": "Maps",
   "arcade.best_maps": "{n} maps taken",
-  "arcade.ch_dokhol": "Take {n} maps in one go"
+  "arcade.ch_dokhol": "Take {n} maps in one go",
+  "terms": "Terms",
+  "weather_credit": "Weather: MET Norway (CC BY 4.0)"
 }

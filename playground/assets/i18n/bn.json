@@ -363,5 +363,7 @@
   "arcade.dokhol_rival": "প্রতিপক্ষ",
   "arcade.maps": "ম্যাপ",
   "arcade.best_maps": "{n}টি ম্যাপ দখল",
-  "arcade.ch_dokhol": "এক দানে {n}টি ম্যাপ দখল করুন"
+  "arcade.ch_dokhol": "এক দানে {n}টি ম্যাপ দখল করুন",
+  "terms": "শর্তাবলি",
+  "weather_credit": "আবহাওয়া: MET Norway (CC BY 4.0)"
 }
